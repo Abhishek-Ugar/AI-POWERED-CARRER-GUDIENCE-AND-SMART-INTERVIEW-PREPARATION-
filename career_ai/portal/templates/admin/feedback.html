@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Feedback | CareerAI Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding-top: 3rem;
+    }
+
+    .page-header {
+        margin-bottom: 3rem;
+    }
+
+    .page-header h2 {
+        font-size: 2.25rem;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+    }
+
+    /* Feedback Card Styling */
+    .feedback-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.3s ease;
+    }
+
+    .feedback-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1.5rem;
+    }
+
+    .feedback-meta h3 {
+        font-size: 1.25rem;
+        font-weight: 800;
+        margin-bottom: 0.25rem;
+        color: var(--text-main);
+    }
+
+    .feedback-meta p {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+    }
+
+    .status-pill {
+        padding: 0.375rem 0.875rem;
+        border-radius: 100px;
+        font-size: 0.6875rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .status-pending { background: #fffbeb; color: #d97706; }
+    .status-resolved { background: #ecfdf5; color: #059669; }
+
+    .message-box {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 1.5rem;
+        font-size: 0.9375rem;
+        color: var(--text-main);
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        position: relative;
+    }
+
+    .message-box::before {
+        content: '"';
+        position: absolute;
+        top: 0.5rem;
+        left: 0.5rem;
+        font-size: 2rem;
+        color: var(--border);
+        font-family: serif;
+        line-height: 1;
+    }
+
+    .resolution-form {
+        border-top: 1px solid var(--border);
+        padding-top: 2rem;
+    }
+
+    .resolution-form h4 {
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+        letter-spacing: 0.05em;
+    }
+
+    .response-area {
+        width: 100%;
+        min-height: 100px;
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        font-family: var(--font-main);
+        font-size: 0.875rem;
+        margin-bottom: 1.25rem;
+        transition: border-color 0.2s;
+        resize: vertical;
+    }
+
+    .response-area:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+
+    .admin-response {
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        border-radius: var(--radius-sm);
+        padding: 1.25rem;
+        margin-top: 1.5rem;
+    }
+
+    .admin-response h5 {
+        font-size: 0.7rem;
+        font-weight: 800;
+        color: var(--primary);
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+    }
+
+    .admin-response p {
+        font-size: 0.875rem;
+        color: var(--text-main);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <div class="page-header">
+        <h2>User Feedback Center</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem;">Reviewing and resolving community submissions</p>
+    </div>
+
+    {% for f in feedbacks %}
+    <div class="feedback-card">
+        <div class="feedback-header">
+            <div class="feedback-meta">
+                <h3>{{ f.subject }}</h3>
+                <p>From <strong>{{ f.user.username }}</strong> • {{ f.created_at|date:"F d, Y, P" }}</p>
+            </div>
+            <span class="status-pill {% if f.is_resolved %}status-resolved{% else %}status-pending{% endif %}">
+                {% if f.is_resolved %}Resolved{% else %}Pending{% endif %}
+            </span>
+        </div>
+
+        <div class="message-box">
+            {{ f.message }}
+        </div>
+
+        {% if not f.is_resolved %}
+        <div class="resolution-form">
+            <h4>Provide Official Response</h4>
+            <form action="{% url 'admin_feedback_resolve' f.id %}" method="post">
+                {% csrf_token %}
+                <textarea name="response" class="response-area" placeholder="Type your response to the user here..." required></textarea>
+                <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 100px !important; font-weight: 800 !important;">
+                    Submit Resolution
+                </button>
+            </form>
+        </div>
+        {% else %}
+        <div class="admin-response">
+            <h5>Admin Response</h5>
+            <p>{{ f.response }}</p>
+        </div>
+        {% endif %}
+    </div>
+    {% empty %}
+    <div class="feedback-card" style="text-align: center; padding: 5rem;">
+        <p style="color: var(--text-muted);">No feedback messages found in the records.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

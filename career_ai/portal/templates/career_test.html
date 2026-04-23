@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Career Prediction | CareerAI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .page-header h2 {
+        font-size: 2.25rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        margin-bottom: 0.75rem;
+    }
+
+    .page-header p {
+        color: var(--text-muted);
+        font-size: 1.125rem;
+    }
+
+    .test-card {
+        background: white;
+        padding: 3rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .skills-section {
+        margin-bottom: 3rem;
+    }
+
+    .section-title {
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .skill-group {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid #f8fafc;
+    }
+
+    .skill-info label {
+        font-weight: 600;
+        color: var(--text-main);
+        font-size: 0.9375rem;
+    }
+
+    .skill-options {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    .radio-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        transition: color 0.2s;
+    }
+
+    .radio-label:hover {
+        color: var(--text-main);
+    }
+
+    .radio-label input[type="radio"] {
+        width: 1.125rem;
+        height: 1.125rem;
+        accent-color: var(--primary);
+    }
+
+    .submit-container {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        text-align: center;
+    }
+
+    @media (max-width: 600px) {
+        .skill-group {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .test-card {
+            padding: 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Assess Your Expertise</h2>
+    <p>Select your proficiency in following domains for precise career matching</p>
+</div>
+
+<div class="test-card">
+    {% if error %}
+        <div style="background: #fef2f2; color: #dc2626; padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 2rem; border: 1px solid #fecaca; font-size: 0.875rem;">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="skills-section">
+            <h3 class="section-title"><span>💻</span> Architecture & Development</h3>
+            
+            {% for skill_id, skill_name in skills.items %}
+                {% if forloop.counter <= 3 %}
+                <div class="skill-group">
+                    <div class="skill-info">
+                        <label>{{ skill_name }}</label>
+                    </div>
+                    <div class="skill-options">
+                        <label class="radio-label"><input type="radio" name="{{ skill_id }}" value="1" required> Yes</label>
+                        <label class="radio-label"><input type="radio" name="{{ skill_id }}" value="0" required> No</label>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="skills-section">
+            <h3 class="section-title"><span>📊</span> Analysis & Logic</h3>
+            {% for skill_id, skill_name in skills.items %}
+                {% if forloop.counter > 3 and forloop.counter <= 8 %}
+                <div class="skill-group">
+                    <div class="skill-info">
+                        <label>{{ skill_name }}</label>
+                    </div>
+                    <div class="skill-options">
+                        <label class="radio-label"><input type="radio" name="{{ skill_id }}" value="1" required> Yes</label>
+                        <label class="radio-label"><input type="radio" name="{{ skill_id }}" value="0" required> No</label>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="skills-section">
+            <h3 class="section-title"><span>👥</span> Professional Soft Skills</h3>
+            {% for skill_id, skill_name in skills.items %}
+                {% if forloop.counter > 8 %}
+                <div class="skill-group">
+                    <div class="skill-info">
+                        <label>{{ skill_name }}</label>
+                    </div>
+                    <div class="skill-options">
+                        <label class="radio-label"><input type="radio" name="{{ skill_id }}" value="1" required> Yes</label>
+                        <label class="radio-label"><input type="radio" name="{{ skill_id }}" value="0" required> No</label>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <div class="submit-container">
+            <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem !important; font-size: 1rem !important;">
+                Generate Recommendation
+            </button>
+            <div style="margin-top: 1.5rem;">
+                <a href="{% url 'home' %}" style="color: var(--text-muted); text-decoration: none; font-size: 0.8125rem; font-weight: 600;">← Cancel and Return</a>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

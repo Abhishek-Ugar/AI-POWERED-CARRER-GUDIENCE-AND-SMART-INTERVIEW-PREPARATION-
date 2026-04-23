@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} | CareerAI Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+    .full-width {
+        grid-column: span 2;
+    }
+    .field-group {
+        margin-bottom: 1.5rem;
+    }
+    .field-label {
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="card">
+        <h3 style="margin-bottom: 2rem; font-weight: 900;">{{ title }}</h3>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="field-group">
+                <label class="field-label">Question Text</label>
+                {{ form.question_text }}
+            </div>
+
+            <div class="form-grid">
+                <div class="field-group">
+                    <label class="field-label">Option A</label>
+                    {{ form.option_a }}
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Option B</label>
+                    {{ form.option_b }}
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Option C</label>
+                    {{ form.option_c }}
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Option D</label>
+                    {{ form.option_d }}
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="field-group">
+                    <label class="field-label">Correct Answer</label>
+                    {{ form.correct_answer }}
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Question Type</label>
+                    {{ form.question_type }}
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Difficulty</label>
+                    {{ form.difficulty }}
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label">Explanation</label>
+                {{ form.explanation }}
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                <a href="{% url 'admin_questions' %}" class="btn btn-outline">Cancel</a>
+                <button type="submit" class="btn btn-primary" style="min-width: 140px;">Save Question</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,318 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ test_type|title }} Assessment | CareerAI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .test-header-bar {
+        background: white;
+        padding: 1.5rem 2rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .test-type-label {
+        font-weight: 800;
+        font-size: 1.25rem;
+        letter-spacing: -0.02em;
+        text-transform: capitalize;
+    }
+
+    .timer-wrap {
+        background: #fef2f2;
+        color: #dc2626;
+        padding: 0.5rem 1.5rem;
+        border-radius: 100px;
+        font-weight: 800;
+        font-family: monospace;
+        font-size: 1.25rem;
+        border: 1px solid #fee2e2;
+    }
+
+    .timer-wrap.warning {
+        background: #fffbeb;
+        color: #d97706;
+        border-color: #fef3c7;
+    }
+
+    .progress-track {
+        height: 6px;
+        background: #e2e8f0;
+        border-radius: 100px;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: var(--primary);
+        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .question-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .nav-dot {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: white;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .nav-dot.current { border-color: var(--text-main); color: var(--text-main); border-width: 2px; }
+    .nav-dot.answered { background: var(--text-main); color: white; border-color: var(--text-main); }
+
+    .question-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 3rem;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 3rem;
+        transition: all 0.3s ease;
+    }
+
+    .question-prompt {
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+    }
+
+    .options-stack {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .option-btn {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.25rem 1.5rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all 0.2s;
+        background: #f8fafc;
+        font-weight: 600;
+    }
+
+    .option-btn:hover { border-color: var(--secondary); background: white; }
+    .option-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.04); }
+
+    .option-btn input { accent-color: var(--primary); width: 1.125rem; height: 1.125rem; }
+
+    .action-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+        .question-card { padding: 1.5rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="test-header-bar">
+    <div class="test-type-label">{{ test_type }} Assessment</div>
+    <div id="timer" class="timer-wrap">00:00</div>
+</div>
+
+<div class="progress-track">
+    <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+</div>
+
+<div class="question-nav" id="question-nav">
+    <!-- JS populated -->
+</div>
+
+<form id="test-form" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="test_id" value="{{ test_id }}">
+    <input type="hidden" name="answers" id="answers-input">
+    <input type="hidden" name="time_taken" id="time-taken-input">
+
+    <div id="questions-container">
+        {% for question in questions %}
+        <div class="question-card {% if not forloop.first %}hidden{% endif %}" data-question="{{ forloop.counter }}">
+            <div class="question-prompt">
+                <span style="opacity: 0.3;">{{ forloop.counter }}.</span> {{ question.question_text }}
+            </div>
+            <div class="options-stack">
+                <label class="option-btn">
+                    <input type="radio" name="question_{{ question.id }}" value="A" data-question-id="{{ question.id }}">
+                    <span>A. {{ question.option_a }}</span>
+                </label>
+                <label class="option-btn">
+                    <input type="radio" name="question_{{ question.id }}" value="B" data-question-id="{{ question.id }}">
+                    <span>B. {{ question.option_b }}</span>
+                </label>
+                <label class="option-btn">
+                    <input type="radio" name="question_{{ question.id }}" value="C" data-question-id="{{ question.id }}">
+                    <span>C. {{ question.option_c }}</span>
+                </label>
+                <label class="option-btn">
+                    <input type="radio" name="question_{{ question.id }}" value="D" data-question-id="{{ question.id }}">
+                    <span>D. {{ question.option_d }}</span>
+                </label>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="action-bar">
+        <button type="button" id="prev-btn" class="btn btn-outline" style="min-width: 140px;" disabled>Previous</button>
+        <span id="question-counter" style="font-weight: 700; font-size: 0.875rem; color: var(--text-muted);">Question 1 of {{ total_questions }}</span>
+        <button type="button" id="next-btn" class="btn btn-primary" style="min-width: 140px;">Next</button>
+        <button type="button" id="submit-btn" class="btn btn-primary hidden" style="min-width: 140px; background: #10b981 !important;">Submit Test</button>
+    </div>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const TIME_LIMIT = {{ time_limit }} * 60;
+        const TOTAL_QUESTIONS = {{ total_questions }};
+        let currentQuestion = 1;
+        let timeLeft = TIME_LIMIT;
+        let answers = {};
+        let timerInterval;
+
+        function initializeTest() {
+            generateQuestionNav();
+            setupEventListeners();
+            startTimer();
+            updateProgress();
+        }
+
+        function generateQuestionNav() {
+            const navContainer = document.getElementById('question-nav');
+            for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'nav-dot';
+                dot.textContent = i;
+                dot.onclick = () => goToQuestion(i);
+                if (i === 1) dot.classList.add('current');
+                navContainer.appendChild(dot);
+            }
+        }
+
+        function setupEventListeners() {
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const questionId = this.dataset.questionId;
+                    answers[questionId] = this.value;
+                    
+                    document.querySelectorAll(`.question-card[data-question="${currentQuestion}"] .option-btn`).forEach(btn => btn.classList.remove('selected'));
+                    this.parentElement.classList.add('selected');
+
+                    document.querySelectorAll('.nav-dot')[currentQuestion - 1].classList.add('answered');
+                    updateProgress();
+                });
+            });
+
+            document.getElementById('prev-btn').addEventListener('click', () => navigateQuestion(-1));
+            document.getElementById('next-btn').addEventListener('click', () => navigateQuestion(1));
+            document.getElementById('submit-btn').addEventListener('click', submitTest);
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) { clearInterval(timerInterval); autoSubmit(); }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const timerElement = document.getElementById('timer');
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            if (timeLeft <= 60) timerElement.classList.add('warning');
+        }
+
+        function goToQuestion(questionNum) {
+            document.querySelectorAll('.question-card').forEach(card => card.classList.add('hidden'));
+            const targetQuestion = document.querySelector(`.question-card[data-question="${questionNum}"]`);
+            if (targetQuestion) targetQuestion.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+                dot.classList.remove('current');
+                if (index + 1 === questionNum) dot.classList.add('current');
+            });
+
+            currentQuestion = questionNum;
+            updateNavigation();
+        }
+
+        function navigateQuestion(direction) {
+            const newQuestion = currentQuestion + direction;
+            if (newQuestion >= 1 && newQuestion <= TOTAL_QUESTIONS) goToQuestion(newQuestion);
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            prevBtn.disabled = currentQuestion === 1;
+            
+            if (currentQuestion === TOTAL_QUESTIONS) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+
+            document.getElementById('question-counter').textContent = `Question ${currentQuestion} of ${TOTAL_QUESTIONS}`;
+        }
+
+        function updateProgress() {
+            const answeredCount = Object.keys(answers).length;
+            document.getElementById('progress-fill').style.width = `${(answeredCount / TOTAL_QUESTIONS) * 100}%`;
+        }
+
+        function submitTest() {
+            if (Object.keys(answers).length === 0) { alert('Please answer at least one question.'); return; }
+            if (confirm('Complete Assessment?')) performSubmit();
+        }
+
+        function autoSubmit() { performSubmit(); }
+
+        function performSubmit() {
+            document.getElementById('answers-input').value = JSON.stringify(answers);
+            document.getElementById('time-taken-input').value = TIME_LIMIT - timeLeft;
+            document.getElementById('test-form').action = '{% url "submit_aptitude_test" %}';
+            document.getElementById('test-form').submit();
+        }
+
+        initializeTest();
+    });
+</script>
+{% endblock %}

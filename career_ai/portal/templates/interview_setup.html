@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Interview Setup | CareerAI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .page-header h2 {
+        font-size: 2.25rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        margin-bottom: 0.75rem;
+    }
+
+    .setup-card {
+        background: white;
+        padding: 3rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .form-group {
+        margin-bottom: 2rem;
+    }
+
+    .form-label {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 1rem;
+        display: block;
+    }
+
+    .type-selection {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .type-option {
+        border: 2px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .type-option input[type="radio"] {
+        display: none;
+    }
+
+    .type-option:hover {
+        border-color: var(--secondary);
+        background: #f8fafc;
+    }
+
+    .type-option.selected {
+        border-color: var(--primary);
+        background: rgba(37, 99, 235, 0.04);
+    }
+
+    .type-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .type-title {
+        font-weight: 600;
+        color: var(--text-main);
+    }
+
+    #skills-section {
+        display: none;
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    .skill-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .skill-checkbox:hover {
+        background: #f1f5f9;
+        border-color: var(--secondary);
+    }
+
+    .skill-checkbox input[type="checkbox"] {
+        accent-color: var(--primary);
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+
+    .submit-container {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        text-align: center;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Mock Interview Setup</h2>
+    <p style="color: var(--text-muted);">Configure your AI-powered interview session</p>
+</div>
+
+<div class="setup-card">
+    <form method="post" action="{% url 'interview_setup' %}">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label class="form-label">Select Interview Type</label>
+            <div class="type-selection">
+                <label class="type-option selected" id="hr-label">
+                    <input type="radio" name="interview_type" value="hr" checked onchange="toggleSkills()">
+                    <div class="type-icon">🤝</div>
+                    <div class="type-title">HR & Behavioral</div>
+                </label>
+                <label class="type-option" id="tech-label">
+                    <input type="radio" name="interview_type" value="technical" onchange="toggleSkills()">
+                    <div class="type-icon">💻</div>
+                    <div class="type-title">Technical</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group" id="skills-section">
+            <label class="form-label">Select Your Technical Skills (Max 3)</label>
+            <div class="skills-grid">
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="Python"> Python</label>
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="Java"> Java</label>
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="SQL Database"> SQL Database</label>
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="Machine Learning"> Machine Learning</label>
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="Web Design"> Web Design</label>
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="Data Structures"> Data Structures</label>
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="System Design"> System Design</label>
+            </div>
+            <div id="skills-error" style="color: #dc2626; font-size: 0.875rem; margin-top: 0.5rem; display: none;">
+                Please select at least 1 technical skill.
+            </div>
+        </div>
+
+        <div class="submit-container">
+            <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem !important; font-size: 1rem !important;" id="start-btn">
+                Start Mock Interview
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function toggleSkills() {
+        const type = document.querySelector('input[name="interview_type"]:checked').value;
+        const skillsSection = document.getElementById('skills-section');
+        const hrLabel = document.getElementById('hr-label');
+        const techLabel = document.getElementById('tech-label');
+
+        if (type === 'technical') {
+            skillsSection.style.display = 'block';
+            techLabel.classList.add('selected');
+            hrLabel.classList.remove('selected');
+        } else {
+            skillsSection.style.display = 'none';
+            hrLabel.classList.add('selected');
+            techLabel.classList.remove('selected');
+        }
+    }
+
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const type = document.querySelector('input[name="interview_type"]:checked').value;
+        if (type === 'technical') {
+            const checkedSkills = document.querySelectorAll('input[name="skills"]:checked');
+            if (checkedSkills.length === 0) {
+                e.preventDefault();
+                document.getElementById('skills-error').style.display = 'block';
+            } else {
+                document.getElementById('skills-error').style.display = 'none';
+            }
+        }
+    });
+
+    // Limit to 3 skills
+    const checkboxes = document.querySelectorAll('input[name="skills"]');
+    checkboxes.forEach(cb => {
+        cb.addEventListener('change', function() {
+            const checked = document.querySelectorAll('input[name="skills"]:checked').length;
+            if (checked > 3) {
+                this.checked = false;
+                alert('You can select a maximum of 3 skills for one interview session.');
+            }
+        });
+    });
+    // Handle type query parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const typeParam = urlParams.get('type');
+    if (typeParam === 'technical' || typeParam === 'hr') {
+        const radio = document.querySelector(`input[name="interview_type"][value="${typeParam}"]`);
+        if (radio) {
+            radio.checked = true;
+            toggleSkills();
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Career Recommendation | CareerAI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .result-hero {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .result-hero h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        margin-bottom: 1rem;
+    }
+
+    .recommendation-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        margin-bottom: 4rem;
+        animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card-header {
+        background: var(--text-main);
+        color: white;
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .career-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.5rem 1.5rem;
+        border-radius: 100px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 1.5rem;
+    }
+
+    .career-title {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 1.5rem;
+    }
+
+    .confidence-score {
+        font-size: 1.125rem;
+        opacity: 0.8;
+        font-weight: 600;
+    }
+
+    .card-body {
+        padding: 3rem;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 3rem;
+    }
+
+    .description-block h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .description-block p {
+        color: var(--text-muted);
+        line-height: 1.8;
+        font-size: 1.0625rem;
+    }
+
+    .skills-pillar {
+        background: #f8fafc;
+        padding: 2rem;
+        border-radius: var(--radius-sm);
+    }
+
+    .pillar-title {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 1.5rem;
+    }
+
+    .skill-check-list {
+        list-style: none;
+    }
+
+    .skill-check-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        color: var(--text-main);
+    }
+
+    .skill-check-list li span {
+        color: #10b981;
+    }
+
+    .alt-paths {
+        margin-top: 5rem;
+    }
+
+    .alt-paths h3 {
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 1.5rem;
+    }
+
+    .paths-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .path-card {
+        background: white;
+        padding: 2rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+    }
+
+    .path-card:hover {
+        border-color: var(--primary);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .path-card h4 {
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+
+    @keyframes cardEntrance {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 800px) {
+        .details-grid { grid-template-columns: 1fr; }
+        .career-title { font-size: 2rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="result-hero">
+    <h2>Analysis Complete</h2>
+</div
+
+<div class="recommendation-card">
+    <div class="card-header">
+        <span class="career-badge">Primary Match</span>
+        <h3 class="career-title">{{ primary_career }}</h3>
+        <div class="confidence-score">
+            Precision Match: {{ confidence }}%
+        </div>
+    </div>
+    
+    <div class="card-body">
+        <div class="details-grid">
+            <div class="description-block">
+                <h3>Role Definition</h3>
+                <p>{{ career_details.description }}</p>
+                
+                <div style="margin-top: 3rem; display: flex; gap: 1rem;">
+                    <a href="{% url 'interview' %}" class="btn btn-primary" style="padding: 1rem 2rem !important;">Practice Interview</a>
+                    <a href="{% url 'career_test' %}" class="btn btn-outline" style="padding: 1rem 2rem !important;">Refine Profile</a>
+                </div>
+            </div>
+
+            <div class="skills-pillar">
+                <div class="pillar-title">Critical Competencies</div>
+                {% if career_details.skills %}
+                <ul class="skill-check-list">
+                    {% for skill in career_details.skills %}
+                        <li><span>✓</span> {{ skill }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alt-paths">
+    <h3>Alternative Trajectories</h3>
+    <div class="paths-grid">
+        {% for career, score in matching_careers %}
+            {% if career != primary_career %}
+            <div class="path-card">
+                <h4>{{ career }}</h4>
+                <div style="height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden; margin-bottom: 1rem;">
+                    <div style="width: {{ score }}%; height: 100%; background: var(--primary);"></div>
+                </div>
+                <div style="font-size: 0.75rem; font-weight: 700; color: var(--secondary);">
+                    {{ score|floatformat:1 }}% COMPATIBILITY
+                </div>
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

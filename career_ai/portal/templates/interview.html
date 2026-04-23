@@ -1,0 +1,264 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Interview Preparation | CareerAI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .page-header h2 {
+        font-size: 2.25rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        margin-bottom: 0.5rem;
+    }
+
+    .track-pills {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1.5rem;
+    }
+
+    .pill {
+        background: rgba(37, 99, 235, 0.08);
+        color: var(--primary);
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .test-session {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .question-card {
+        background: white;
+        padding: 3rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 2rem;
+        animation: slideUp 0.6s ease-out;
+    }
+
+    .question-prompt {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-main);
+        line-height: 1.5;
+        margin-bottom: 2rem;
+    }
+
+    .options-grid {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .option-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.25rem 1.5rem;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .option-label:hover {
+        background: #f1f5f9;
+        border-color: var(--secondary);
+    }
+
+    .option-label.selected {
+        background: rgba(37, 99, 235, 0.04);
+        border-color: var(--primary);
+    }
+
+    .option-label input[type="radio"] {
+        margin-top: 0.2rem;
+        accent-color: var(--primary);
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+
+    .option-text {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-main);
+        line-height: 1.5;
+    }
+
+    .nav-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>{% if interview_type == 'technical' %}Technical{% else %}HR & Behavioral{% endif %} Interview</h2>
+    <div class="track-pills">
+        <div class="pill"><span>⏱️</span> <span id="countdown">Loading...</span></div>
+        <div class="pill"><span>📊</span> <span id="question-counter">Question 1 of 20</span></div>
+    </div>
+</div>
+
+<div class="test-session">
+    <div id="question-container">
+        <!-- JS rendered content -->
+    </div>
+
+    <div class="nav-toolbar">
+        <button type="button" id="prev-btn" class="btn btn-outline" style="min-width: 120px;">Previous</button>
+        <button type="button" id="next-btn" class="btn btn-primary" style="min-width: 120px;">Next</button>
+    </div>
+
+    <form method="post" id="mockInterviewForm" action="{% url 'interview' %}" style="display: none;">
+        {% csrf_token %}
+        <input type="hidden" name="time_taken" id="time_taken" value="0">
+        <input type="hidden" name="generated_questions" id="generated_questions" value="">
+        {{ questions|json_script:"questions-data" }}
+        <button type="submit" id="submit-hidden">Submit</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const timeLimit = {{ time_limit }};
+        let remaining = timeLimit;
+        const countdownEl = document.getElementById('countdown');
+        const timeTakenInput = document.getElementById('time_taken');
+        const generatedInput = document.getElementById('generated_questions');
+        const form = document.getElementById('mockInterviewForm');
+        const questionContainer = document.getElementById('question-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const questionCounter = document.getElementById('question-counter');
+
+        const questionsData = JSON.parse(document.getElementById('questions-data').textContent || '[]');
+        generatedInput.value = JSON.stringify(questionsData);
+
+        let currentQuestionIndex = 0;
+        const answers = {};
+
+        function updateTimer() {
+            const minutes = Math.floor(remaining / 60);
+            const seconds = remaining % 60;
+            countdownEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            if (remaining <= 0) {
+                clearInterval(timerInterval);
+                finishTest();
+            }
+            remaining -= 1;
+        }
+
+        const timerInterval = setInterval(updateTimer, 1000);
+        updateTimer();
+
+        function displayQuestion(index) {
+            const question = questionsData[index];
+            questionContainer.innerHTML = `
+                <div class="question-card">
+                    <div class="question-prompt">
+                        <span style="color: var(--primary); opacity: 0.5;">Q${index + 1}.</span> 
+                        ${question.prompt}
+                    </div>
+                    
+                    <div class="options-grid">
+                        ${question.options.map(option => `
+                            <label class="option-label ${answers[question.id] === option.key ? 'selected' : ''}" for="q${question.id}_${option.key}">
+                                <input type="radio" 
+                                       id="q${question.id}_${option.key}" 
+                                       name="answer_${question.id}" 
+                                       value="${option.key}"
+                                       ${answers[question.id] === option.key ? 'checked' : ''}
+                                       onchange="document.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected')); this.parentElement.classList.add('selected')">
+                                <span class="option-text"><strong>${option.key}.</strong> ${option.text}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            questionCounter.textContent = `Question ${index + 1} of ${questionsData.length}`;
+            prevBtn.style.opacity = index === 0 ? '0.3' : '1';
+            prevBtn.disabled = index === 0;
+            
+            if (index === questionsData.length - 1) {
+                nextBtn.textContent = 'Finish Test';
+                nextBtn.classList.remove('btn-primary');
+                nextBtn.style.background = '#10b981';
+                nextBtn.style.color = 'white';
+            } else {
+                nextBtn.textContent = 'Next Question';
+                nextBtn.style.background = 'var(--text-main)';
+            }
+        }
+
+        function saveAnswer() {
+            const question = questionsData[currentQuestionIndex];
+            const selected = document.querySelector(`input[name="answer_${question.id}"]:checked`);
+            if (selected) answers[question.id] = selected.value;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            saveAnswer();
+            if (currentQuestionIndex < questionsData.length - 1) {
+                currentQuestionIndex++;
+                displayQuestion(currentQuestionIndex);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                if(confirm('Ready to submit your interview session?')) finishTest();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            saveAnswer();
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion(currentQuestionIndex);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        function finishTest() {
+            saveAnswer();
+            for (const [qid, ans] of Object.entries(answers)) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = `answer_${qid}`;
+                input.value = ans;
+                form.appendChild(input);
+            }
+            timeTakenInput.value = timeLimit - Math.max(remaining, 0);
+            form.submit();
+        }
+
+        displayQuestion(0);
+    });
+</script>
+{% endblock %}

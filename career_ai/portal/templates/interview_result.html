@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Interview Results | CareerAI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .result-summary {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .result-summary h2 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        margin-bottom: 1.5rem;
+    }
+
+    .track-pills {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .pill {
+        background: rgba(37, 99, 235, 0.08);
+        color: var(--primary);
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+    }
+
+    .review-list {
+        display: grid;
+        gap: 1.5rem;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .review-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        transition: transform 0.2s;
+    }
+
+    .review-card.correct { border-left: 6px solid #10b981; }
+    .review-card.incorrect { border-left: 6px solid #ef4444; }
+
+    .review-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .status-correct { color: #10b981; }
+    .status-incorrect { color: #ef4444; }
+
+    .review-prompt {
+        font-size: 1.125rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+    }
+
+    .answer-block {
+        display: grid;
+        gap: 0.75rem;
+        font-size: 0.9375rem;
+    }
+
+    .answer-line {
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius-sm);
+        background: #f8fafc;
+    }
+
+    .answer-line.user-answer.wrong { background: #fef2f2; color: #b91c1c; }
+    .answer-line.user-answer.right { background: #f0fdf4; color: #166534; }
+    .answer-line.correct-answer { border: 1px dashed #10b981; color: #166534; }
+
+    .action-row {
+        margin-top: 4rem;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="result-summary">
+    <h2>Performance Insight</h2>
+    <div class="track-pills">
+        <div class="pill">SCORE: {{ correct_count }}/{{ total_questions }}</div>
+        <div class="pill">TIME: {{ time_minutes }}m {{ time_seconds }}s</div>
+    </div>
+</div>
+
+<div class="review-list">
+    {% for item in results %}
+        <div class="review-card {% if item.is_correct %}correct{% else %}incorrect{% endif %}">
+            <div class="review-header">
+                <span>Question {{ forloop.counter }}</span>
+                <span class="{% if item.is_correct %}status-correct{% else %}status-incorrect{% endif %}">
+                    {% if item.is_correct %}Perfect{% else %}Needs Review{% endif %}
+                </span>
+            </div>
+            
+            <div class="review-prompt">
+                {{ item.prompt }}
+            </div>
+
+            <div class="answer-block">
+                <div class="answer-line user-answer {% if item.is_correct %}right{% else %}wrong{% endif %}">
+                    <strong>Your Choice:</strong> {{ item.selected_key }}. {{ item.selected_text }}
+                </div>
+                {% if not item.is_correct %}
+                <div class="answer-line correct-answer">
+                    <strong>Expected:</strong> {{ item.correct_key }}. {{ item.correct_text }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="action-row">
+    <a href="{% url 'interview_setup' %}" class="btn btn-primary" style="padding: 1rem 3rem !important;">Start New Session</a>
+    <a href="{% url 'home' %}" class="btn btn-outline" style="padding: 1rem 3rem !important;">Back to Home</a>
+</div>
+{% endblock %}

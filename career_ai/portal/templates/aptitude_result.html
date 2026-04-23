@@ -1,0 +1,349 @@
+{% extends 'base.html' %}
+{% block title %}Assessment Report | CareerAI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .report-card {
+        background: white;
+        padding: 3rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .report-header {
+        text-align: center;
+        margin-bottom: 4rem;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 3rem;
+    }
+
+    .score-hero {
+        background: var(--text-main);
+        color: white;
+        padding: 4rem 2rem;
+        border-radius: var(--radius-md);
+        text-align: center;
+        margin-bottom: 3rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        align-items: center;
+    }
+
+    .score-main {
+        font-size: 5rem;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.05em;
+    }
+
+    .score-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        opacity: 0.7;
+    }
+
+    .grid-minor-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    .minor-stat {
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: var(--radius-sm);
+    }
+
+    .minor-stat .val {
+        font-size: 1.5rem;
+        font-weight: 800;
+        display: block;
+    }
+
+    .minor-stat .lab {
+        font-size: 0.625rem;
+        text-transform: uppercase;
+        font-weight: 600;
+        opacity: 0.6;
+    }
+
+    .jobs-section {
+        background: #f8fafc;
+        padding: 2.5rem;
+        border-radius: var(--radius-md);
+        margin-bottom: 3rem;
+    }
+
+    .job-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+    }
+
+    .job-tag {
+        background: white;
+        padding: 0.75rem 1.25rem;
+        border-radius: 100px;
+        border: 1px solid var(--border);
+        font-weight: 700;
+        font-size: 0.875rem;
+        color: var(--text-main);
+    }
+
+    .analysis-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+
+    .analysis-panel {
+        background: white;
+        padding: 2rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+    }
+
+    .panel-title {
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .review-section {
+        margin-top: 4rem;
+    }
+
+    .question-review-card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+    }
+
+    .q-header {
+        padding: 1.25rem 1.5rem;
+        background: #f8fafc;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .status-pill {
+        padding: 0.25rem 0.75rem;
+        border-radius: 100px;
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .status-correct { background: #dcfce7; color: #166534; }
+    .status-incorrect { background: #fee2e2; color: #991b1b; }
+
+    .q-body {
+        padding: 2rem;
+    }
+
+    .option-row {
+        padding: 1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        margin-bottom: 0.75rem;
+        font-size: 0.875rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .option-correct { border-color: #22c55e; background: #f0fdf4; }
+    .option-wrong { border-color: #ef4444; background: #fef2f2; }
+
+    .chart-box {
+        height: 300px;
+        position: relative;
+    }
+
+    @media (max-width: 768px) {
+        .analysis-grid { grid-template-columns: 1fr; }
+        .score-hero { grid-template-columns: 1fr; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="report-card">
+    <div class="report-header">
+        <h1 style="font-weight: 900; letter-spacing: -0.04em; margin-bottom: 0.5rem;">Assessment Report</h1>
+        <p style="color: var(--text-muted);">{{ test.test_type|upper }} • Completed on {{ test.end_time|date:"F j, Y" }}</p>
+    </div>
+
+    <div class="score-hero">
+        <div>
+            <div class="score-label">Final Efficiency</div>
+            <div class="score-main">{{ test.score_percentage|floatformat:1 }}%</div>
+        </div>
+        <div class="grid-minor-stats">
+            <div class="minor-stat">
+                <span class="val">{{ test.correct_answers }}</span>
+                <span class="lab">Correct</span>
+            </div>
+            <div class="minor-stat">
+                <span class="val">{{ test.total_questions }}</span>
+                <span class="lab">Total</span>
+            </div>
+            <div class="minor-stat">
+                <span class="val">{{ time_minutes }}:{{ time_seconds|stringformat:"02d" }}</span>
+                <span class="lab">Time</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="jobs-section">
+        <h3 style="font-weight: 800;">Recommended Career Domains</h3>
+        <p style="color: var(--text-muted); font-size: 0.875rem;">Based on your logical patterns and accuracy, these roles match your current profile.</p>
+        <div class="job-tags">
+            {% for job in job_suggestions %}
+                <span class="job-tag">{{ job }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="analysis-grid">
+        <div class="analysis-panel">
+            <div class="panel-title">📈 History Trajectory</div>
+            <div class="chart-box">
+                <canvas id="historyChart"></canvas>
+            </div>
+        </div>
+        <div class="analysis-panel">
+            <div class="panel-title">🎯 Domain Strength</div>
+            <div class="chart-box">
+                <canvas id="sectionChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="review-section">
+        <h2 style="font-weight: 900; margin-bottom: 2rem;">Analysis Summary</h2>
+        
+        {% for response in responses %}
+        <div class="question-review-card">
+            <div class="q-header">
+                <span style="font-weight: 700; font-size: 0.875rem;">Question {{ forloop.counter }}</span>
+                <span class="status-pill {% if response.is_correct %}status-correct{% else %}status-incorrect{% endif %}">
+                    {% if response.is_correct %}Correct{% else %}Incorrect{% endif %}
+                </span>
+            </div>
+            <div class="q-body">
+                <p style="font-weight: 600; margin-bottom: 1.5rem; font-size: 1.125rem;">{{ response.question.question_text }}</p>
+                
+                <div class="options-review">
+                    <div class="option-row {% if response.question.correct_answer == 'A' %}option-correct{% elif response.user_answer == 'A' %}option-wrong{% endif %}">
+                        <span>A) {{ response.question.option_a }}</span>
+                        {% if response.question.correct_answer == 'A' %}<span style="font-weight: 800; font-size: 0.6rem; text-transform: uppercase;">Correct</span>{% endif %}
+                    </div>
+                    <div class="option-row {% if response.question.correct_answer == 'B' %}option-correct{% elif response.user_answer == 'B' %}option-wrong{% endif %}">
+                        <span>B) {{ response.question.option_b }}</span>
+                        {% if response.question.correct_answer == 'B' %}<span style="font-weight: 800; font-size: 0.6rem; text-transform: uppercase;">Correct</span>{% endif %}
+                    </div>
+                    <div class="option-row {% if response.question.correct_answer == 'C' %}option-correct{% elif response.user_answer == 'C' %}option-wrong{% endif %}">
+                        <span>C) {{ response.question.option_c }}</span>
+                        {% if response.question.correct_answer == 'C' %}<span style="font-weight: 800; font-size: 0.6rem; text-transform: uppercase;">Correct</span>{% endif %}
+                    </div>
+                    <div class="option-row {% if response.question.correct_answer == 'D' %}option-correct{% elif response.user_answer == 'D' %}option-wrong{% endif %}">
+                        <span>D) {{ response.question.option_d }}</span>
+                        {% if response.question.correct_answer == 'D' %}<span style="font-weight: 800; font-size: 0.6rem; text-transform: uppercase;">Correct</span>{% endif %}
+                    </div>
+                </div>
+
+                {% if response.question.explanation %}
+                <div style="margin-top: 1.5rem; padding: 1rem; border-left: 4px solid var(--primary); background: #f8fafc; font-size: 0.8125rem;">
+                    <strong style="display: block; margin-bottom: 0.25rem;">Explainer:</strong>
+                    {{ response.question.explanation }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align: center; margin-top: 4rem; display: flex; gap: 1rem; justify-content: center;">
+        <a href="{% url 'aptitude_test_selection' %}" class="btn btn-primary">Try Another Module</a>
+        <a href="{% url 'home' %}" class="btn btn-outline">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const historyData = {{ history_data_json|safe }};
+        const sectionAccuracy = {{ section_accuracy_json|safe }};
+
+        // History Chart
+        const historyLabels = historyData.map(item => item.label);
+        const historyScores = historyData.map(item => item.score);
+        
+        new Chart(document.getElementById('historyChart'), {
+            type: 'line',
+            data: {
+                labels: historyLabels,
+                datasets: [{
+                    label: 'Trend %',
+                    data: historyScores,
+                    borderColor: '#2563eb',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: false,
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { 
+                    y: { beginAtZero: true, max: 100, grid: { display: false } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Section Chart
+        const sectionLabels = Object.keys(sectionAccuracy);
+        const sectionValues = Object.values(sectionAccuracy);
+
+        new Chart(document.getElementById('sectionChart'), {
+            type: 'bar',
+            data: {
+                labels: sectionLabels,
+                datasets: [{
+                    label: 'Accuracy %',
+                    data: sectionValues,
+                    backgroundColor: '#7c3aed',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { 
+                    y: { beginAtZero: true, max: 100, grid: { display: false } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

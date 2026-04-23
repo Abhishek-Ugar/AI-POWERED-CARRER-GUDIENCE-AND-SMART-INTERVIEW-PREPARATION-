@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Questions | CareerAI Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding-top: 3rem;
+    }
+
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2.5rem;
+    }
+
+    .filter-group {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .filter-link {
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-decoration: none;
+        background: white;
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+    }
+
+    .filter-link:hover {
+        border-color: var(--primary);
+        color: var(--text-main);
+    }
+
+    .filter-link.active {
+        background: var(--text-main);
+        color: white;
+        border-color: var(--text-main);
+    }
+
+    /* Table Card Styling - Matching Performance Section */
+    .table-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 2.5rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th {
+        text-align: left;
+        padding: 1rem;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+        letter-spacing: 0.05em;
+        font-weight: 700;
+    }
+
+    td {
+        padding: 1.5rem 1rem;
+        font-size: 0.875rem;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: top;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    .question-info h4 {
+        font-weight: 800;
+        margin-bottom: 0.25rem;
+        color: var(--text-main);
+        line-height: 1.4;
+    }
+
+    .question-info p {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+    }
+
+    .action-icons {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+    }
+
+    .icon-btn {
+        text-decoration: none;
+        font-size: 1.125rem;
+        transition: transform 0.2s;
+        display: inline-block;
+    }
+
+    .icon-btn:hover {
+        transform: scale(1.2);
+    }
+
+    .delete-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+    <div class="page-header">
+        <div class="filter-group">
+            <a href="{% url 'admin_questions' %}" class="filter-link {% if not selected_type %}active{% endif %}">All</a>
+            <a href="{% url 'admin_questions' %}?type=logical" class="filter-link {% if selected_type == 'logical' %}active{% endif %}">Logical</a>
+            <a href="{% url 'admin_questions' %}?type=quantitative" class="filter-link {% if selected_type == 'quantitative' %}active{% endif %}">Quantitative</a>
+            <a href="{% url 'admin_questions' %}?type=verbal" class="filter-link {% if selected_type == 'verbal' %}active{% endif %}">Verbal</a>
+        </div>
+        <a href="{% url 'admin_question_add' %}" class="btn btn-primary" style="padding: 0.75rem 2rem !important; border-radius: 100px !important;">
+            + Add New Question
+        </a>
+    </div>
+
+    <div class="table-card">
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 55%;">Question</th>
+                        <th>Type</th>
+                        <th>Level</th>
+                        <th>Answer</th>
+                        <th style="text-align: right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for q in questions %}
+                    <tr>
+                        <td>
+                            <div class="question-info">
+                                <h4>{{ q.question_text }}</h4>
+                                <p>{{ q.explanation|truncatechars:150 }}</p>
+                            </div>
+                        </td>
+                        <td>
+                            <span style="font-weight: 700; color: var(--secondary); font-size: 0.75rem; text-transform: uppercase;">
+                                {{ q.question_type }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge {% if q.difficulty == 'easy' %}badge-success{% elif q.difficulty == 'medium' %}badge-warning{% else %}badge-danger{% endif %}">
+                                {{ q.difficulty|title }}
+                            </span>
+                        </td>
+                        <td><strong style="color: var(--primary); font-size: 1rem;">{{ q.correct_answer }}</strong></td>
+                        <td>
+                            <div class="action-icons">
+                                <a href="{% url 'admin_question_edit' q.id %}" class="icon-btn" title="Edit">✏️</a>
+                                <form action="{% url 'admin_question_delete' q.id %}" method="post" onsubmit="return confirm('Delete this question permanently?')">
+                                    {% csrf_token %}
+                                    <button type="submit" class="icon-btn delete-btn" title="Delete">🗑️</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 5rem;">
+                            No questions found. Click the button above to add one.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
