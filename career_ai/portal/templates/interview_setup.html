@@ -7,51 +7,84 @@
 <style>
     .page-header {
         text-align: center;
-        margin-bottom: 3rem;
+        margin-bottom: 4rem;
+        animation: fadeInDown 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .page-header h2 {
-        font-size: 2.25rem;
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        margin-bottom: 0.75rem;
+        font-family: var(--font-display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+    }
+
+    .page-header p {
+        color: var(--text-muted);
+        font-size: 1.25rem;
+        font-weight: 500;
     }
 
     .setup-card {
-        background: white;
-        padding: 3rem;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow-sm);
-        max-width: 600px;
-        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(40px) saturate(200%);
+        -webkit-backdrop-filter: blur(40px) saturate(200%);
+        padding: 4rem;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(255,255,255,0.5);
+        max-width: 800px;
+        margin: 0 auto 5rem;
+        animation: fadeInUp 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .form-group {
-        margin-bottom: 2rem;
+        margin-bottom: 3.5rem;
     }
 
     .form-label {
-        font-size: 1rem;
-        font-weight: 700;
-        color: var(--text-main);
-        margin-bottom: 1rem;
-        display: block;
+        font-family: var(--font-display);
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
     }
 
     .type-selection {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 1rem;
+        gap: 1.5rem;
     }
 
     .type-option {
-        border: 2px solid var(--border);
-        border-radius: var(--radius-sm);
-        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 28px;
+        padding: 2.5rem 2rem;
         text-align: center;
         cursor: pointer;
-        transition: all 0.2s;
+        transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
     }
 
     .type-option input[type="radio"] {
@@ -59,51 +92,95 @@
     }
 
     .type-option:hover {
-        border-color: var(--secondary);
-        background: #f8fafc;
+        transform: translateY(-8px);
+        background: white;
+        border-color: var(--primary);
+        box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.15);
     }
 
     .type-option.selected {
+        background: white;
         border-color: var(--primary);
-        background: rgba(37, 99, 235, 0.04);
+        box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.2);
+    }
+
+    .type-option.selected::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 6px;
+        background: var(--primary);
     }
 
     .type-icon {
-        font-size: 2rem;
-        margin-bottom: 0.5rem;
+        width: 56px;
+        height: 56px;
+        background: var(--primary-glow);
+        color: var(--primary);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .type-option:hover .type-icon, .type-option.selected .type-icon {
+        background: var(--primary);
+        color: white;
+        transform: scale(1.1) rotate(-5deg);
     }
 
     .type-title {
-        font-weight: 600;
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 800;
         color: var(--text-main);
+        letter-spacing: -0.02em;
     }
 
     #skills-section {
         display: none;
-        animation: fadeIn 0.3s ease-out;
+        animation: slideInDown 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    @keyframes slideInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .skills-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.75rem;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1rem;
     }
 
     .skill-checkbox {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.75rem 1rem;
-        background: #f8fafc;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
+        gap: 0.75rem;
+        padding: 0.85rem 1.25rem;
+        background: rgba(255, 255, 255, 0.5);
+        border: 1.5px solid rgba(255, 255, 255, 0.8);
+        border-radius: 18px;
         cursor: pointer;
-        transition: all 0.2s;
+        transition: all 0.3s ease;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--text-main);
     }
 
     .skill-checkbox:hover {
-        background: #f1f5f9;
-        border-color: var(--secondary);
+        background: white;
+        border-color: var(--primary);
+        transform: translateX(4px);
+    }
+
+    .skill-checkbox:has(input:checked) {
+        background: white;
+        border-color: var(--primary);
+        color: var(--primary);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
     }
 
     .skill-checkbox input[type="checkbox"] {
@@ -113,15 +190,14 @@
     }
 
     .submit-container {
-        margin-top: 3rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--border);
+        margin-top: 4rem;
         text-align: center;
     }
 
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(-10px); }
-        to { opacity: 1; transform: translateY(0); }
+    @media (max-width: 600px) {
+        .type-selection { grid-template-columns: 1fr; }
+        .setup-card { padding: 2.5rem 1.5rem; border-radius: 30px; }
+        .page-header h2 { font-size: 2.5rem; }
     }
 </style>
 {% endblock %}
@@ -129,7 +205,7 @@
 {% block content %}
 <div class="page-header">
     <h2>Mock Interview Setup</h2>
-    <p style="color: var(--text-muted);">Configure your AI-powered interview session</p>
+    <p>Configure your AI-powered interview session</p>
 </div>
 
 <div class="setup-card">
@@ -137,41 +213,41 @@
         {% csrf_token %}
         
         <div class="form-group">
-            <label class="form-label">Select Interview Type</label>
+            <label class="form-label"><i data-lucide="layers" style="width:16px; height:16px;"></i> Select Interview Type</label>
             <div class="type-selection">
                 <label class="type-option selected" id="hr-label">
                     <input type="radio" name="interview_type" value="hr" checked onchange="toggleSkills()">
-                    <div class="type-icon">🤝</div>
+                    <div class="type-icon"><i data-lucide="users"></i></div>
                     <div class="type-title">HR & Behavioral</div>
                 </label>
                 <label class="type-option" id="tech-label">
                     <input type="radio" name="interview_type" value="technical" onchange="toggleSkills()">
-                    <div class="type-icon">💻</div>
+                    <div class="type-icon"><i data-lucide="terminal"></i></div>
                     <div class="type-title">Technical</div>
                 </label>
             </div>
         </div>
 
         <div class="form-group" id="skills-section">
-            <label class="form-label">Select Your Technical Skills (Max 3)</label>
+            <label class="form-label"><i data-lucide="code" style="width:16px; height:16px;"></i> Select Your Technical Skills (Max 3)</label>
             <div class="skills-grid">
                 <label class="skill-checkbox"><input type="checkbox" name="skills" value="Python"> Python</label>
                 <label class="skill-checkbox"><input type="checkbox" name="skills" value="Java"> Java</label>
                 <label class="skill-checkbox"><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
-                <label class="skill-checkbox"><input type="checkbox" name="skills" value="SQL Database"> SQL Database</label>
-                <label class="skill-checkbox"><input type="checkbox" name="skills" value="Machine Learning"> Machine Learning</label>
-                <label class="skill-checkbox"><input type="checkbox" name="skills" value="Web Design"> Web Design</label>
-                <label class="skill-checkbox"><input type="checkbox" name="skills" value="Data Structures"> Data Structures</label>
-                <label class="skill-checkbox"><input type="checkbox" name="skills" value="System Design"> System Design</label>
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="SQL Database"> SQL DB</label>
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="Machine Learning"> ML/AI</label>
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="Web Design"> UX/UI</label>
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="Data Structures"> DSA</label>
+                <label class="skill-checkbox"><input type="checkbox" name="skills" value="System Design"> System</label>
             </div>
-            <div id="skills-error" style="color: #dc2626; font-size: 0.875rem; margin-top: 0.5rem; display: none;">
-                Please select at least 1 technical skill.
+            <div id="skills-error" style="background: #fef2f2; color: #dc2626; padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.85rem; font-weight: 700; margin-top: 1.5rem; display: none; align-items: center; gap: 8px;">
+                <i data-lucide="alert-circle" style="width:16px; height:16px;"></i> Please select at least 1 technical skill.
             </div>
         </div>
 
         <div class="submit-container">
-            <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem !important; font-size: 1rem !important;" id="start-btn">
-                Start Mock Interview
+            <button type="submit" class="btn btn-primary" style="padding: 1.25rem 4rem !important; font-size: 1rem !important; box-shadow: 0 15px 35px -10px rgba(37, 99, 235, 0.45) !important;" id="start-btn">
+                Start Mock Interview <i data-lucide="arrow-right" style="width:18px; height:18px; margin-left: 10px;"></i>
             </button>
         </div>
     </form>
@@ -190,6 +266,7 @@
             skillsSection.style.display = 'block';
             techLabel.classList.add('selected');
             hrLabel.classList.remove('selected');
+            lucide.createIcons(); // Refresh icons if needed
         } else {
             skillsSection.style.display = 'none';
             hrLabel.classList.add('selected');
@@ -203,7 +280,8 @@
             const checkedSkills = document.querySelectorAll('input[name="skills"]:checked');
             if (checkedSkills.length === 0) {
                 e.preventDefault();
-                document.getElementById('skills-error').style.display = 'block';
+                const error = document.getElementById('skills-error');
+                error.style.display = 'flex';
             } else {
                 document.getElementById('skills-error').style.display = 'none';
             }
@@ -221,6 +299,7 @@
             }
         });
     });
+
     // Handle type query parameter
     const urlParams = new URLSearchParams(window.location.search);
     const typeParam = urlParams.get('type');
@@ -233,3 +312,4 @@
     }
 </script>
 {% endblock %}
+

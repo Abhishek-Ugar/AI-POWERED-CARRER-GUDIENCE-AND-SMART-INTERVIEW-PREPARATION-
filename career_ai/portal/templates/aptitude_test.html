@@ -6,177 +6,325 @@
 {% block extra_css %}
 <style>
     .test-header-bar {
-        background: white;
-        padding: 1.5rem 2rem;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(40px) saturate(200%);
+        -webkit-backdrop-filter: blur(40px) saturate(200%);
+        padding: 1.5rem 2.5rem;
+        border-radius: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 2rem;
-        box-shadow: var(--shadow-sm);
+        margin-bottom: 2.5rem;
+        box-shadow: 0 20px 40px -15px rgba(0,0,0,0.05), inset 0 0 0 1px rgba(255,255,255,0.5);
+        width: 100%;
+        max-width: 900px;
+        animation: fadeInDown 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .test-type-label {
+        font-family: var(--font-display);
         font-weight: 800;
         font-size: 1.25rem;
-        letter-spacing: -0.02em;
-        text-transform: capitalize;
+        letter-spacing: -0.03em;
+        color: var(--text-main);
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .test-type-label i {
+        color: var(--primary);
     }
 
     .timer-wrap {
-        background: #fef2f2;
-        color: #dc2626;
-        padding: 0.5rem 1.5rem;
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(12px);
+        color: #fff;
+        padding: 0.75rem 2rem;
         border-radius: 100px;
-        font-weight: 800;
-        font-family: monospace;
+        font-weight: 700;
+        font-family: var(--font-ui);
         font-size: 1.25rem;
-        border: 1px solid #fee2e2;
+        letter-spacing: 0.1em;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 
+            0 10px 25px -5px rgba(15, 23, 42, 0.4),
+            0 0 15px rgba(37, 99, 235, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .timer-wrap i {
+        color: #3b82f6;
+        animation: rotate-clock 4s infinite linear;
+        width: 24px;
+        height: 24px;
+    }
+
+    @keyframes rotate-clock {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse-timer {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(0.7); opacity: 0.5; }
     }
 
     .timer-wrap.warning {
-        background: #fffbeb;
-        color: #d97706;
-        border-color: #fef3c7;
+        background: #ef4444;
+        box-shadow: 0 10px 30px -5px rgba(239, 68, 68, 0.4);
+    }
+
+    .timer-wrap.warning .timer-dot {
+        background: #fff;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    }
+
+    .progress-container {
+        width: 100%;
+        max-width: 900px;
+        margin-bottom: 3.5rem;
     }
 
     .progress-track {
-        height: 6px;
-        background: #e2e8f0;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.6);
         border-radius: 100px;
         overflow: hidden;
-        margin-bottom: 2rem;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
     }
 
     .progress-fill {
         height: 100%;
-        background: var(--primary);
-        transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background: linear-gradient(90deg, #2563eb, #7c3aed);
+        transition: width 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        border-radius: 100px;
+        box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+        position: relative;
     }
 
-    .question-nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-bottom: 3rem;
+    .progress-fill::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        animation: shimmer 2s infinite linear;
     }
 
-    .nav-dot {
-        width: 36px;
-        height: 36px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        font-size: 0.75rem;
-        font-weight: 700;
-        background: white;
-        border: 1px solid var(--border);
-        color: var(--text-muted);
-        cursor: pointer;
-        transition: all 0.2s;
+    @keyframes shimmer {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(100%); }
     }
-
-    .nav-dot.current { border-color: var(--text-main); color: var(--text-main); border-width: 2px; }
-    .nav-dot.answered { background: var(--text-main); color: white; border-color: var(--text-main); }
 
     .question-card {
-        background: white;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        padding: 3rem;
-        box-shadow: var(--shadow-sm);
+        background: rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(40px) saturate(200%);
+        -webkit-backdrop-filter: blur(40px) saturate(200%);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 40px;
+        padding: 4.5rem;
+        box-shadow: 0 30px 60px -15px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(255,255,255,0.5);
         margin-bottom: 3rem;
-        transition: all 0.3s ease;
+        width: 100%;
+        max-width: 900px;
+        animation: cardEntrance 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    @keyframes cardEntrance {
+        from { opacity: 0; transform: translateY(40px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .question-prompt {
-        font-size: 1.25rem;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
         font-weight: 700;
-        line-height: 1.6;
-        margin-bottom: 2.5rem;
+        line-height: 1.5;
+        color: var(--text-main);
+        margin-bottom: 3.5rem;
+        letter-spacing: -0.02em;
+    }
+
+    .question-prompt .q-num {
+        font-size: 0.9rem;
+        font-weight: 900;
+        color: var(--primary);
+        background: var(--primary-glow);
+        padding: 0.5rem 1rem;
+        border-radius: 12px;
+        margin-right: 1.25rem;
+        vertical-align: middle;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
 
     .options-stack {
         display: grid;
-        gap: 1rem;
+        gap: 1.5rem;
     }
 
     .option-btn {
         display: flex;
         align-items: center;
-        gap: 1rem;
-        padding: 1.25rem 1.5rem;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
+        gap: 2rem;
+        padding: 1.75rem 2rem;
+        border: 1.5px solid rgba(255, 255, 255, 0.8);
+        border-radius: 28px;
         cursor: pointer;
-        transition: all 0.2s;
-        background: #f8fafc;
+        transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(10px);
         font-weight: 600;
+        font-size: 1rem;
+        color: var(--text-main);
+        position: relative;
     }
 
-    .option-btn:hover { border-color: var(--secondary); background: white; }
-    .option-btn.selected { border-color: var(--primary); background: rgba(37, 99, 235, 0.04); }
+    .option-btn .option-letter {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        background: white;
+        border: 1.5px solid rgba(0,0,0,0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-weight: 900;
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+    }
 
-    .option-btn input { accent-color: var(--primary); width: 1.125rem; height: 1.125rem; }
+    .option-btn:hover {
+        background: white;
+        transform: translateX(12px);
+        border-color: var(--primary);
+        box-shadow: 0 15px 35px -10px rgba(37, 99, 235, 0.15);
+    }
+
+    .option-btn:hover .option-letter {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        transform: rotate(-5deg);
+    }
+
+    .option-btn.selected {
+        background: white;
+        border-color: var(--primary);
+        box-shadow: 0 20px 45px -15px rgba(37, 99, 235, 0.2);
+        transform: translateX(15px) scale(1.02);
+    }
+
+    .option-btn.selected .option-letter {
+        background: linear-gradient(135deg, #0f172a, #2563eb);
+        color: white;
+        border-color: transparent;
+        transform: rotate(-5deg);
+    }
+
+    .option-btn input {
+        display: none;
+    }
 
     .action-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(40px);
+        padding: 1.5rem 1.5rem 1.5rem 2.5rem;
+        border-radius: 100px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 20px 40px -15px rgba(0,0,0,0.05);
+        gap: 1.5rem;
+        width: 100%;
+        max-width: 900px;
+        margin-bottom: 6rem;
+    }
+
+    #question-counter {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
     }
 
     .hidden { display: none !important; }
 
-    @media (max-width: 600px) {
-        .question-card { padding: 1.5rem; }
+    @media (max-width: 768px) {
+        .question-card { padding: 2.5rem 1.5rem; border-radius: 30px; }
+        .option-btn { padding: 1.25rem; gap: 1rem; }
+        .option-btn .option-letter { width: 44px; height: 44px; font-size: 1rem; }
+        .action-bar { flex-direction: column; border-radius: 30px; gap: 1.5rem; padding: 2rem; }
+        .test-header-bar { flex-direction: column; gap: 1.5rem; padding: 2rem; }
     }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="test-header-bar">
-    <div class="test-type-label">{{ test_type }} Assessment</div>
-    <div id="timer" class="timer-wrap">00:00</div>
+    <div class="test-type-label"><i data-lucide="award"></i> {{ test_type }} Assessment</div>
+    <div id="timer" class="timer-wrap">
+        <i data-lucide="timer"></i>
+        <span id="timer-text">00:00</span>
+    </div>
+    <div class="footer-badge" style="background: var(--primary-glow); border-color: var(--primary); color: var(--primary);">
+        <i data-lucide="shield-check" style="width:14px; height:14px; margin-right: 6px;"></i> SECURE ENVIRONMENT
+    </div>
 </div>
 
-<div class="progress-track">
-    <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+<div class="progress-container">
+    <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+    </div>
 </div>
 
-<div class="question-nav" id="question-nav">
-    <!-- JS populated -->
-</div>
 
-<form id="test-form" method="post">
+<form id="test-form" method="post" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
     {% csrf_token %}
     <input type="hidden" name="test_id" value="{{ test_id }}">
     <input type="hidden" name="answers" id="answers-input">
     <input type="hidden" name="time_taken" id="time-taken-input">
 
-    <div id="questions-container">
+    <div id="questions-container" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
         {% for question in questions %}
         <div class="question-card {% if not forloop.first %}hidden{% endif %}" data-question="{{ forloop.counter }}">
             <div class="question-prompt">
-                <span style="opacity: 0.3;">{{ forloop.counter }}.</span> {{ question.question_text }}
+                <span class="q-num">Q{{ forloop.counter }}</span> {{ question.question_text }}
             </div>
             <div class="options-stack">
                 <label class="option-btn">
                     <input type="radio" name="question_{{ question.id }}" value="A" data-question-id="{{ question.id }}">
-                    <span>A. {{ question.option_a }}</span>
+                    <div class="option-letter">A</div>
+                    <span>{{ question.option_a }}</span>
                 </label>
                 <label class="option-btn">
                     <input type="radio" name="question_{{ question.id }}" value="B" data-question-id="{{ question.id }}">
-                    <span>B. {{ question.option_b }}</span>
+                    <div class="option-letter">B</div>
+                    <span>{{ question.option_b }}</span>
                 </label>
                 <label class="option-btn">
                     <input type="radio" name="question_{{ question.id }}" value="C" data-question-id="{{ question.id }}">
-                    <span>C. {{ question.option_c }}</span>
+                    <div class="option-letter">C</div>
+                    <span>{{ question.option_c }}</span>
                 </label>
                 <label class="option-btn">
                     <input type="radio" name="question_{{ question.id }}" value="D" data-question-id="{{ question.id }}">
-                    <span>D. {{ question.option_d }}</span>
+                    <div class="option-letter">D</div>
+                    <span>{{ question.option_d }}</span>
                 </label>
             </div>
         </div>
@@ -184,42 +332,37 @@
     </div>
 
     <div class="action-bar">
-        <button type="button" id="prev-btn" class="btn btn-outline" style="min-width: 140px;" disabled>Previous</button>
-        <span id="question-counter" style="font-weight: 700; font-size: 0.875rem; color: var(--text-muted);">Question 1 of {{ total_questions }}</span>
-        <button type="button" id="next-btn" class="btn btn-primary" style="min-width: 140px;">Next</button>
-        <button type="button" id="submit-btn" class="btn btn-primary hidden" style="min-width: 140px; background: #10b981 !important;">Submit Test</button>
+        <button type="button" id="prev-btn" class="btn btn-outline" style="min-width: 120px;" disabled>
+            <i data-lucide="chevron-left" style="width:14px; height:14px; margin-right: 6px;"></i> Previous
+        </button>
+        <span id="question-counter">Question 1 of {{ total_questions }}</span>
+        <button type="button" id="next-btn" class="btn btn-primary" style="min-width: 120px;">
+            Next <i data-lucide="chevron-right" style="width:14px; height:14px; margin-left: 6px;"></i>
+        </button>
+        <button type="button" id="submit-btn" class="btn btn-primary hidden" style="min-width: 120px; background: #059669 !important;">
+            Submit <i data-lucide="check-circle" style="width:14px; height:14px; margin-left: 6px;"></i>
+        </button>
     </div>
 </form>
+
 {% endblock %}
 
 {% block extra_js %}
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const TIME_LIMIT = {{ time_limit }} * 60;
-        const TOTAL_QUESTIONS = {{ total_questions }};
+        const TIME_LIMIT = {{ time_limit|default:0 }} * 60;
+        const TOTAL_QUESTIONS = {{ total_questions|default:0 }};
         let currentQuestion = 1;
         let timeLeft = TIME_LIMIT;
         let answers = {};
         let timerInterval;
 
         function initializeTest() {
-            generateQuestionNav();
             setupEventListeners();
             startTimer();
             updateProgress();
         }
 
-        function generateQuestionNav() {
-            const navContainer = document.getElementById('question-nav');
-            for (let i = 1; i <= TOTAL_QUESTIONS; i++) {
-                const dot = document.createElement('div');
-                dot.className = 'nav-dot';
-                dot.textContent = i;
-                dot.onclick = () => goToQuestion(i);
-                if (i === 1) dot.classList.add('current');
-                navContainer.appendChild(dot);
-            }
-        }
 
         function setupEventListeners() {
             document.querySelectorAll('input[type="radio"]').forEach(radio => {
@@ -230,7 +373,6 @@
                     document.querySelectorAll(`.question-card[data-question="${currentQuestion}"] .option-btn`).forEach(btn => btn.classList.remove('selected'));
                     this.parentElement.classList.add('selected');
 
-                    document.querySelectorAll('.nav-dot')[currentQuestion - 1].classList.add('answered');
                     updateProgress();
                 });
             });
@@ -251,9 +393,10 @@
         function updateTimerDisplay() {
             const minutes = Math.floor(timeLeft / 60);
             const seconds = timeLeft % 60;
-            const timerElement = document.getElementById('timer');
-            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-            if (timeLeft <= 60) timerElement.classList.add('warning');
+            const timerText = document.getElementById('timer-text');
+            const timerWrap = document.getElementById('timer');
+            timerText.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            if (timeLeft <= 60) timerWrap.classList.add('warning');
         }
 
         function goToQuestion(questionNum) {
@@ -261,10 +404,7 @@
             const targetQuestion = document.querySelector(`.question-card[data-question="${questionNum}"]`);
             if (targetQuestion) targetQuestion.classList.remove('hidden');
 
-            document.querySelectorAll('.nav-dot').forEach((dot, index) => {
-                dot.classList.remove('current');
-                if (index + 1 === questionNum) dot.classList.add('current');
-            });
+
 
             currentQuestion = questionNum;
             updateNavigation();

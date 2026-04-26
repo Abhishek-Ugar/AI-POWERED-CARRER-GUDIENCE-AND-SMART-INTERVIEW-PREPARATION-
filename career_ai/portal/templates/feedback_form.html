@@ -7,109 +7,180 @@
 <style>
     .page-header {
         text-align: center;
-        margin-bottom: 3rem;
-        animation: fadeInDown 0.6s ease-out;
+        margin-bottom: 4rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .ai-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--primary-glow);
+        color: var(--primary);
+        padding: 0.6rem 1.25rem;
+        border-radius: 100px;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(37, 99, 235, 0.2);
+        box-shadow: 0 0 20px rgba(37, 99, 235, 0.1);
+        animation: aiPulse 2s infinite ease-in-out;
+    }
+
+    @keyframes aiPulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.1);
+        }
+
+        50% {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.3);
+        }
     }
 
     .page-header h2 {
-        font-size: 2.25rem;
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        margin-bottom: 0.75rem;
-        color: var(--text-main);
+        font-family: var(--font-display);
+        font-size: 3.5rem;
+        font-weight: 300;
+        letter-spacing: 0.05em;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-transform: uppercase;
+        filter: drop-shadow(0 10px 20px rgba(37, 99, 235, 0.1));
     }
 
     .feedback-card {
-        background: white;
-        padding: 3rem;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow-sm);
-        max-width: 600px;
+        background: var(--surface);
+        backdrop-filter: blur(30px) saturate(180%);
+        -webkit-backdrop-filter: blur(30px) saturate(180%);
+        padding: 4rem;
+        border-radius: 40px;
+        border: 1px solid var(--border-glass);
+        box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.1);
+        max-width: 700px;
         margin: 0 auto;
-        animation: fadeInUp 0.8s ease-out;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feedback-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(37, 99, 235, 0.05) 1.5px, transparent 1.5px);
+        background-size: 30px 30px;
+        opacity: 0.5;
+        pointer-events: none;
     }
 
     .form-group {
-        margin-bottom: 1.5rem;
+        margin-bottom: 2.5rem;
+        position: relative;
+        z-index: 1;
     }
 
     .form-label {
-        font-size: 0.875rem;
-        font-weight: 700;
+        font-family: var(--font-display);
+        font-size: 0.75rem;
+        font-weight: 800;
         color: var(--text-main);
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.75rem;
         display: block;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.15em;
+        opacity: 0.8;
     }
 
-    .form-input, .form-textarea {
+    .form-input,
+    .form-textarea {
         width: 100%;
-        padding: 0.75rem 1rem;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
-        font-family: var(--font-main);
+        padding: 1.25rem 1.5rem;
+        border: 1.5px solid rgba(0, 0, 0, 0.05);
+        border-radius: 16px;
+        font-family: var(--font-ui);
         font-size: 1rem;
-        transition: all 0.2s;
-        background: #f8fafc;
+        font-weight: 500;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: rgba(255, 255, 255, 0.5);
+        color: var(--text-main);
     }
 
-    .form-input:focus, .form-textarea:focus {
+    .form-input:focus,
+    .form-textarea:focus {
         outline: none;
         border-color: var(--primary);
         background: white;
-        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.1);
+        transform: translateY(-2px);
     }
 
     .form-textarea {
-        min-height: 150px;
+        min-height: 180px;
         resize: vertical;
     }
 
     .submit-container {
-        margin-top: 2rem;
+        margin-top: 3rem;
         display: flex;
-        gap: 1rem;
-        justify-content: flex-end;
+        gap: 1.5rem;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%) !important;
+        border: none !important;
+        color: white !important;
+        box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.5);
     }
 
     .error-text {
-        color: #dc2626;
+        color: #ef4444;
         font-size: 0.75rem;
-        margin-top: 0.25rem;
-        font-weight: 500;
-    }
-
-    @keyframes fadeInUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeInDown {
-        from { opacity: 0; transform: translateY(-10px); }
-        to { opacity: 1; transform: translateY(0); }
+        margin-top: 0.5rem;
+        font-weight: 600;
     }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="page-header">
-    <h2>Share Your Experience</h2>
-    <p style="color: var(--text-muted);">Your feedback helps us build a better platform for everyone.</p>
+    <div class="ai-badge">
+        <i data-lucide="message-square" style="width: 16px; height: 16px;"></i>
+        Direct Feedback Channel
+    </div>
+    <h2>How's your experience?</h2>
+    <p
+        style="color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem;">
+        Your insights drive our neural development.</p>
 </div>
 
 <div class="feedback-card">
     <form method="post" novalidate>
         {% csrf_token %}
-        
+
         <div class="form-group">
             <label for="id_subject" class="form-label">Subject</label>
             {{ form.subject }}
             {% if form.subject.errors %}
-                {% for error in form.subject.errors %}
-                    <div class="error-text">{{ error }}</div>
-                {% endfor %}
+            {% for error in form.subject.errors %}
+            <div class="error-text">{{ error }}</div>
+            {% endfor %}
             {% endif %}
         </div>
 
@@ -117,15 +188,17 @@
             <label for="id_message" class="form-label">Message</label>
             {{ form.message }}
             {% if form.message.errors %}
-                {% for error in form.message.errors %}
-                    <div class="error-text">{{ error }}</div>
-                {% endfor %}
+            {% for error in form.message.errors %}
+            <div class="error-text">{{ error }}</div>
+            {% endfor %}
             {% endif %}
         </div>
 
         <div class="submit-container">
-            <a href="{% url 'home' %}" class="btn btn-outline" style="min-width: 120px;">Cancel</a>
-            <button type="submit" class="btn btn-primary" style="min-width: 150px;">Send Feedback</button>
+            <a href="{% url 'home' %}" class="btn btn-outline"
+                style="min-width: 150px; padding: 1rem !important;">Discard</a>
+            <button type="submit" class="btn btn-primary" style="min-width: 200px; padding: 1rem !important;">Submit
+                Insights</button>
         </div>
     </form>
 </div>

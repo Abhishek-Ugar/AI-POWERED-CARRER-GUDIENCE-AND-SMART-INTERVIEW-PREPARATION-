@@ -11,45 +11,54 @@
     }
 
     .page-header h2 {
-        font-size: 2.25rem;
-        font-weight: 800;
-        letter-spacing: -0.025em;
+        font-family: var(--font-display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
     }
 
     .instructions-card {
-        background: white;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(40px) saturate(200%);
+        -webkit-backdrop-filter: blur(40px) saturate(200%);
         padding: 2.5rem;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--border);
-        margin-bottom: 3rem;
-        box-shadow: var(--shadow-sm);
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        margin-bottom: 4rem;
+        box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
     }
 
     .instructions-card h3 {
-        font-size: 1rem;
-        font-weight: 700;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.1em;
         margin-bottom: 1.5rem;
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        color: var(--secondary);
+        gap: 0.75rem;
+        color: var(--primary);
     }
 
     .instructions-card ul {
         list-style: none;
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 1rem;
+        gap: 1.25rem;
     }
 
     .instructions-card li {
         display: flex;
         align-items: flex-start;
         gap: 0.75rem;
-        font-size: 0.875rem;
-        color: var(--text-muted);
+        font-size: 0.95rem;
+        color: var(--text-main);
+        font-weight: 500;
         line-height: 1.5;
     }
 
@@ -57,6 +66,8 @@
         content: "•";
         color: var(--primary);
         font-weight: 900;
+        font-size: 1.25rem;
+        line-height: 1;
     }
 
     .assessment-grid {
@@ -74,16 +85,19 @@
     }
 
     .assessment-card {
-        background: white;
+        background: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(40px) saturate(200%);
+        -webkit-backdrop-filter: blur(40px) saturate(200%);
         padding: 2.5rem;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--border);
-        transition: all 0.3s ease;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         position: relative;
         overflow: hidden;
+        box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
     }
 
     .assessment-card::before {
@@ -92,15 +106,15 @@
         top: 0;
         left: 0;
         width: 100%;
-        height: 4px;
-        background: var(--border);
-        transition: background 0.3s ease;
+        height: 5px;
+        background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(255,255,255,0.2));
+        transition: all 0.4s ease;
     }
 
     .assessment-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-md);
-        border-color: var(--primary);
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+        background: rgba(255, 255, 255, 0.6);
     }
 
     .assessment-card:hover::before {
@@ -108,9 +122,12 @@
     }
 
     .assessment-card h3 {
-        font-size: 1.25rem;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
         font-weight: 800;
+        letter-spacing: -0.01em;
         margin-bottom: 1.5rem;
+        color: var(--text-main);
     }
 
     .card-meta {
@@ -120,30 +137,31 @@
     }
 
     .meta-item {
-        font-size: 0.75rem;
-        font-weight: 700;
+        font-size: 0.7rem;
+        font-weight: 800;
         color: var(--secondary);
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.1em;
     }
 
     .meta-item span {
         display: block;
-        font-size: 1.125rem;
+        font-size: 1.2rem;
+        font-weight: 700;
         color: var(--text-main);
-        margin-top: 0.25rem;
+        margin-top: 0.3rem;
         text-transform: none;
         letter-spacing: normal;
     }
 
     .btn-full-width {
         width: 100%;
-        padding: 0.875rem !important;
+        padding: 0.85rem !important;
     }
 
     .highlight-card {
-        border-color: rgba(37, 99, 235, 0.2);
-        background: rgba(37, 99, 235, 0.02);
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(37, 99, 235, 0.1) 100%);
+        border: 1px solid rgba(37, 99, 235, 0.3);
     }
 
     .highlight-card::before {
@@ -158,7 +176,7 @@
 </div>
 
 <div class="instructions-card">
-    <h3><span>📢</span> Session Guidelines</h3>
+    <h3><i data-lucide="info" style="width: 20px; height: 20px;"></i> Session Guidelines</h3>
     <ul>
         <li>Proctored environment with active timer</li>
         <li>Multiple-choice navigation enabled</li>

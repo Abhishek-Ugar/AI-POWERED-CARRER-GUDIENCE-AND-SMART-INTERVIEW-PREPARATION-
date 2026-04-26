@@ -7,91 +7,184 @@
 <style>
     .result-summary {
         text-align: center;
-        margin-bottom: 4rem;
+        margin-bottom: 5rem;
+        animation: fadeInDown 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .result-summary h2 {
-        font-size: 2.5rem;
-        font-weight: 800;
+        font-family: var(--font-display);
+        font-size: 3.5rem;
+        font-weight: 900;
         letter-spacing: -0.04em;
+        background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
         margin-bottom: 1.5rem;
     }
 
-    .track-pills {
+    .performance-card {
+        background: rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(40px) saturate(200%);
+        -webkit-backdrop-filter: blur(40px) saturate(200%);
+        padding: 3rem;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(255,255,255,0.5);
+        max-width: 600px;
+        margin: 0 auto 5rem;
         display: flex;
-        gap: 1rem;
         justify-content: center;
+        gap: 3rem;
+        align-items: center;
     }
 
-    .pill {
-        background: rgba(37, 99, 235, 0.08);
-        color: var(--primary);
-        padding: 0.5rem 1.25rem;
-        border-radius: 100px;
-        font-size: 0.8125rem;
-        font-weight: 700;
+    .stat-box {
+        text-align: center;
+    }
+
+    .stat-label {
+        font-family: var(--font-display);
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: var(--text-main);
+        letter-spacing: -0.02em;
     }
 
     .review-list {
         display: grid;
-        gap: 1.5rem;
-        max-width: 800px;
+        gap: 2rem;
+        max-width: 900px;
         margin: 0 auto;
     }
 
     .review-card {
-        background: white;
-        padding: 2.5rem;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--border);
-        transition: transform 0.2s;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(30px);
+        padding: 3rem;
+        border-radius: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        position: relative;
+        overflow: hidden;
+        animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .review-card.correct { border-left: 6px solid #10b981; }
-    .review-card.incorrect { border-left: 6px solid #ef4444; }
+    @keyframes cardEntrance {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .review-card::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; bottom: 0;
+        width: 8px;
+    }
+
+    .review-card.correct::before { background: #10b981; }
+    .review-card.incorrect::before { background: #ef4444; }
+
+    .review-card:hover {
+        transform: translateY(-8px);
+        background: white;
+        box-shadow: 0 20px 40px -15px rgba(0,0,0,0.05);
+    }
 
     .review-header {
         display: flex;
         justify-content: space-between;
-        margin-bottom: 1.5rem;
-        font-size: 0.75rem;
-        font-weight: 700;
+        margin-bottom: 2rem;
+        font-family: var(--font-display);
+        font-size: 0.8rem;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.1em;
     }
 
-    .status-correct { color: #10b981; }
-    .status-incorrect { color: #ef4444; }
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0.5rem 1rem;
+        border-radius: 100px;
+        font-size: 0.75rem;
+    }
+
+    .status-correct { background: #d1fae5; color: #065f46; }
+    .status-incorrect { background: #fee2e2; color: #991b1b; }
 
     .review-prompt {
-        font-size: 1.125rem;
-        font-weight: 700;
-        margin-bottom: 1.5rem;
-        line-height: 1.5;
+        font-size: 1.35rem;
+        font-weight: 800;
+        margin-bottom: 2.5rem;
+        line-height: 1.4;
+        color: var(--text-main);
+        letter-spacing: -0.01em;
     }
 
     .answer-block {
         display: grid;
-        gap: 0.75rem;
-        font-size: 0.9375rem;
+        gap: 1rem;
     }
 
     .answer-line {
-        padding: 0.75rem 1rem;
-        border-radius: var(--radius-sm);
-        background: #f8fafc;
+        padding: 1.25rem 1.5rem;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
     }
 
-    .answer-line.user-answer.wrong { background: #fef2f2; color: #b91c1c; }
-    .answer-line.user-answer.right { background: #f0fdf4; color: #166534; }
-    .answer-line.correct-answer { border: 1px dashed #10b981; color: #166534; }
+    .answer-line i { flex-shrink: 0; }
+
+    .user-answer.right { background: #f0fdf4; color: #166534; border: 1.5px solid #dcfce7; }
+    .user-answer.wrong { background: #fef2f2; color: #991b1b; border: 1.5px solid #fee2e2; }
+    .correct-answer { background: #f8fafc; color: #065f46; border: 1.5px dashed #10b981; }
 
     .action-row {
-        margin-top: 4rem;
-        text-align: center;
+        margin-top: 6rem;
+        padding: 3rem;
+        background: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(20px);
+        border-radius: 100px;
         display: flex;
         justify-content: center;
-        gap: 1.5rem;
+        gap: 2rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .action-row .btn {
+        padding: 1.25rem 3rem !important;
+        font-size: 1rem !important;
+        border-radius: 100px !important;
+    }
+
+    @media (max-width: 768px) {
+        .performance-card { flex-direction: column; gap: 2rem; padding: 2.5rem; border-radius: 30px; }
+        .review-card { padding: 2rem 1.5rem; border-radius: 24px; }
+        .review-prompt { font-size: 1.15rem; }
+        .action-row { flex-direction: column; border-radius: 30px; gap: 1rem; padding: 2rem; }
+        .action-row .btn { width: 100%; }
+        .result-summary h2 { font-size: 2.5rem; }
     }
 </style>
 {% endblock %}
@@ -99,33 +192,44 @@
 {% block content %}
 <div class="result-summary">
     <h2>Performance Insight</h2>
-    <div class="track-pills">
-        <div class="pill">SCORE: {{ correct_count }}/{{ total_questions }}</div>
-        <div class="pill">TIME: {{ time_minutes }}m {{ time_seconds }}s</div>
+</div>
+
+<div class="performance-card">
+    <div class="stat-box">
+        <div class="stat-label">Precision Score</div>
+        <div class="stat-value">{{ correct_count }}/{{ total_questions }}</div>
+    </div>
+    <div style="width: 1px; height: 50px; background: rgba(0,0,0,0.1);"></div>
+    <div class="stat-box">
+        <div class="stat-label">Time Invested</div>
+        <div class="stat-value">{{ time_minutes }}m {{ time_seconds }}s</div>
     </div>
 </div>
 
 <div class="review-list">
     {% for item in results %}
-        <div class="review-card {% if item.is_correct %}correct{% else %}incorrect{% endif %}">
+        <div class="review-card {% if item.is_correct %}correct{% else %}incorrect{% endif %}" style="animation-delay: {{ forloop.counter0|add:0.1 }}s;">
             <div class="review-header">
-                <span>Question {{ forloop.counter }}</span>
-                <span class="{% if item.is_correct %}status-correct{% else %}status-incorrect{% endif %}">
-                    {% if item.is_correct %}Perfect{% else %}Needs Review{% endif %}
+                <span style="color: var(--primary);">ANALYSIS 0{{ forloop.counter }}</span>
+                <span class="status-badge {% if item.is_correct %}status-correct{% else %}status-incorrect{% endif %}">
+                    <i data-lucide="{% if item.is_correct %}check-circle-2{% else %}alert-circle{% endif %}" style="width:14px; height:14px;"></i>
+                    {% if item.is_correct %}Exceptional{% else %}Needs Refinement{% endif %}
                 </span>
             </div>
             
             <div class="review-prompt">
                 {{ item.prompt }}
-            </div>
-
+            </div> 
+ 
             <div class="answer-block">
                 <div class="answer-line user-answer {% if item.is_correct %}right{% else %}wrong{% endif %}">
-                    <strong>Your Choice:</strong> {{ item.selected_key }}. {{ item.selected_text }}
+                    <i data-lucide="{% if item.is_correct %}check-circle-2{% else %}x-circle{% endif %}" style="width:18px; height:18px;"></i>
+                    <span><strong>Your Choice:</strong> {{ item.selected_key }}. {{ item.selected_text }}</span>
                 </div>
                 {% if not item.is_correct %}
                 <div class="answer-line correct-answer">
-                    <strong>Expected:</strong> {{ item.correct_key }}. {{ item.correct_text }}
+                    <i data-lucide="target" style="width:18px; height:18px;"></i>
+                    <span><strong>Expert Recommendation:</strong> {{ item.correct_key }}. {{ item.correct_text }}</span>
                 </div>
                 {% endif %}
             </div>
@@ -134,7 +238,11 @@
 </div>
 
 <div class="action-row">
-    <a href="{% url 'interview_setup' %}" class="btn btn-primary" style="padding: 1rem 3rem !important;">Start New Session</a>
-    <a href="{% url 'home' %}" class="btn btn-outline" style="padding: 1rem 3rem !important;">Back to Home</a>
+    <a href="{% url 'interview_setup' %}" class="btn btn-primary">
+        Start New Session <i data-lucide="refresh-cw" style="width:18px; height:18px; margin-left: 10px;"></i>
+    </a>
+    <a href="{% url 'home' %}" class="btn btn-outline">
+        Exit to Dashboard <i data-lucide="layout-dashboard" style="width:18px; height:18px; margin-left: 10px;"></i>
+    </a>
 </div>
 {% endblock %}

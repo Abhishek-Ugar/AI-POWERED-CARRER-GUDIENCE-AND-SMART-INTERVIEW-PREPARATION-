@@ -7,105 +7,209 @@
 <style>
     .page-header {
         text-align: center;
-        margin-bottom: 3rem;
+        margin-bottom: 5rem;
+        animation: fadeInDown 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .page-header h2 {
-        font-size: 2.25rem;
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        margin-bottom: 0.75rem;
+        font-family: var(--font-display);
+        font-size: 4rem;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+        background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
     }
 
     .page-header p {
         color: var(--text-muted);
-        font-size: 1.125rem;
-    }
-
-    .test-card {
-        background: white;
-        padding: 3rem;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow-sm);
-        max-width: 800px;
+        font-size: 1.25rem;
+        font-weight: 500;
+        max-width: 600px;
         margin: 0 auto;
     }
 
+    .form-container {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto 5rem;
+    }
+
     .skills-section {
-        margin-bottom: 3rem;
+        margin-bottom: 5rem;
+        animation: fadeInUp 1s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .section-title {
-        font-size: 0.8125rem;
-        font-weight: 700;
-        color: var(--text-muted);
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: var(--primary);
         text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: 1.5rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 1px solid var(--border);
+        letter-spacing: 0.2em;
+        margin-bottom: 2.5rem;
         display: flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 1.25rem;
     }
 
-    .skill-group {
+    .section-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(37, 99, 235, 0.2), transparent);
+    }
+
+    .section-title i {
+        background: var(--primary);
+        color: white;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        padding: 1rem 0;
-        border-bottom: 1px solid #f8fafc;
+        justify-content: center;
+        box-shadow: 0 8px 16px rgba(37, 99, 235, 0.25);
     }
 
-    .skill-info label {
-        font-weight: 600;
-        color: var(--text-main);
-        font-size: 0.9375rem;
-    }
-
-    .skill-options {
-        display: flex;
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
         gap: 1.5rem;
     }
 
-    .radio-label {
+    .skill-card {
+        background: rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(40px) saturate(200%);
+        -webkit-backdrop-filter: blur(40px) saturate(200%);
+        padding: 1.75rem;
+        border-radius: 28px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05), inset 0 0 0 1px rgba(255,255,255,0.5);
+    }
+
+    .skill-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        background: rgba(255, 255, 255, 0.6);
+        border-color: var(--primary);
+        box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.15);
+    }
+
+    .skill-label-group {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        cursor: pointer;
-        font-size: 0.875rem;
-        font-weight: 500;
-        color: var(--text-muted);
-        transition: color 0.2s;
+        gap: 1rem;
     }
 
-    .radio-label:hover {
+    .skill-icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         color: var(--text-main);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        transition: all 0.3s ease;
     }
 
-    .radio-label input[type="radio"] {
-        width: 1.125rem;
-        height: 1.125rem;
-        accent-color: var(--primary);
+    .skill-card:hover .skill-icon-box {
+        background: var(--primary-glow);
+        color: var(--primary);
+        transform: rotate(-5deg);
     }
 
-    .submit-container {
-        margin-top: 3rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--border);
-        text-align: center;
+    .skill-label-group label {
+        font-weight: 700;
+        color: var(--text-main);
+        font-size: 1.05rem;
+        letter-spacing: -0.01em;
     }
 
-    @media (max-width: 600px) {
-        .skill-group {
+    .toggle-pill {
+        display: flex;
+        background: rgba(0, 0, 0, 0.04);
+        padding: 4px;
+        border-radius: 100px;
+        border: 1px solid rgba(0, 0, 0, 0.02);
+    }
+
+    .toggle-pill label {
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+        color: var(--text-muted);
+    }
+
+    .toggle-pill input {
+        display: none;
+    }
+
+    /* Selection Logic */
+    .toggle-pill label:has(input[value="1"]):hover { color: #059669; }
+    .toggle-pill label:has(input[value="0"]):hover { color: #dc2626; }
+
+    .toggle-pill label:has(input[value="1"]:checked) {
+        background: #059669;
+        color: white;
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+    }
+
+    .toggle-pill label:has(input[value="0"]:checked) {
+        background: #dc2626;
+        color: white;
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+    }
+
+    .submit-bar {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(40px);
+        padding: 2rem 3rem;
+        border-radius: 100px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 20px 50px -15px rgba(0,0,0,0.1);
+        margin-top: 4rem;
+    }
+
+    .submit-bar p {
+        font-weight: 600;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+        .submit-bar {
             flex-direction: column;
-            align-items: flex-start;
-            gap: 0.75rem;
+            gap: 1.5rem;
+            border-radius: 32px;
+            text-align: center;
+            padding: 2rem;
         }
-        .test-card {
-            padding: 1.5rem;
-        }
+        .page-header h2 { font-size: 2.75rem; }
     }
 </style>
 {% endblock %}
@@ -113,12 +217,13 @@
 {% block content %}
 <div class="page-header">
     <h2>Assess Your Expertise</h2>
-    <p>Select your proficiency in following domains for precise career matching</p>
+    <p>Unlock personalized career insights by defining your core professional toolkit.</p>
 </div>
 
-<div class="test-card">
+<div class="form-container">
     {% if error %}
-        <div style="background: #fef2f2; color: #dc2626; padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 2rem; border: 1px solid #fecaca; font-size: 0.875rem;">
+        <div style="background: #fef2f2; color: #dc2626; padding: 1.25rem; border-radius: 20px; margin-bottom: 3rem; border: 1px solid #fecaca; font-size: 0.95rem; font-weight: 600; display: flex; align-items: center; gap: 12px; animation: shake 0.5s;">
+            <i data-lucide="alert-circle"></i>
             {{ error }}
         </div>
     {% endif %}
@@ -126,66 +231,97 @@
     <form method="post">
         {% csrf_token %}
 
+        <!-- Architecture & Development -->
         <div class="skills-section">
-            <h3 class="section-title"><span>💻</span> Architecture & Development</h3>
-            
-            {% for skill_id, skill_name in skills.items %}
-                {% if forloop.counter <= 3 %}
-                <div class="skill-group">
-                    <div class="skill-info">
-                        <label>{{ skill_name }}</label>
+            <h3 class="section-title">
+                <i><i data-lucide="terminal"></i></i> 
+                Architecture & Development
+            </h3>
+            <div class="skills-grid">
+                {% for skill_id, skill_name in skills.items %}
+                    {% if skill_id in 'python,java,javascript' %}
+                    <div class="skill-card">
+                        <div class="skill-label-group">
+                            <div class="skill-icon-box">
+                                <i data-lucide="{% if skill_id == 'python' %}code{% elif skill_id == 'java' %}coffee{% else %}globe{% endif %}" style="width:20px; height:20px;"></i>
+                            </div>
+                            <label>{{ skill_name }}</label>
+                        </div>
+                        <div class="toggle-pill">
+                            <label><input type="radio" name="{{ skill_id }}" value="1" required> Yes</label>
+                            <label><input type="radio" name="{{ skill_id }}" value="0" required> No</label>
+                        </div>
                     </div>
-                    <div class="skill-options">
-                        <label class="radio-label"><input type="radio" name="{{ skill_id }}" value="1" required> Yes</label>
-                        <label class="radio-label"><input type="radio" name="{{ skill_id }}" value="0" required> No</label>
-                    </div>
-                </div>
-                {% endif %}
-            {% endfor %}
+                    {% endif %}
+                {% endfor %}
+            </div>
         </div>
 
+        <!-- Data & Logic -->
         <div class="skills-section">
-            <h3 class="section-title"><span>📊</span> Analysis & Logic</h3>
-            {% for skill_id, skill_name in skills.items %}
-                {% if forloop.counter > 3 and forloop.counter <= 8 %}
-                <div class="skill-group">
-                    <div class="skill-info">
-                        <label>{{ skill_name }}</label>
+            <h3 class="section-title">
+                <i><i data-lucide="database"></i></i> 
+                Analysis & Intelligence
+            </h3>
+            <div class="skills-grid">
+                {% for skill_id, skill_name in skills.items %}
+                    {% if skill_id in 'sql_database,math,statistics,machine_learning,analytical' %}
+                    <div class="skill-card">
+                        <div class="skill-label-group">
+                            <div class="skill-icon-box">
+                                <i data-lucide="{% if skill_id == 'sql_database' %}database{% elif skill_id == 'math' %}calculator{% elif skill_id == 'statistics' %}bar-chart-2{% elif skill_id == 'machine_learning' %}cpu{% else %}search{% endif %}" style="width:20px; height:20px;"></i>
+                            </div>
+                            <label>{{ skill_name }}</label>
+                        </div>
+                        <div class="toggle-pill">
+                            <label><input type="radio" name="{{ skill_id }}" value="1" required> Yes</label>
+                            <label><input type="radio" name="{{ skill_id }}" value="0" required> No</label>
+                        </div>
                     </div>
-                    <div class="skill-options">
-                        <label class="radio-label"><input type="radio" name="{{ skill_id }}" value="1" required> Yes</label>
-                        <label class="radio-label"><input type="radio" name="{{ skill_id }}" value="0" required> No</label>
-                    </div>
-                </div>
-                {% endif %}
-            {% endfor %}
+                    {% endif %}
+                {% endfor %}
+            </div>
         </div>
 
+        <!-- Professional Soft Skills -->
         <div class="skills-section">
-            <h3 class="section-title"><span>👥</span> Professional Soft Skills</h3>
-            {% for skill_id, skill_name in skills.items %}
-                {% if forloop.counter > 8 %}
-                <div class="skill-group">
-                    <div class="skill-info">
-                        <label>{{ skill_name }}</label>
+            <h3 class="section-title">
+                <i><i data-lucide="users"></i></i> 
+                Creative & Strategic
+            </h3>
+            <div class="skills-grid">
+                {% for skill_id, skill_name in skills.items %}
+                    {% if skill_id in 'web_design,problem_solving,communication,leadership' %}
+                    <div class="skill-card">
+                        <div class="skill-label-group">
+                            <div class="skill-icon-box">
+                                <i data-lucide="{% if skill_id == 'web_design' %}palette{% elif skill_id == 'problem_solving' %}zap{% elif skill_id == 'communication' %}message-square{% else %}award{% endif %}" style="width:20px; height:20px;"></i>
+                            </div>
+                            <label>{{ skill_name }}</label>
+                        </div>
+                        <div class="toggle-pill">
+                            <label><input type="radio" name="{{ skill_id }}" value="1" required> Yes</label>
+                            <label><input type="radio" name="{{ skill_id }}" value="0" required> No</label>
+                        </div>
                     </div>
-                    <div class="skill-options">
-                        <label class="radio-label"><input type="radio" name="{{ skill_id }}" value="1" required> Yes</label>
-                        <label class="radio-label"><input type="radio" name="{{ skill_id }}" value="0" required> No</label>
-                    </div>
-                </div>
-                {% endif %}
-            {% endfor %}
+                    {% endif %}
+                {% endfor %}
+            </div>
         </div>
 
-        <div class="submit-container">
-            <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem !important; font-size: 1rem !important;">
-                Generate Recommendation
-            </button>
-            <div style="margin-top: 1.5rem;">
-                <a href="{% url 'home' %}" style="color: var(--text-muted); text-decoration: none; font-size: 0.8125rem; font-weight: 600;">← Cancel and Return</a>
+        <div class="submit-bar">
+            <p>Ready to discover your professional destiny?</p>
+            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                <a href="{% url 'home' %}" class="btn btn-outline" style="min-width: 140px; border: 1px solid rgba(0,0,0,0.1) !important; background: rgba(255,255,255,0.2) !important;">
+                    <i data-lucide="chevron-left" style="width:16px; height:16px; margin-right: 8px;"></i> Back to Home
+                </a>
+                <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem !important; min-width: 250px;">
+                    Generate Report <i data-lucide="sparkles" style="width:18px; height:18px; margin-left: 10px;"></i>
+                </button>
             </div>
         </div>
     </form>
 </div>
+
+
 {% endblock %}

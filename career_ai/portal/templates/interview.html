@@ -7,14 +7,24 @@
 <style>
     .page-header {
         text-align: center;
-        margin-bottom: 3rem;
+        margin-bottom: 4rem;
+        animation: fadeInDown 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .page-header h2 {
-        font-size: 2.25rem;
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        margin-bottom: 0.5rem;
+        font-family: var(--font-display);
+        font-size: 3.5rem;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1.5rem;
     }
 
     .track-pills {
@@ -25,93 +35,164 @@
     }
 
     .pill {
-        background: rgba(37, 99, 235, 0.08);
-        color: var(--primary);
-        padding: 0.5rem 1.25rem;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(10px);
+        color: var(--text-main);
+        padding: 0.75rem 1.75rem;
         border-radius: 100px;
-        font-size: 0.8125rem;
-        font-weight: 700;
+        font-size: 0.9rem;
+        font-weight: 800;
         display: flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.75rem;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+
+    .pill i {
+        color: var(--primary);
     }
 
     .test-session {
-        max-width: 800px;
-        margin: 0 auto;
+        max-width: 900px;
+        margin: 0 auto 5rem;
     }
 
     .question-card {
-        background: white;
-        padding: 3rem;
-        border-radius: var(--radius-md);
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow-sm);
-        margin-bottom: 2rem;
-        animation: slideUp 0.6s ease-out;
+        background: rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(40px) saturate(200%);
+        -webkit-backdrop-filter: blur(40px) saturate(200%);
+        padding: 4rem;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(255,255,255,0.5);
+        margin-bottom: 3rem;
+        animation: cardSlideUp 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    @keyframes cardSlideUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     .question-prompt {
-        font-size: 1.25rem;
-        font-weight: 700;
+        font-family: var(--font-display);
+        font-size: 1.85rem;
+        font-weight: 800;
         color: var(--text-main);
         line-height: 1.5;
-        margin-bottom: 2rem;
+        margin-bottom: 4.5rem;
+        letter-spacing: -0.02em;
     }
 
     .options-grid {
         display: grid;
-        gap: 1rem;
+        gap: 1.25rem;
     }
 
     .option-label {
         display: flex;
-        align-items: flex-start;
-        gap: 1rem;
-        padding: 1.25rem 1.5rem;
-        background: #f8fafc;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-sm);
+        align-items: center;
+        gap: 1.5rem;
+        padding: 1.75rem 2rem;
+        background: rgba(255, 255, 255, 0.5);
+        border: 1.5px solid rgba(255, 255, 255, 0.8);
+        border-radius: 24px;
         cursor: pointer;
-        transition: all 0.2s;
+        transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        position: relative;
     }
 
     .option-label:hover {
-        background: #f1f5f9;
-        border-color: var(--secondary);
+        background: white;
+        transform: translateX(8px);
+        border-color: var(--primary);
+        box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.1);
     }
 
     .option-label.selected {
-        background: rgba(37, 99, 235, 0.04);
+        background: white;
         border-color: var(--primary);
+        box-shadow: 0 15px 35px -10px rgba(37, 99, 235, 0.15);
+        transform: translateX(12px) scale(1.02);
+    }
+
+    .option-badge {
+        width: 44px;
+        height: 44px;
+        background: white;
+        border: 1.5px solid rgba(0,0,0,0.05);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+    }
+
+    .option-label:hover .option-badge, .option-label.selected .option-badge {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        transform: rotate(-5deg);
     }
 
     .option-label input[type="radio"] {
-        margin-top: 0.2rem;
-        accent-color: var(--primary);
-        width: 1.125rem;
-        height: 1.125rem;
+        display: none;
     }
 
     .option-text {
-        font-size: 1rem;
-        font-weight: 500;
+        font-size: 1.15rem;
+        font-weight: 700;
         color: var(--text-main);
-        line-height: 1.5;
+        line-height: 1.4;
     }
 
     .nav-toolbar {
         display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 2rem;
-        padding-top: 2rem;
-        border-top: 1px solid var(--border);
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 6rem;
+        padding: 3rem;
+        background: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(20px);
+        border-radius: 100px;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
     }
 
-    @keyframes slideUp {
-        from { opacity: 0; transform: translateY(20px); }
-        to { opacity: 1; transform: translateY(0); }
+    .nav-toolbar button {
+        padding: 1.25rem 3rem !important;
+        font-size: 1rem !important;
+        border-radius: 100px !important;
+    }
+
+    #prev-btn {
+        background: transparent;
+        border: 1.5px solid rgba(0,0,0,0.1);
+        color: var(--text-muted);
+    }
+
+    #prev-btn:hover:not(:disabled) {
+        background: white;
+        color: var(--text-main);
+        border-color: var(--text-main);
+    }
+
+    #next-btn {
+        min-width: 240px;
+    }
+
+    @media (max-width: 768px) {
+        .question-card { padding: 2.5rem 1.5rem; border-radius: 30px; }
+        .question-prompt { font-size: 1.35rem; }
+        .nav-toolbar { flex-direction: column; border-radius: 30px; gap: 1rem; width: 100%; }
+        .nav-toolbar button { width: 100%; }
     }
 </style>
 {% endblock %}
@@ -120,8 +201,8 @@
 <div class="page-header">
     <h2>{% if interview_type == 'technical' %}Technical{% else %}HR & Behavioral{% endif %} Interview</h2>
     <div class="track-pills">
-        <div class="pill"><span>⏱️</span> <span id="countdown">Loading...</span></div>
-        <div class="pill"><span>📊</span> <span id="question-counter">Question 1 of 20</span></div>
+        <div class="pill"><i data-lucide="timer" style="width:18px; height:18px;"></i> <span id="countdown">Loading...</span></div>
+        <div class="pill"><i data-lucide="clipboard-list" style="width:18px; height:18px;"></i> <span id="question-counter">Question 1 of 20</span></div>
     </div>
 </div>
 
@@ -131,8 +212,8 @@
     </div>
 
     <div class="nav-toolbar">
-        <button type="button" id="prev-btn" class="btn btn-outline" style="min-width: 120px;">Previous</button>
-        <button type="button" id="next-btn" class="btn btn-primary" style="min-width: 120px;">Next</button>
+        <button type="button" id="prev-btn" class="btn btn-outline"><i data-lucide="chevron-left" style="width:18px; height:18px; margin-right: 8px;"></i> Previous</button>
+        <button type="button" id="next-btn" class="btn btn-primary">Next Question <i data-lucide="chevron-right" style="width:18px; height:18px; margin-left: 8px;"></i></button>
     </div>
 
     <form method="post" id="mockInterviewForm" action="{% url 'interview' %}" style="display: none;">
@@ -169,6 +250,14 @@
             const minutes = Math.floor(remaining / 60);
             const seconds = remaining % 60;
             countdownEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Critical time styling
+            if (remaining < 60) {
+                countdownEl.parentElement.style.background = '#fef2f2';
+                countdownEl.parentElement.style.color = '#dc2626';
+                countdownEl.parentElement.style.borderColor = '#fee2e2';
+            }
+
             if (remaining <= 0) {
                 clearInterval(timerInterval);
                 finishTest();
@@ -184,7 +273,7 @@
             questionContainer.innerHTML = `
                 <div class="question-card">
                     <div class="question-prompt">
-                        <span style="color: var(--primary); opacity: 0.5;">Q${index + 1}.</span> 
+                        <span style="color: var(--primary); font-size: 0.9rem; vertical-align: middle; margin-right: 15px; font-weight: 900; background: var(--primary-glow); padding: 5px 12px; border-radius: 8px;">Q${index + 1}</span> 
                         ${question.prompt}
                     </div>
                     
@@ -197,7 +286,8 @@
                                        value="${option.key}"
                                        ${answers[question.id] === option.key ? 'checked' : ''}
                                        onchange="document.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected')); this.parentElement.classList.add('selected')">
-                                <span class="option-text"><strong>${option.key}.</strong> ${option.text}</span>
+                                <div class="option-badge">${option.key}</div>
+                                <span class="option-text">${option.text}</span>
                             </label>
                         `).join('')}
                     </div>
@@ -209,14 +299,16 @@
             prevBtn.disabled = index === 0;
             
             if (index === questionsData.length - 1) {
-                nextBtn.textContent = 'Finish Test';
-                nextBtn.classList.remove('btn-primary');
+                nextBtn.innerHTML = 'Finish Session <i data-lucide="check-circle" style="width:18px; height:18px; margin-left: 8px;"></i>';
                 nextBtn.style.background = '#10b981';
-                nextBtn.style.color = 'white';
+                nextBtn.style.borderColor = '#10b981';
+                nextBtn.style.boxShadow = '0 15px 35px -10px rgba(16, 185, 129, 0.4)';
             } else {
-                nextBtn.textContent = 'Next Question';
-                nextBtn.style.background = 'var(--text-main)';
+                nextBtn.innerHTML = 'Next Question <i data-lucide="chevron-right" style="width:18px; height:18px; margin-left: 8px;"></i>';
+                nextBtn.style.background = 'var(--primary)';
             }
+            
+            if (window.lucide) lucide.createIcons();
         }
 
         function saveAnswer() {

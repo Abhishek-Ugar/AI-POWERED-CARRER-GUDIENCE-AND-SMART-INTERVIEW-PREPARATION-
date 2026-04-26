@@ -4,26 +4,35 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}CareerAI | Elevate Your Professional Journey{% endblock %}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400..800&display=swap" rel="stylesheet">
     {% load static %}
     <style>
         :root {
             --primary: #2563eb;
             --primary-hover: #1d4ed8;
+            --primary-glow: rgba(37, 99, 235, 0.1);
             --secondary: #64748b;
             --background: #f8fafc;
-            --surface: #ffffff;
+            --surface: rgba(255, 255, 255, 0.15);
             --text-main: #0f172a;
             --text-muted: #475569;
-            --border: #e2e8f0;
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
-            --nav-height: 72px;
+            --border-glass: rgba(255, 255, 255, 0.3);
+            --radius-pill: 500px;
+            --radius-lg: 20px;
+            
+            /* Font Families - Modern & Elegant */
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-ui: 'Inter', sans-serif;
+            --font-accent: 'Syne', sans-serif;
+
+            /* Type Scale */
+            --fs-display: 52px;
+            --fs-h1: 26px;
+            --fs-nav: 13px;
+            --fs-body: 15px;
+            --fs-btn: 14px;
+
+            --nav-height: 60px;
             --nav-gap: 24px;
         }
 
@@ -33,44 +42,140 @@
             box-sizing: border-box;
         }
 
+        h1, .display-hero {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: var(--fs-display);
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            color: var(--text-main);
+        }
+
+        h2, h3, .section-heading {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: var(--fs-h1);
+            line-height: 1.2;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
         body {
-            font-family: var(--font-main);
+            font-family: var(--font-ui);
+            font-size: var(--fs-body);
+            font-weight: 400;
+            line-height: 1.6;
             background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%) !important;
             background-attachment: fixed !important;
             color: var(--text-main);
-            line-height: 1.5;
             -webkit-font-smoothing: antialiased;
             min-height: 100vh;
             padding: 0 !important;
             display: flex;
             flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .editorial-content {
+            font-family: var(--font-editorial);
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--text-main);
+        }
+
+        code, pre, .mono {
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+        }
+
+        /* Global Background Blobs for Glassmorphism */
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.12;
+            pointer-events: none;
+            animation: floatBlob 20s infinite alternate;
+        }
+
+        body::before {
+            top: -100px;
+            right: -100px;
+            background: var(--primary);
+        }
+
+        body::after {
+            bottom: -100px;
+            left: -100px;
+            background: #7c3aed; /* Purple accent */
+            animation-delay: -10s;
+        }
+
+        @keyframes floatBlob {
+            from { transform: translate(0, 0) rotate(0deg); }
+            to { transform: translate(100px, 50px) rotate(30deg); }
         }
 
         .navbar {
-            position: fixed; /* Fixed to viewport */
-            top: var(--nav-gap);
+            position: fixed;
+            top: 24px;
             left: 50%;
             transform: translateX(-50%);
-            width: calc(100% - 3rem);
-            max-width: 1200px;
+            width: calc(100% - 48px);
+            max-width: 1000px;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            height: var(--nav-height);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+            backdrop-filter: blur(50px) saturate(250%);
+            -webkit-backdrop-filter: blur(50px) saturate(250%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 100px;
+            height: 72px;
             display: flex;
             align-items: center;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            transition: all 0.3s ease;
+            box-shadow: 
+                0 30px 60px -12px rgba(0, 0, 0, 0.15),
+                inset 0 2px 10px rgba(255, 255, 255, 0.2),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.05);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+
+        /* Liquid Shimmer Effect */
+        .navbar::before {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transform: skewX(-25deg);
+            animation: liquid-shimmer 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes liquid-shimmer {
+            0% { left: -100%; }
+            30% { left: 150%; }
+            100% { left: 150%; }
+        }
+
+        .navbar.scrolled {
+            height: 64px;
+            top: 16px;
+            width: calc(100% - 64px);
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
         }
 
         .container {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: 0 35px;
         }
 
         .nav-content {
@@ -81,90 +186,121 @@
         }
 
         .logo {
-            font-weight: 900;
-            font-size: 1.5rem;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.4rem;
             color: var(--text-main);
             text-decoration: none;
             letter-spacing: -0.05em;
             display: flex;
             align-items: center;
-            gap: 2px;
+            gap: 12px;
+            padding-left: 1.5rem;
         }
 
-        .logo .dot {
-            color: var(--primary);
-            font-size: 1.75rem;
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0f172a, #2563eb);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 
+                0 10px 20px -5px rgba(37, 99, 235, 0.4),
+                inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .nav-links {
             display: flex;
-            gap: 1.5rem;
+            gap: 0.5rem;
             align-items: center;
         }
 
         .nav-link {
             text-decoration: none;
-            color: var(--text-muted);
-            font-weight: 600;
-            font-size: 0.8125rem;
+            color: #475569;
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: 12px;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            transition: all 0.2s;
-            padding: 0.5rem 0.75rem;
-            border-radius: var(--radius-sm);
+            letter-spacing: 0.1em;
+            transition: all 0.4s ease;
+            padding: 0.6rem 1.25rem;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .nav-link:hover {
-            color: var(--text-main);
-            background: rgba(0, 0, 0, 0.03);
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+        }
+
+        .nav-link i {
+            width: 16px;
+            height: 16px;
+            opacity: 0.6;
+        }
+
+        .nav-link.active i, .nav-link:hover i {
+            opacity: 1;
+            color: var(--primary);
         }
 
         .btn {
+            font-family: var(--font-ui);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0.625rem 1.25rem !important;
-            font-weight: 700 !important;
-            font-size: 0.8125rem !important;
-            text-transform: uppercase !important;
-            letter-spacing: 0.05em !important;
-            border-radius: var(--radius-sm);
-            transition: all 0.2s;
+            padding: 0.75rem 1.75rem !important;
+            font-weight: 600 !important;
+            font-size: var(--fs-btn) !important;
+            border-radius: 10px !important;
+            transition: all 0.2s ease;
             cursor: pointer;
             text-decoration: none !important;
             border: 1px solid transparent;
+            line-height: 1.2;
         }
 
         .btn-primary {
-            background-color: var(--text-main) !important;
+            background: #0f172a !important;
             color: white !important;
+            border: none !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15) !important;
         }
 
         .btn-primary:hover {
             transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            background: #1e293b !important;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2) !important;
         }
 
         .btn-outline {
-            border-color: var(--border) !important;
+            border: 1px solid #e2e8f0 !important;
             color: var(--text-main) !important;
-            background: transparent !important;
+            background: white !important;
+            border-radius: 100px !important;
         }
 
         .btn-outline:hover {
-            border-color: var(--text-main) !important;
-            background: var(--text-main) !important;
-            color: white !important;
+            background: #f8fafc !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
         }
 
         main {
-            padding-top: calc(var(--nav-height) + var(--nav-gap) + 2rem); /* Account for fixed navbar */
-            padding-bottom: 5rem;
+            padding-top: 120px;
+            padding-bottom: 4rem;
             flex: 1;
-            width: 100%;
             display: flex;
             flex-direction: column;
-            align-items: center;
+            width: 100%;
         }
 
         .alert-container {
@@ -193,14 +329,141 @@
             to { transform: translateX(0); opacity: 1; }
         }
 
+        /* --- Premium Footer --- */
         footer {
-            border-top: 1px solid var(--border);
-            padding: 3rem 0;
-            background: white;
-            text-align: center;
-            font-size: 0.875rem;
-            color: var(--secondary);
-            width: 100%;
+            background: transparent;
+            padding-top: 6rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 4rem;
+            margin-bottom: 5rem;
+        }
+
+
+
+        .footer-brand .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.04em;
+        }
+
+        .footer-logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+        }
+
+        .footer-brand p {
+            font-size: 1rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin-top: 1.5rem;
+            max-width: 320px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #0f172a;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-main);
+            transform: translateX(4px);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom {
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-bottom p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .footer-badge {
+            background: #f1f5f9;
+            color: #475569;
+            padding: 0.5rem 1.25rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--text-dim);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-links a:hover {
+            color: #0f172a;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .footer-main { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0 2rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
         }
 
         @media (max-width: 768px) {
@@ -221,27 +484,30 @@
     </style>
 </head>
 <body>
-    <nav class="navbar">
+    <nav class="navbar" id="mainNavbar">
         <div class="container nav-content">
-            <a href="{% url 'home' %}" class="logo">CareerAI<span class="dot">.</span></a>
+            <a href="{% url 'home' %}" class="logo">
+                <div class="logo-icon"><i data-lucide="shield-check"></i></div>
+                CareerAI
+            </a>
             <div class="nav-links">
                 {% if user.is_authenticated %}
                     {% if user.is_staff and is_admin %}
-                        <a href="{% url 'admin_dashboard' %}" class="nav-link">Admin Home</a>
-                        <a href="{% url 'admin_users' %}" class="nav-link">Users</a>
-                        <a href="{% url 'admin_questions' %}" class="nav-link">Questions</a>
-                        <a href="{% url 'admin_feedback' %}" class="nav-link">Feedback</a>
+                        <a href="{% url 'admin_dashboard' %}" class="nav-link"><i data-lucide="layout-dashboard"></i>Admin</a>
+                        <a href="{% url 'admin_users' %}" class="nav-link"><i data-lucide="users"></i>Users</a>
+                        <a href="{% url 'admin_questions' %}" class="nav-link"><i data-lucide="database"></i>Questions</a>
+                        <a href="{% url 'admin_feedback' %}" class="nav-link"><i data-lucide="message-square"></i>Feedback</a>
                         <a href="{% url 'home' %}?mode=user" class="btn btn-outline">Exit Admin</a>
                     {% else %}
-                        <a href="{% url 'home' %}" class="nav-link">Home</a>
-                        <a href="{% url 'aptitude_dashboard' %}" class="nav-link">Performance</a>
+                        <a href="{% url 'home' %}" class="nav-link"><i data-lucide="home"></i>Home</a>
+                        <a href="{% url 'aptitude_dashboard' %}" class="nav-link"><i data-lucide="trending-up"></i>Performance</a>
                         {% if user.is_staff %}
-                            <a href="{% url 'admin_dashboard' %}" class="nav-link" style="color: var(--primary);">Admin Panel</a>
+                            <a href="{% url 'admin_dashboard' %}" class="nav-link" style="color: var(--primary);"><i data-lucide="settings"></i>Admin</a>
                         {% endif %}
                         <a href="{% url 'logout' %}" class="btn btn-outline">Logout</a>
                     {% endif %}
                 {% else %}
-                    <a href="{% url 'login' %}" class="nav-link">Login</a>
+                    <a href="{% url 'login' %}" class="btn btn-outline">Login</a>
                     <a href="{% url 'register' %}" class="btn btn-primary">Get Started</a>
                 {% endif %}
             </div>
@@ -264,10 +530,75 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 CareerAI. Precision tools for modern professionals.</p>
+            <div class="footer-main">
+                <!-- Brand -->
+                <div class="footer-brand">
+                    <a href="{% url 'home' %}" class="footer-logo">
+                        <div class="footer-logo-icon"><i data-lucide="shield-check" style="width:20px;height:20px;"></i></div>
+                        CareerAI
+                    </a>
+                    <p>Building the world's most advanced AI-powered career platform for high-performance professionals.</p>
+                </div>
+                
+                <!-- Links: Product -->
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="{% url 'aptitude_test_selection' %}">Assessments</a></li>
+                        <li><a href="{% url 'interview_setup' %}">Interview Prep</a></li>
+                        <li><a href="{% url 'aptitude_dashboard' %}">Performance</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links: Support -->
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="{% url 'submit_feedback' %}">Feedback</a></li>
+                        <li><a href="{% url 'login' %}">Sign In</a></li>
+                        <li><a href="{% url 'register' %}">Get Started</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter / Social -->
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i data-lucide="twitter"></i></a>
+                        <a href="#"><i data-lucide="linkedin"></i></a>
+                        <a href="#"><i data-lucide="github"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 CareerAI. All rights reserved.</p>
+                <div class="footer-badge">
+                    <i data-lucide="zap" style="width:12px;height:12px;fill:currentColor;"></i>
+                    Powered by AI Precision
+                </div>
+            </div>
         </div>
     </footer>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+          lucide.createIcons();
+      });
+
+      // Navbar scroll effect
+      window.addEventListener('scroll', () => {
+          const nav = document.getElementById('mainNavbar');
+          if (window.scrollY > 50) {
+              nav.classList.add('scrolled');
+          } else {
+              nav.classList.remove('scrolled');
+          }
+      });
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

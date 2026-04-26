@@ -7,252 +7,489 @@
 <style>
     :root {
         --primary-hsl: 221, 83%, 53%;
-        --primary-light: hsl(var(--primary-hsl), 0.1);
         --primary-main: hsl(var(--primary-hsl));
+        --primary-glow: hsla(var(--primary-hsl), 0.35);
         --accent-purple: #7c3aed;
-        --accent-emerald: #059669;
-        --accent-orange: #ea580c;
-        --glass: rgba(255, 255, 255, 0.7);
-        --glass-border: rgba(255, 255, 255, 0.5);
+        --accent-glow: rgba(124, 58, 237, 0.3);
+        --glass-bg: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.1);
+        --glass-card: rgba(255, 255, 255, 0.4);
+        --text-dim: #64748b;
     }
 
-    /* --- Anonymous Hero --- */
-    .hero-split {
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 4rem;
+    /* --- Global Landing Utilities --- */
+    .landing-section {
+        padding: 4rem 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
         align-items: center;
-        padding: 6rem 0;
-        min-height: 80vh;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
     }
 
-    .hero-content {
-        text-align: left;
+    .landing-section.revealed {
+        opacity: 1;
+        transform: translateY(0);
     }
 
-    .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        background: var(--primary-light);
-        color: var(--primary-main);
-        padding: 0.5rem 1rem;
-        border-radius: 100px;
+    .section-tag {
+        font-family: var(--font-display);
         font-size: 0.75rem;
-        font-weight: 700;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: 2rem;
-        border: 1px solid hsla(var(--primary-hsl), 0.2);
+        letter-spacing: 0.2em;
+        color: var(--primary-main);
+        margin-bottom: 1.5rem;
+        display: inline-block;
+        padding: 0.5rem 1.25rem;
+        background: var(--primary-glow);
+        border-radius: 100px;
     }
 
-    .hero-split h1 {
-        font-size: clamp(3rem, 5vw, 4.5rem);
+    .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 5vw, 4rem);
         font-weight: 900;
         line-height: 1.1;
         letter-spacing: -0.04em;
-        margin-bottom: 1.5rem;
-        color: var(--text-main);
-    }
-
-    .hero-split p {
-        font-size: 1.25rem;
-        color: var(--text-muted);
-        max-width: 540px;
-        margin-bottom: 3rem;
-        line-height: 1.6;
-    }
-
-    .hero-visual {
-        position: relative;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .visual-card {
-        background: var(--glass);
-        backdrop-filter: blur(20px);
-        border: 1px solid var(--glass-border);
-        border-radius: 24px;
-        padding: 2rem;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
-        width: 100%;
-        max-width: 400px;
-        transform: rotate(2deg);
-        transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .visual-card:hover {
-        transform: rotate(0deg) translateY(-10px);
-    }
-
-    /* --- Bento Grid --- */
-    .section-header {
+        margin-bottom: 2rem;
         text-align: center;
+    }
+
+    /* --- Hero Section --- */
+    .hero-section {
+        padding: 2rem 0 3rem 0;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        background: radial-gradient(circle at 50% -20%, rgba(37, 99, 235, 0.05), transparent 70%);
+    }
+
+    .hero-text-content {
+        max-width: 900px;
         margin-bottom: 4rem;
     }
 
-    .section-header h2 {
-        font-size: 2.5rem;
+    .hero-section h1 {
+        font-size: clamp(3.5rem, 8vw, 5.5rem);
         font-weight: 800;
-        letter-spacing: -0.02em;
-        margin-bottom: 1rem;
-    }
-
-    .bento-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        grid-template-rows: repeat(2, 300px);
-        gap: 1.5rem;
-        margin-bottom: 6rem;
-    }
-
-    .bento-item {
-        background: white;
-        border-radius: 20px;
-        border: 1px solid var(--border);
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        transition: all 0.3s ease;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .bento-item:hover {
-        border-color: var(--primary-main);
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
-        transform: translateY(-5px);
-    }
-
-    .bento-item.large { grid-column: span 2; grid-row: span 2; }
-    .bento-item.wide { grid-column: span 2; }
-
-    .bento-icon {
-        font-size: 2.5rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .bento-item h3 {
-        font-size: 1.5rem;
-        font-weight: 800;
-        margin-bottom: 1rem;
-    }
-
-    .bento-item p {
-        color: var(--text-muted);
-        font-size: 0.9375rem;
-        line-height: 1.6;
-    }
-
-    /* --- Dashboard (Authenticated) --- */
-    .dash-header {
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 3rem 0;
+        line-height: 1;
+        letter-spacing: -0.05em;
         margin-bottom: 2rem;
+        color: #0f172a;
     }
 
-    .user-greeting h1 {
-        font-size: 2.5rem;
-        font-weight: 900;
-        letter-spacing: -0.03em;
-    }
-
-    .user-greeting p {
-        color: var(--text-muted);
+    .hero-section p {
+        font-size: 1.3rem;
+        color: var(--text-dim);
+        line-height: 1.6;
+        margin-bottom: 3rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
         font-weight: 500;
     }
 
-    .quick-stats {
-        display: flex;
+    .hero-visual-center {
+        width: 100%;
+        max-width: 1100px;
+        position: relative;
+        margin-top: 2rem;
+        perspective: 2000px;
+    }
+
+    .hero-visual-center img {
+        width: 100%;
+        border-radius: 32px 32px 0 0;
+        box-shadow: 0 50px 100px -20px rgba(0,0,0,0.2);
+        border: 1px solid rgba(255,255,255,0.8);
+        transform: rotateX(10deg);
+        transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .hero-visual-center:hover img {
+        transform: rotateX(0deg) translateY(-20px);
+    }
+
+    .hero-glow {
+        position: absolute;
+        top: 20%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80%;
+        height: 60%;
+        background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+        z-index: -1;
+        filter: blur(80px);
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-20px) rotate(1deg); }
+    }
+
+    .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
         gap: 2rem;
+        margin-top: 4rem;
+        padding-top: 3rem;
+        border-top: 1px solid rgba(0,0,0,0.05);
     }
 
-    .stat-mini {
-        text-align: right;
+    .h-stat-item h4 {
+        font-size: 2rem;
+        font-weight: 900;
+        color: var(--text-main);
+        margin-bottom: 0.25rem;
     }
 
-    .stat-mini-label {
-        font-size: 0.75rem;
+    .h-stat-item p {
+        font-size: 0.85rem;
         font-weight: 700;
-        color: var(--text-muted);
+        color: var(--text-dim);
         text-transform: uppercase;
         letter-spacing: 0.05em;
     }
 
-    .stat-mini-value {
+    /* --- Feature Layouts (Sticky Stack) --- */
+    .features-stack {
+        position: relative;
+        width: 100%;
+        margin-top: 4rem;
+    }
+
+    .f-stack-card {
+        position: sticky;
+        top: 120px;
+        width: 100%;
+        min-height: 400px;
+        background: white;
+        border-radius: 48px;
+        padding: 4rem;
+        margin-bottom: 8rem;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        box-shadow: 0 -40px 100px rgba(0,0,0,0.05);
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .f-stack-card:nth-child(1) { z-index: 1; }
+    .f-stack-card:nth-child(2) { z-index: 2; }
+    .f-stack-card:nth-child(3) { z-index: 3; }
+
+    .f-stack-info h3 {
+        font-size: 3rem;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+    }
+
+    .f-stack-info p {
+        font-size: 1.25rem;
+        color: var(--text-dim);
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+    }
+
+    .f-stack-visual {
+        background: white;
+        padding: 1rem;
+        border-radius: 32px;
+        box-shadow: 0 30px 60px -12px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .f-stack-visual img {
+        width: 100%;
+        display: block;
+        border-radius: 20px;
+    }
+
+    /* --- Workflow Section (Glass Track) --- */
+    .workflow-track {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        position: relative;
+        width: 100%;
+        margin-top: 6rem;
+        padding: 0 2rem;
+    }
+
+    .workflow-track::before {
+        content: "";
+        position: absolute;
+        top: 60px;
+        left: 5%;
+        right: 5%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1), transparent);
+        z-index: 0;
+    }
+
+    /* Moving light pulse on track */
+    .workflow-track::after {
+        content: "";
+        position: absolute;
+        top: 60px;
+        left: -10%;
+        width: 20%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        z-index: 1;
+        animation: track-pulse 6s infinite linear;
+    }
+
+    @keyframes track-pulse {
+        0% { left: -20%; }
+        100% { left: 120%; }
+    }
+
+    .step-node {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+        max-width: 240px;
+    }
+
+    .step-icon-glass {
+        width: 120px;
+        height: 120px;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 2.5rem;
+        box-shadow: 
+            0 20px 40px rgba(0,0,0,0.04),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        color: #0f172a;
+    }
+
+    .step-node:hover .step-icon-glass {
+        transform: translateY(-15px) rotate(5deg);
+        background: white;
+        box-shadow: 0 40px 80px -20px rgba(37, 99, 235, 0.15);
+        color: var(--primary);
+    }
+
+    .step-node h4 {
         font-size: 1.5rem;
         font-weight: 800;
-        color: var(--primary-main);
+        margin-bottom: 1rem;
+        letter-spacing: -0.02em;
+    }
+
+    .step-node p {
+        font-size: 0.95rem;
+        color: var(--text-dim);
+        line-height: 1.6;
+        font-weight: 500;
+    }
+
+    .step-node .s-num {
+        position: absolute;
+        top: -20px;
+        font-family: var(--font-display);
+        font-size: 4rem;
+        font-weight: 900;
+        color: var(--primary);
+        opacity: 0.03;
+        pointer-events: none;
+    }
+        box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+    }
+
+    .step-card h4 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+    }
+
+    .step-card p {
+        color: var(--text-dim);
+        font-weight: 500;
+        line-height: 1.6;
+    }
+
+    /* --- CTA Banner --- */
+    .cta-banner {
+        background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+        border-radius: 48px;
+        padding: 6rem;
+        text-align: center;
+        color: white;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-banner h2 {
+        color: white;
+        font-size: 4rem;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+        margin-bottom: 2rem;
+    }
+
+    .cta-banner p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.5rem;
+        margin-bottom: 4rem;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* --- Existing Auth Styles Integration --- */
+    .dash-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 5rem 0 3.5rem 0;
+        margin-bottom: 3rem;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+        width: 100%;
+    }
+
+    .user-greeting h1 {
+        font-family: var(--font-display);
+        font-size: 4.5rem;
+        font-weight: 900;
+        letter-spacing: -0.05em;
+        line-height: 0.9;
+        margin-bottom: 1rem;
+        color: var(--text-main);
+        text-transform: none;
     }
 
     .tool-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 2rem;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 2.5rem;
         width: 100%;
-        margin-bottom: 4rem;
+        margin-bottom: 6rem;
     }
 
     .tool-card {
-        background: white;
-        padding: 3rem 2.5rem;
-        border-radius: 24px;
-        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(40px);
+        padding: 4rem 3.5rem;
+        border-radius: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.7);
         text-decoration: none;
         color: var(--text-main);
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        position: relative;
+        transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        box-shadow: 0 20px 40px -15px rgba(0,0,0,0.05);
     }
 
     .tool-card:hover {
-        transform: scale(1.02);
+        background: white;
+        transform: translateY(-12px) scale(1.02);
         border-color: var(--accent);
-        box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.12);
     }
 
-    .tool-card .icon-wrapper {
-        width: 64px;
-        height: 64px;
-        border-radius: 16px;
-        background: var(--accent-light);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 2rem;
-        margin-bottom: 2rem;
-        transition: transform 0.3s ease;
+    @media (max-width: 1024px) {
+        .hero-container, .feature-row { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
+        .hero-text p, .feature-content p { margin-left: auto; margin-right: auto; }
+        .workflow-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .tool-card:hover .icon-wrapper {
-        transform: rotate(-10deg) scale(1.1);
-        background: var(--accent);
-        color: white;
+    @media (max-width: 768px) {
+        .workflow-grid { grid-template-columns: 1fr; }
+        .cta-banner { padding: 4rem 2rem; }
+        .cta-banner h2 { font-size: 2.5rem; }
     }
 
-    .tool-card h3 {
-        font-size: 1.5rem;
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+        70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    /* --- FAQ Accordion --- */
+    .faq-container {
+        width: 100%;
+        max-width: 800px;
+        margin-top: 4rem;
+    }
+
+    /* --- FAQ Section (Premium Matrix) --- */
+    .faq-matrix {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        margin-top: 4rem;
+        width: 100%;
+    }
+
+    .faq-card {
+        background: white;
+        border-radius: 32px;
+        padding: 2.5rem;
+        border: 1px solid rgba(0,0,0,0.05);
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .faq-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 40px 80px -20px rgba(0,0,0,0.08);
+        border-color: var(--primary);
+    }
+
+    .faq-card h4 {
+        font-size: 1.25rem;
         font-weight: 800;
         margin-bottom: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #0f172a;
     }
 
-    .tool-card p {
-        color: var(--text-muted);
+    .faq-card .faq-ans {
+        font-size: 1rem;
+        color: var(--text-dim);
         line-height: 1.6;
-        margin-bottom: 2rem;
+        font-weight: 500;
+        max-height: 0;
+        opacity: 0;
+        transition: all 0.5s ease;
+        overflow: hidden;
     }
 
-    .tool-card .arrow {
-        align-self: flex-end;
-        width: 40px;
-        height: 40px;
+    .faq-card.active .faq-ans {
+        max-height: 200px;
+        opacity: 1;
+        margin-top: 1.5rem;
+    }
+
+    .faq-status-icon {
+        width: 24px;
+        height: 24px;
         border-radius: 50%;
         background: #f1f5f9;
         display: flex;
@@ -261,144 +498,446 @@
         transition: all 0.3s ease;
     }
 
-    .tool-card:hover .arrow {
-        background: var(--accent);
+    .faq-card.active .faq-status-icon {
+        background: var(--primary);
         color: white;
-        transform: translateX(5px);
+        transform: rotate(45deg);
     }
 
-    .promo-banner {
+    /* --- Final CTA (Minimalist Focus) --- */
+    .cta-island-container {
         width: 100%;
-        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-        border-radius: 24px;
-        padding: 4rem;
-        color: white;
+        max-width: 900px;
+        margin: 2rem auto 0;
+        padding: 5rem 2rem;
+        background: transparent;
         display: flex;
-        justify-content: space-between;
+        flex-direction: column;
         align-items: center;
-        margin-bottom: 5rem;
+        text-align: center;
+        border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .cta-island-container h2 {
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.04em;
+        margin-bottom: 1.5rem;
+    }
+
+    .cta-island-container p {
+        font-size: 1.2rem;
+        color: #64748b;
+        max-width: 600px;
+        margin-bottom: 3rem;
+        line-height: 1.6;
+    }
+
+    .cta-final-btn {
+        background: #2563eb;
+        color: white;
+        padding: 0.85rem 2.5rem;
+        border-radius: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+    }
+
+    .cta-final-btn:hover {
+        transform: translateY(-3px);
+        background: #1d4ed8;
+        box-shadow: 0 15px 35px rgba(37, 99, 235, 0.3);
+    }
+
+    .cta-outline-btn {
+        background: white;
+        color: #0f172a;
+        padding: 0.85rem 2.5rem;
+        border-radius: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .cta-outline-btn:hover {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+    }
+
+    /* --- Testimonials --- */
+    .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2.5rem;
+        margin-top: 4rem;
+        width: 100%;
+    }
+
+    .testimonial-card {
+        background: white;
+        padding: 3rem;
+        border-radius: 32px;
+        border: 1px solid rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    /* --- Testimonials Slider (Premium Single Card) --- */
+    .testimonial-container {
+        position: relative;
+        width: 100%;
+        max-width: 900px;
+        margin: 5rem auto 0;
         overflow: hidden;
+        border-radius: 48px;
+    }
+
+    .t-slider {
+        display: flex;
+        transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        width: 400%; /* 4 slides */
+    }
+
+    .t-slide {
+        width: 25%;
+        flex-shrink: 0;
+        padding: 1rem;
+    }
+
+    .t-glass-card {
+        background: transparent;
+        backdrop-filter: none;
+        border: none;
+        padding: 4rem 0;
+        min-height: 380px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
         position: relative;
     }
 
-    .promo-banner::after {
-        content: "";
-        position: absolute;
-        top: -50%;
-        right: -10%;
-        width: 400px;
-        height: 400px;
-        background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
-        pointer-events: none;
-    }
 
-    .promo-content h2 {
+
+    .t-quote {
+        font-family: var(--font-display);
         font-size: 2.5rem;
+        line-height: 1.3;
         font-weight: 800;
-        margin-bottom: 1rem;
+        color: #0f172a;
+        letter-spacing: -0.05em;
+        position: relative;
+        max-width: 800px;
+        z-index: 2;
     }
 
-    .promo-content p {
-        color: #94a3b8;
-        font-size: 1.125rem;
-        max-width: 600px;
+    .t-quote::before {
+        content: '"';
+        position: absolute;
+        top: -80px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 12rem;
+        opacity: 0.1;
+        color: var(--primary-main);
+        font-family: var(--font-display);
+        z-index: -1;
     }
 
-    @media (max-width: 1024px) {
-        .hero-split {
-            grid-template-columns: 1fr;
-            text-align: center;
-            padding: 4rem 0;
-        }
-        .hero-content { display: flex; flex-direction: column; align-items: center; }
-        .bento-grid {
-            grid-template-columns: repeat(2, 1fr);
-            grid-template-rows: auto;
-        }
-        .bento-item.large, .bento-item.wide { grid-column: span 2; }
+    .t-profile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-top: 3rem;
     }
 
-    @media (max-width: 640px) {
-        .bento-grid { grid-template-columns: 1fr; }
-        .bento-item { grid-column: span 1 !important; height: auto; min-height: 250px; }
-        .dash-header { flex-direction: column; text-align: center; gap: 2rem; }
-        .quick-stats { width: 100%; justify-content: center; }
-        .stat-mini { text-align: center; }
+    .t-avatar-ring {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        padding: 2px;
+        background: rgba(0,0,0,0.05);
+    }
+
+    .t-avatar-ring img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        filter: grayscale(100%);
+        opacity: 0.8;
+    }
+
+    .t-meta h5 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.2rem; }
+    .t-meta p { font-size: 0.8rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Slider Nav dots */
+    .t-dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 2.5rem;
+    }
+
+    .t-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(0,0,0,0.1);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .t-dot.active {
+        width: 32px;
+        border-radius: 10px;
+        background: var(--primary);
     }
 </style>
 {% endblock %}
 
 {% block content %}
 {% if not user.is_authenticated %}
-    <!-- Anonymous Landing Page -->
-    <div class="hero-split">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <span class="dot" style="width:8px; height:8px; background:var(--primary-main); border-radius:50%;"></span>
-                New: AI Technical Interview Engine
-            </div>
-            <h1>Bridge the Gap Between Talent & Opportunity</h1>
-            <p>Master your professional path with CareerAI. Personalized guidance, intelligent mock interviews, and precision skill assessments tailored for the modern workforce.</p>
-            <div style="display: flex; gap: 1rem;">
-                <a href="{% url 'register' %}" class="btn btn-primary" style="padding: 1rem 2.5rem !important; font-size: 1rem !important;">Start Free Trial</a>
-                <a href="#features" class="btn btn-outline" style="padding: 1rem 2.5rem !important; font-size: 1rem !important;">Explore Suite</a>
+    <!-- Anonymous Landing Page Redesign -->
+    <!-- Redesigned Minimalist Hero Section -->
+    <section class="hero-section">
+        <div class="hero-text-content">
+            <div class="section-tag" style="margin-bottom: 2rem;">Professional AI Ecosystem</div>
+            <h1 style="font-size: clamp(3rem, 10vw, 5rem); max-width: 1000px;">Precision-Engineered Tools for<br>Professional Career Growth.</h1>
+            <p style="font-size: 1.25rem; max-width: 800px;">Master your skills, optimize your career path, and ace every interview with the world's most advanced AI-powered preparation platform.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                <a href="{% url 'register' %}" class="btn btn-primary">Start Your Journey</a>
+                <a href="#features" class="btn btn-outline">Explore Features</a>
             </div>
         </div>
-        <div class="hero-visual">
-            <div class="visual-card">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                    <div style="display: flex; gap: 8px;">
-                        <div style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56;"></div>
-                        <div style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e;"></div>
-                        <div style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f;"></div>
+    </section>
+
+
+    <!-- Redesigned Sticky Feature Stack -->
+    <section id="features" class="landing-section">
+        <div class="section-tag">Core Capabilities</div>
+        <h2 class="section-title">Engineered for Results</h2>
+        
+        <div class="features-stack">
+            <!-- Card 1: Mock Interviews -->
+            <div class="f-stack-card">
+                <div class="f-stack-info">
+                    <h3>AI Mock<br>Interviews</h3>
+                    <p>Realistic behavioral and technical screenings with real-time analysis of tone, content, and sentiment.</p>
+                    <a href="{% url 'register' %}" class="btn btn-primary">Start Simulator</a>
+                </div>
+                <div class="f-stack-visual">
+                    <img src="{% static 'images/landing/interview.png' %}" alt="Interview Simulator">
+                </div>
+            </div>
+
+            <!-- Card 2: Career Pathing -->
+            <div class="f-stack-card">
+                <div class="f-stack-info">
+                    <h3>Intelligent<br>Pathing</h3>
+                    <p>Neural networks map out your career trajectory based on your unique skills and global market trends.</p>
+                    <a href="{% url 'register' %}" class="btn btn-primary">Begin Mapping</a>
+                </div>
+                <div class="f-stack-visual">
+                    <img src="{% static 'images/landing/career.png' %}" alt="Career Roadmap" style="display: block; width: 100%; height: auto;">
+                </div>
+            </div>
+
+            <!-- Card 3: Skill Audit -->
+            <div class="f-stack-card">
+                <div class="f-stack-info">
+                    <h3>Automated<br>Skill Auditing</h3>
+                    <p>Adaptive assessments that baseline your proficiency and identify critical growth areas in real-time.</p>
+                    <a href="{% url 'register' %}" class="btn btn-primary">Run Audit</a>
+                </div>
+                <div class="f-stack-visual">
+                    <img src="{% static 'images/landing/hero_new.png' %}" alt="Skill Audit Interface">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redesigned Interaction Path Workflow -->
+    <section class="landing-section" style="padding: 10rem 0;">
+        <div class="section-tag">The Workflow</div>
+        <h2 class="section-title">The Path to Career Mastery</h2>
+        
+        <div class="workflow-track">
+            <!-- Step 1: Skill Audit -->
+            <div class="step-node">
+                <div class="s-num">01</div>
+                <div class="step-icon-glass">
+                    <i data-lucide="scan-search" style="width: 48px; height: 48px;"></i>
+                </div>
+                <h4>Skill Audit</h4>
+                <p>Identify your exact baseline with adaptive tech & soft skill assessments.</p>
+            </div>
+
+            <!-- Step 2: Gap Analysis -->
+            <div class="step-node">
+                <div class="s-num">02</div>
+                <div class="step-icon-glass">
+                    <i data-lucide="target" style="width: 48px; height: 48px;"></i>
+                </div>
+                <h4>Gap Analysis</h4>
+                <p>AI identifies the missing links between you and your dream role.</p>
+            </div>
+
+            <!-- Step 3: Smart Prep -->
+            <div class="step-node">
+                <div class="s-num">03</div>
+                <div class="step-icon-glass">
+                    <i data-lucide="brain-circuit" style="width: 48px; height: 48px;"></i>
+                </div>
+                <h4>Smart Prep</h4>
+                <p>Targeted simulations and modules to bridge identified skill gaps.</p>
+            </div>
+
+            <!-- Step 4: Mastery -->
+            <div class="step-node">
+                <div class="s-num">04</div>
+                <div class="step-icon-glass">
+                    <i data-lucide="award" style="width: 48px; height: 48px;"></i>
+                </div>
+                <h4>Offer Secured</h4>
+                <p>Enter interviews with 100% confidence and secure your target offer.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Redesigned Testimonial Infinite Slider -->
+    <section class="landing-section" id="testimonials">
+        <div class="section-tag">Social Proof</div>
+        <h2 class="section-title">Success Stories</h2>
+        
+        <div class="testimonial-container">
+            <div class="t-slider" id="t-slider">
+                <!-- Thought 1 -->
+                <div class="t-slide">
+                    <p class="t-quote">The AI Mock Interview felt incredibly real. It suggested exactly how to structure my STAR responses. I landed my Senior PM role at Google thanks to this prep.</p>
+                    <div class="t-profile">
+                        <div class="t-meta">
+                            <strong>Alex Chen</strong>
+                            <span>Senior Product Manager</span>
+                        </div>
                     </div>
-                    <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">MOCK INTERVIEW</span>
                 </div>
-                <div style="margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
-                    <p style="font-size: 0.8125rem; font-weight: 600; margin-bottom: 4px;">System Question:</p>
-                    <p style="font-size: 0.875rem; color: var(--text-main);">"How do you handle a situation where you disagree with a teammate's technical approach?"</p>
+
+                <!-- Thought 2 -->
+                <div class="t-slide">
+                    <p class="t-quote">The Career Path Prediction showed me I had the skills for Solution Architecture. Three months later, I've secured a 40% salary hike.</p>
+                    <div class="t-profile">
+                        <div class="t-meta">
+                            <strong>Sarah Jenkins</strong>
+                            <span>Solutions Architect</span>
+                        </div>
+                    </div>
                 </div>
-                <div style="text-align: right;">
-                    <span style="display: inline-block; padding: 6px 12px; background: var(--primary-main); color: white; border-radius: 12px 12px 0 12px; font-size: 0.8125rem;">
-                        Analyzing sentiment...
-                    </span>
+
+                <!-- Thought 3 -->
+                <div class="t-slide">
+                    <p class="t-quote">The technical deep-dive simulations were spot on. It prepared me for the exact system design questions I faced at Meta. Highly recommended.</p>
+                    <div class="t-profile">
+                        <div class="t-meta">
+                            <strong>David Miller</strong>
+                            <span>Staff Software Engineer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thought 4 -->
+                <div class="t-slide">
+                    <p class="t-quote">CareerAI's gap analysis showed me exactly what was missing in my portfolio. I focused on those areas and got hired as a Data Scientist within 2 weeks.</p>
+                    <div class="t-profile">
+                        <div class="t-meta">
+                            <strong>Maria Rodriguez</strong>
+                            <span>Lead Data Scientist</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+        
+        <div class="t-dots">
+            <div class="t-dot active" onclick="moveSlide(0)"></div>
+            <div class="t-dot" onclick="moveSlide(1)"></div>
+            <div class="t-dot" onclick="moveSlide(2)"></div>
+            <div class="t-dot" onclick="moveSlide(3)"></div>
+        </div>
+    </section>
 
-    <div id="features" class="section-header">
-        <span style="color: var(--primary-main); font-weight: 800; text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.75rem;">Platform Excellence</span>
-        <h2>Precision Tools for Every Stage</h2>
-    </div>
+    <!-- Redesigned FAQ Interaction Matrix -->
+    <section class="landing-section">
+        <div class="section-tag">Common Questions</div>
+        <h2 class="section-title">Engineered for Transparency</h2>
+        
+        <div class="faq-matrix">
+            <!-- FAQ 1 -->
+            <div class="faq-card" onclick="this.classList.toggle('active')">
+                <h4>
+                    How does the AI provide feedback?
+                    <div class="faq-status-icon"><i data-lucide="plus" style="width: 14px; height: 14px;"></i></div>
+                </h4>
+                <div class="faq-ans">
+                    Our AI uses advanced NLP and Sentiment Analysis to evaluate keyword relevance, structural clarity (STAR method), and behavioral cues in real-time.
+                </div>
+            </div>
 
-    <div class="bento-grid">
-        <div class="bento-item large" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: none;">
-            <div class="bento-icon">🎯</div>
-            <h3>Career Path Prediction</h3>
-            <p>Our neural network analyzes your unique skill signature to map out high-growth career trajectories you might have overlooked.</p>
-            <div style="margin-top: auto;">
-                <a href="{% url 'register' %}" style="color: var(--primary-main); font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
-                    Try the predictor <span style="font-size: 1.25rem;">→</span>
-                </a>
+            <!-- FAQ 2 -->
+            <div class="faq-card" onclick="this.classList.toggle('active')">
+                <h4>
+                    Is pathing based on real data?
+                    <div class="faq-status-icon"><i data-lucide="plus" style="width: 14px; height: 14px;"></i></div>
+                </h4>
+                <div class="faq-ans">
+                    Yes. We analyze millions of professional trajectories and market requirements to provide data-driven predictions aligned with industry demands.
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-card" onclick="this.classList.toggle('active')">
+                <h4>
+                    Can I practice specific roles?
+                    <div class="faq-status-icon"><i data-lucide="plus" style="width: 14px; height: 14px;"></i></div>
+                </h4>
+                <div class="faq-ans">
+                    Absolutely. We have specialized modules for SWE, PM, Data Science, and HR, with role-specific technical question banks updated weekly.
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-card" onclick="this.classList.toggle('active')">
+                <h4>
+                    How secure is my data?
+                    <div class="faq-status-icon"><i data-lucide="plus" style="width: 14px; height: 14px;"></i></div>
+                </h4>
+                <div class="faq-ans">
+                    We employ enterprise-grade encryption and strictly follow global privacy standards. Your practice data is never shared with third-party employers.
+                </div>
             </div>
         </div>
-        <div class="bento-item">
-            <div class="bento-icon">🎤</div>
-            <h3>AI Mock Interviews</h3>
-            <p>Real-time behavioral and technical screening with instant feedback loops.</p>
+    </section>
+
+    <!-- Redesigned Minimalist Final CTA -->
+    <section class="landing-section" style="padding: 1rem 0 4rem 0;">
+        <div class="cta-island-container" style="margin-top: 0; border-top: none;">
+            <div class="section-tag">Get Started Today</div>
+            <h2>Ready to transform your career?</h2>
+            <p>Join thousands of professionals using CareerAI to master their next big opportunity and secure their dream offer.</p>
+            <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                <a href="{% url 'register' %}" class="cta-final-btn">Create Free Account</a>
+                <a href="{% url 'login' %}" class="cta-outline-btn">Sign In</a>
+            </div>
         </div>
-        <div class="bento-item">
-            <div class="bento-icon">📋</div>
-            <h3>Skill Audits</h3>
-            <p>Adaptive assessments that identify your exact competitive standing.</p>
-        </div>
-        <div class="bento-item wide" style="background: var(--text-main); color: white;">
-            <div class="bento-icon">📄</div>
-            <h3 style="color: white;">Resume Intelligence</h3>
-            <p style="color: #94a3b8;">Smart document parsing that highlights critical experience gaps and suggests keyword optimizations for ATS compliance.</p>
-        </div>
-    </div>
+    </section>
 
 {% else %}
     <!-- Authenticated Dashboard -->
@@ -409,12 +948,22 @@
         </div>
         <div class="quick-stats">
             <div class="stat-mini">
-                <div class="stat-mini-label">Overall Efficiency</div>
-                <div class="stat-mini-value">{{ total_score }}%</div>
+                <div class="stat-icon">
+                    <i data-lucide="zap" style="width: 24px; height: 24px;"></i>
+                </div>
+                <div>
+                    <div class="stat-mini-label">Overall Efficiency</div>
+                    <div class="stat-mini-value">{{ total_score }}%</div>
+                </div>
             </div>
             <div class="stat-mini">
-                <div class="stat-mini-label">Total Sessions</div>
-                <div class="stat-mini-value">{{ total_count }}</div>
+                <div class="stat-icon">
+                    <i data-lucide="activity" style="width: 24px; height: 24px;"></i>
+                </div>
+                <div>
+                    <div class="stat-mini-label">Total Sessions</div>
+                    <div class="stat-mini-value">{{ total_count }}</div>
+                </div>
             </div>
         </div>
     </div>
@@ -422,7 +971,7 @@
     <div class="tool-grid">
         <a href="{% url 'aptitude_test_selection' %}" class="tool-card" style="--accent: #2563eb; --accent-light: #eff6ff;">
             <div>
-                <div class="icon-wrapper">📋</div>
+                <div class="icon-wrapper"><i data-lucide="clipboard-check"></i></div>
                 <h3>Skill Assessment</h3>
                 <p>Quantify your mastery in aptitude, logical reasoning, and quantitative analysis.</p>
             </div>
@@ -430,7 +979,7 @@
         </a>
         <a href="{% url 'career_test' %}" class="tool-card" style="--accent: #7c3aed; --accent-light: #f5f3ff;">
             <div>
-                <div class="icon-wrapper">🚀</div>
+                <div class="icon-wrapper"><i data-lucide="rocket"></i></div>
                 <h3>Career Path</h3>
                 <p>Use AI to discover roles that perfectly align with your current professional profile.</p>
             </div>
@@ -438,7 +987,7 @@
         </a>
         <a href="{% url 'interview_setup' %}?type=hr" class="tool-card" style="--accent: #059669; --accent-light: #ecfdf5;">
             <div>
-                <div class="icon-wrapper">🤝</div>
+                <div class="icon-wrapper"><i data-lucide="handshake"></i></div>
                 <h3>HR Interview</h3>
                 <p>Refine your behavioral responses and soft skills for leadership roles.</p>
             </div>
@@ -446,7 +995,7 @@
         </a>
         <a href="{% url 'interview_setup' %}?type=technical" class="tool-card" style="--accent: #2563eb; --accent-light: #eff6ff;">
             <div>
-                <div class="icon-wrapper">💻</div>
+                <div class="icon-wrapper"><i data-lucide="code-2"></i></div>
                 <h3>Technical Prep</h3>
                 <p>Master coding challenges in Python, Java, and SQL with real-time AI guidance.</p>
             </div>
@@ -463,11 +1012,72 @@
                 <a href="{% url 'submit_feedback' %}" class="btn btn-primary" style="background: white !important; color: var(--text-main) !important;">Share Feedback</a>
             </div>
         </div>
-        <div style="font-size: 8rem; opacity: 0.1; transform: rotate(-15deg); font-weight: 900;">💬</div>
+        <div style="font-size: 8rem; opacity: 0.1; transform: rotate(-15deg); font-weight: 900; color: white;"><i data-lucide="message-square" style="width: 160px; height: 160px;"></i></div>
     </div>
 {% endif %}
 {% endblock %}
 
 {% block extra_js %}
-<!-- No Chart.js needed -->
+<script>
+    // Scroll Reveal Observer
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revealed');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.landing-section, .hero-container').forEach(el => {
+        revealObserver.observe(el);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(q => {
+        q.addEventListener('click', () => {
+            const item = q.parentElement;
+            item.classList.toggle('active');
+            document.querySelectorAll('.faq-item').forEach(otherItem => {
+                if (otherItem !== item) otherItem.classList.remove('active');
+            });
+        });
+    });
+
+    // Testimonial Slider Logic
+    let currentSlide = 0;
+    const slider = document.getElementById('t-slider');
+    const dots = document.querySelectorAll('.t-dot');
+
+    window.moveSlide = function(index) {
+        currentSlide = index;
+        if(slider) {
+            slider.style.transform = `translateX(-${currentSlide * 25}%)`;
+            dots.forEach(dot => dot.classList.remove('active'));
+            if(dots[currentSlide]) dots[currentSlide].classList.add('active');
+        }
+    }
+
+    if(slider) {
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % 4;
+            window.moveSlide(currentSlide);
+        }, 5000);
+    }
+</script>
 {% endblock %}
