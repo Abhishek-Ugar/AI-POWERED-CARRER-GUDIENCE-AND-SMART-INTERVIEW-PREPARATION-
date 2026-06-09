@@ -1,22 +1,23 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Interview Results | CareerAI{% endblock %}
+{% block title %}Interview Performance Report | CareerAI{% endblock %}
 
 {% block extra_css %}
 <style>
-    .result-summary {
+    /* ── PAGE HERO ────────────────────────────────────── */
+    .result-hero {
         text-align: center;
-        margin-bottom: 5rem;
+        margin-bottom: 3.5rem;
         animation: fadeInDown 0.8s cubic-bezier(0.19, 1, 0.22, 1);
     }
 
     @keyframes fadeInDown {
         from { opacity: 0; transform: translateY(-20px); }
-        to { opacity: 1; transform: translateY(0); }
+        to   { opacity: 1; transform: translateY(0); }
     }
 
-    .result-summary h2 {
+    .result-hero h1 {
         font-family: var(--font-display);
         font-size: 3.5rem;
         font-weight: 900;
@@ -24,57 +25,219 @@
         background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        margin-bottom: 1.5rem;
+        margin-bottom: 0.75rem;
     }
 
-    .performance-card {
-        background: rgba(255, 255, 255, 0.35);
+    .result-hero p {
+        color: #64748b;
+        font-size: 1.05rem;
+        font-weight: 500;
+    }
+
+    /* ── SCORE HERO CARD ──────────────────────────────── */
+    .score-hero-card {
+        background: rgba(15, 23, 42, 0.88);
         backdrop-filter: blur(40px) saturate(200%);
         -webkit-backdrop-filter: blur(40px) saturate(200%);
-        padding: 3rem;
         border-radius: 40px;
-        border: 1px solid rgba(255, 255, 255, 0.7);
-        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08), inset 0 0 0 1px rgba(255,255,255,0.5);
-        max-width: 600px;
-        margin: 0 auto 5rem;
-        display: flex;
-        justify-content: center;
-        gap: 3rem;
+        padding: 4rem 3.5rem;
+        margin-bottom: 3rem;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4rem;
         align-items: center;
+        border: 1px solid rgba(255,255,255,0.08);
+        box-shadow: 0 30px 60px -12px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.06);
+        animation: cardEntrance 1s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
     }
 
-    .stat-box {
+    .score-hero-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 20% 50%, rgba(37,99,235,0.15), transparent 60%);
+        pointer-events: none;
+    }
+
+    @keyframes cardEntrance {
+        from { opacity: 0; transform: translateY(40px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Gauge wrapper */
+    .gauge-wrap {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        flex-shrink: 0;
+    }
+
+    .gauge-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
         text-align: center;
+        pointer-events: none;
     }
 
-    .stat-label {
+    .gauge-pct {
         font-family: var(--font-display);
-        font-size: 0.75rem;
-        font-weight: 800;
-        color: var(--text-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
-        margin-bottom: 0.5rem;
+        font-size: 3rem;
+        font-weight: 900;
+        color: white;
+        letter-spacing: -0.06em;
+        line-height: 1;
     }
 
-    .stat-value {
-        font-size: 2.5rem;
+    .gauge-sub {
+        font-size: 0.6rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: rgba(255,255,255,0.45);
+        margin-top: 0.4rem;
+    }
+
+    /* Right side stats */
+    .score-right {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .perf-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0.55rem 1.35rem;
+        border-radius: 100px;
+        font-family: var(--font-display);
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        width: fit-content;
+    }
+
+    .score-headline {
+        font-family: var(--font-display);
+        font-size: 2.25rem;
         font-weight: 900;
-        color: var(--text-main);
-        letter-spacing: -0.02em;
+        color: white;
+        letter-spacing: -0.04em;
+        margin: 0;
+        line-height: 1.15;
+    }
+
+    .stat-row {
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .stat-pill {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 18px;
+        padding: 1.1rem 1.5rem;
+        min-width: 110px;
+        transition: background 0.3s ease;
+    }
+
+    .stat-pill:hover { background: rgba(255,255,255,0.1); }
+
+    .stat-pill-label {
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: rgba(255,255,255,0.4);
+    }
+
+    .stat-pill-value {
+        font-family: var(--font-display);
+        font-size: 1.65rem;
+        font-weight: 900;
+        color: white;
+        letter-spacing: -0.04em;
+        line-height: 1;
+    }
+
+    /* Accuracy bar */
+    .acc-bar-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    .acc-bar-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: rgba(255,255,255,0.5);
+    }
+
+    .acc-bar-track {
+        width: 100%;
+        height: 10px;
+        background: rgba(255,255,255,0.08);
+        border-radius: 100px;
+        overflow: hidden;
+    }
+
+    .acc-bar-fill {
+        height: 100%;
+        border-radius: 100px;
+        transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+        width: 0%;
+    }
+
+    /* ── QUESTION BREAKDOWN ───────────────────────────── */
+    .breakdown-header {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        margin: 4rem 0 2.5rem;
+    }
+
+    .breakdown-header-icon {
+        width: 52px;
+        height: 52px;
+        background: #2563eb;
+        color: white;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .breakdown-header h2 {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 900;
+        color: #0f172a;
+        letter-spacing: -0.03em;
+        margin: 0;
     }
 
     .review-list {
         display: grid;
-        gap: 2rem;
-        max-width: 900px;
-        margin: 0 auto;
+        gap: 1.75rem;
     }
 
     .review-card {
-        background: rgba(255, 255, 255, 0.4);
+        background: rgba(255, 255, 255, 0.45);
         backdrop-filter: blur(30px);
-        padding: 3rem;
+        padding: 2.5rem 3rem;
         border-radius: 32px;
         border: 1px solid rgba(255, 255, 255, 0.8);
         transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
@@ -83,69 +246,69 @@
         animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    @keyframes cardEntrance {
-        from { opacity: 0; transform: translateY(30px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
     .review-card::before {
         content: "";
         position: absolute;
         top: 0; left: 0; bottom: 0;
-        width: 8px;
+        width: 6px;
     }
 
-    .review-card.correct::before { background: #10b981; }
-    .review-card.incorrect::before { background: #ef4444; }
+    .review-card.correct::before  { background: linear-gradient(180deg, #10b981, #059669); }
+    .review-card.incorrect::before { background: linear-gradient(180deg, #ef4444, #dc2626); }
 
     .review-card:hover {
-        transform: translateY(-8px);
+        transform: translateY(-6px);
         background: white;
-        box-shadow: 0 20px 40px -15px rgba(0,0,0,0.05);
+        box-shadow: 0 20px 40px -15px rgba(0,0,0,0.06);
     }
 
     .review-header {
         display: flex;
         justify-content: space-between;
-        margin-bottom: 2rem;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .q-num {
         font-family: var(--font-display);
-        font-size: 0.8rem;
+        font-size: 0.75rem;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.14em;
+        color: #2563eb;
     }
 
     .status-badge {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 0.5rem 1rem;
+        padding: 0.45rem 1rem;
         border-radius: 100px;
-        font-size: 0.75rem;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
     }
 
-    .status-correct { background: #d1fae5; color: #065f46; }
+    .status-correct   { background: #d1fae5; color: #065f46; }
     .status-incorrect { background: #fee2e2; color: #991b1b; }
 
     .review-prompt {
-        font-size: 1.35rem;
+        font-size: 1.2rem;
         font-weight: 800;
-        margin-bottom: 2.5rem;
-        line-height: 1.4;
-        color: var(--text-main);
+        margin-bottom: 2rem;
+        line-height: 1.5;
+        color: #0f172a;
         letter-spacing: -0.01em;
     }
 
-    .answer-block {
-        display: grid;
-        gap: 1rem;
-    }
+    .answer-block { display: grid; gap: 1rem; }
 
     .answer-line {
-        padding: 1.25rem 1.5rem;
-        border-radius: 20px;
+        padding: 1.1rem 1.4rem;
+        border-radius: 18px;
         font-weight: 700;
-        font-size: 1rem;
+        font-size: 0.97rem;
         display: flex;
         align-items: center;
         gap: 12px;
@@ -153,96 +316,204 @@
 
     .answer-line i { flex-shrink: 0; }
 
-    .user-answer.right { background: #f0fdf4; color: #166534; border: 1.5px solid #dcfce7; }
-    .user-answer.wrong { background: #fef2f2; color: #991b1b; border: 1.5px solid #fee2e2; }
-    .correct-answer { background: #f8fafc; color: #065f46; border: 1.5px dashed #10b981; }
+    .user-answer.right { background: #f0fdf4; color: #166534; border: 1.5px solid #bbf7d0; }
+    .user-answer.wrong { background: #fef2f2; color: #991b1b; border: 1.5px solid #fecaca; }
+    .correct-answer    { background: #f8fafc; color: #065f46; border: 1.5px dashed #10b981; }
 
+    /* ── ACTION ROW ───────────────────────────────────── */
     .action-row {
-        margin-top: 6rem;
-        padding: 3rem;
+        margin-top: 5rem;
+        padding: 2.5rem 3rem;
         background: rgba(255, 255, 255, 0.3);
         backdrop-filter: blur(20px);
         border-radius: 100px;
         display: flex;
         justify-content: center;
-        gap: 2rem;
-        max-width: 700px;
+        gap: 1.5rem;
+        max-width: 680px;
         margin-left: auto;
         margin-right: auto;
         border: 1px solid rgba(255, 255, 255, 0.6);
     }
 
     .action-row .btn {
-        padding: 1.25rem 3rem !important;
-        font-size: 1rem !important;
+        padding: 1.1rem 2.5rem !important;
+        font-size: 0.97rem !important;
         border-radius: 100px !important;
     }
 
     @media (max-width: 768px) {
-        .performance-card { flex-direction: column; gap: 2rem; padding: 2.5rem; border-radius: 30px; }
+        .score-hero-card { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 2.5rem; }
+        .gauge-wrap { margin: 0 auto; }
+        .stat-row { gap: 1rem; }
         .review-card { padding: 2rem 1.5rem; border-radius: 24px; }
-        .review-prompt { font-size: 1.15rem; }
-        .action-row { flex-direction: column; border-radius: 30px; gap: 1rem; padding: 2rem; }
-        .action-row .btn { width: 100%; }
-        .result-summary h2 { font-size: 2.5rem; }
+        .review-prompt { font-size: 1.05rem; }
+        .action-row { flex-direction: column; border-radius: 30px; gap: 1rem; padding: 2rem; max-width: 100%; }
+        .action-row .btn { width: 100%; justify-content: center; }
+        .result-hero h1 { font-size: 2.5rem; }
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="result-summary">
-    <h2>Performance Insight</h2>
+<div class="result-hero">
+    <h1>Performance Report</h1>
+    <p>Mock Interview · Detailed breakdown of your session results</p>
 </div>
 
-<div class="performance-card">
-    <div class="stat-box">
-        <div class="stat-label">Precision Score</div>
-        <div class="stat-value">{{ correct_count }}/{{ total_questions }}</div>
+<!-- ── SCORE HERO CARD ─────────────────────────────── -->
+<div class="score-hero-card">
+    <!-- Gauge -->
+    <div class="gauge-wrap">
+        <canvas id="scoreGauge"></canvas>
+        <div class="gauge-center">
+            <div class="gauge-pct">{{ score_percentage|floatformat:0 }}%</div>
+            <div class="gauge-sub">Accuracy</div>
+        </div>
     </div>
-    <div style="width: 1px; height: 50px; background: rgba(0,0,0,0.1);"></div>
-    <div class="stat-box">
-        <div class="stat-label">Time Invested</div>
-        <div class="stat-value">{{ time_minutes }}m {{ time_seconds }}s</div>
+
+    <!-- Right side -->
+    <div class="score-right">
+        <div class="perf-badge" style="background:{{ performance_bg }}; color:{{ performance_color }}; border: 1px solid {{ performance_color }}33;">
+            <i data-lucide="{{ performance_icon }}" style="width:14px;height:14px;"></i>
+            {{ performance_label }}
+        </div>
+
+        <h2 class="score-headline">
+            {% if score_percentage >= 80 %}Outstanding performance! Keep it up.
+            {% elif score_percentage >= 60 %}Good work — a few areas to sharpen.
+            {% elif score_percentage >= 40 %}Solid effort — targeted practice will help.
+            {% else %}Room to grow — review the tips below.{% endif %}
+        </h2>
+
+        <div class="stat-row">
+            <div class="stat-pill">
+                <span class="stat-pill-label">Correct</span>
+                <span class="stat-pill-value" style="color:#10b981;">{{ correct_count }}</span>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-pill-label">Incorrect</span>
+                <span class="stat-pill-value" style="color:#ef4444;">{{ wrong_count }}</span>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-pill-label">Total Qs</span>
+                <span class="stat-pill-value">{{ total_questions }}</span>
+            </div>
+            <div class="stat-pill">
+                <span class="stat-pill-label">Time Used</span>
+                <span class="stat-pill-value" style="font-size:1.25rem;">{{ time_minutes }}m {{ time_seconds }}s</span>
+            </div>
+        </div>
+
+        <div class="acc-bar-wrap">
+            <div class="acc-bar-meta">
+                <span>Accuracy Rate</span>
+                <span>{{ score_percentage|floatformat:1 }}%</span>
+            </div>
+            <div class="acc-bar-track">
+                <div class="acc-bar-fill" id="accBarFill"
+                     data-score="{{ score_percentage }}"
+                     style="background: {% if score_percentage >= 80 %}linear-gradient(90deg,#10b981,#059669){% elif score_percentage >= 60 %}linear-gradient(90deg,#f59e0b,#d97706){% elif score_percentage >= 40 %}linear-gradient(90deg,#6366f1,#4f46e5){% else %}linear-gradient(90deg,#ef4444,#dc2626){% endif %};"></div>
+            </div>
+        </div>
     </div>
+</div>
+
+<!-- ── QUESTION REVIEW ─────────────────────────────── -->
+<div class="breakdown-header">
+    <div class="breakdown-header-icon">
+        <i data-lucide="list-checks" style="width:26px;height:26px;"></i>
+    </div>
+    <h2>Question-by-Question Review</h2>
 </div>
 
 <div class="review-list">
     {% for item in results %}
-        <div class="review-card {% if item.is_correct %}correct{% else %}incorrect{% endif %}" style="animation-delay: {{ forloop.counter0|add:0.1 }}s;">
-            <div class="review-header">
-                <span style="color: var(--primary);">ANALYSIS 0{{ forloop.counter }}</span>
-                <span class="status-badge {% if item.is_correct %}status-correct{% else %}status-incorrect{% endif %}">
-                    <i data-lucide="{% if item.is_correct %}check-circle-2{% else %}alert-circle{% endif %}" style="width:14px; height:14px;"></i>
-                    {% if item.is_correct %}Exceptional{% else %}Needs Refinement{% endif %}
-                </span>
-            </div>
-            
-            <div class="review-prompt">
-                {{ item.prompt }}
-            </div> 
- 
-            <div class="answer-block">
-                <div class="answer-line user-answer {% if item.is_correct %}right{% else %}wrong{% endif %}">
-                    <i data-lucide="{% if item.is_correct %}check-circle-2{% else %}x-circle{% endif %}" style="width:18px; height:18px;"></i>
-                    <span><strong>Your Choice:</strong> {{ item.selected_key }}. {{ item.selected_text }}</span>
-                </div>
-                {% if not item.is_correct %}
-                <div class="answer-line correct-answer">
-                    <i data-lucide="target" style="width:18px; height:18px;"></i>
-                    <span><strong>Expert Recommendation:</strong> {{ item.correct_key }}. {{ item.correct_text }}</span>
-                </div>
-                {% endif %}
-            </div>
+    <div class="review-card {% if item.is_correct %}correct{% else %}incorrect{% endif %}"
+         style="animation-delay: {{ forloop.counter0 }}00ms;">
+        <div class="review-header">
+            <span class="q-num">Question {{ forloop.counter }}</span>
+            <span class="status-badge {% if item.is_correct %}status-correct{% else %}status-incorrect{% endif %}">
+                <i data-lucide="{% if item.is_correct %}check-circle-2{% else %}alert-circle{% endif %}" style="width:13px;height:13px;"></i>
+                {% if item.is_correct %}Correct{% else %}Incorrect{% endif %}
+            </span>
         </div>
+
+        <div class="review-prompt">{{ item.prompt }}</div>
+
+        <div class="answer-block">
+            <div class="answer-line user-answer {% if item.is_correct %}right{% else %}wrong{% endif %}">
+                <i data-lucide="{% if item.is_correct %}check-circle-2{% else %}x-circle{% endif %}" style="width:18px;height:18px;"></i>
+                <span><strong>Your Answer:</strong> {{ item.selected_key }}. {{ item.selected_text }}</span>
+            </div>
+            {% if not item.is_correct %}
+            <div class="answer-line correct-answer">
+                <i data-lucide="target" style="width:18px;height:18px;"></i>
+                <span><strong>Correct Answer:</strong> {{ item.correct_key }}. {{ item.correct_text }}</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
     {% endfor %}
 </div>
 
 <div class="action-row">
     <a href="{% url 'interview_setup' %}" class="btn btn-primary">
-        Start New Session <i data-lucide="refresh-cw" style="width:18px; height:18px; margin-left: 10px;"></i>
+        <i data-lucide="refresh-cw" style="width:18px;height:18px;margin-right:8px;"></i>
+        New Session
     </a>
     <a href="{% url 'home' %}" class="btn btn-outline">
-        Exit to Dashboard <i data-lucide="layout-dashboard" style="width:18px; height:18px; margin-left: 10px;"></i>
+        <i data-lucide="layout-dashboard" style="width:18px;height:18px;margin-right:8px;"></i>
+        Dashboard
     </a>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const score = parseFloat("{{ score_percentage|floatformat:1 }}");
+
+    // ── Gauge chart ──────────────────────────────────────
+    const gaugeCtx = document.getElementById('scoreGauge').getContext('2d');
+    const grad = gaugeCtx.createLinearGradient(0, 0, 200, 200);
+
+    if (score >= 80) {
+        grad.addColorStop(0, '#10b981'); grad.addColorStop(1, '#059669');
+    } else if (score >= 60) {
+        grad.addColorStop(0, '#f59e0b'); grad.addColorStop(1, '#d97706');
+    } else if (score >= 40) {
+        grad.addColorStop(0, '#6366f1'); grad.addColorStop(1, '#4f46e5');
+    } else {
+        grad.addColorStop(0, '#ef4444'); grad.addColorStop(1, '#dc2626');
+    }
+
+    new Chart(gaugeCtx, {
+        type: 'doughnut',
+        data: {
+            datasets: [{
+                data: [score, 100 - score],
+                backgroundColor: [grad, 'rgba(255,255,255,0.06)'],
+                borderWidth: 0,
+                borderRadius: 10,
+                hoverOffset: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            cutout: '76%',
+            animation: { animateRotate: true, duration: 1300, easing: 'easeInOutQuart' },
+            plugins: { legend: { display: false }, tooltip: { enabled: false } }
+        }
+    });
+
+    // ── Animate accuracy bar ─────────────────────────────
+    setTimeout(() => {
+        const bar = document.getElementById('accBarFill');
+        if (bar) bar.style.width = bar.dataset.score + '%';
+    }, 400);
+});
+</script>
 {% endblock %}

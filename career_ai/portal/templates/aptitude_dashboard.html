@@ -3,28 +3,123 @@
 
 {% block extra_css %}
 <style>
-    .dashboard-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 4rem;
+    /* ── PAGE HERO HEADER ─────────────────────────────── */
+    .page-hero {
         width: 100%;
-        animation: fadeInDown 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        align-self: stretch;
+        background: linear-gradient(135deg,
+            rgba(255,255,255,0.72) 0%,
+            rgba(239,246,255,0.65) 100%);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border: 1px solid rgba(255,255,255,0.85);
+        border-radius: 28px;
+        padding: 2.25rem 2.75rem;
+        margin-bottom: 2.5rem;
+        box-shadow:
+            0 4px 24px rgba(37,99,235,0.06),
+            0 1px 2px rgba(0,0,0,0.04),
+            inset 0 1px 0 rgba(255,255,255,0.9);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        animation: fadeInDown 0.7s cubic-bezier(0.19, 1, 0.22, 1);
     }
+
+    .page-hero-left {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+    }
+
+    .page-hero-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-display);
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #2563eb;
+        background: rgba(37,99,235,0.08);
+        border: 1px solid rgba(37,99,235,0.15);
+        padding: 0.35rem 0.85rem;
+        border-radius: 100px;
+        width: fit-content;
+    }
+
+    .page-hero-title {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+        color: #0f172a;
+        margin: 0;
+    }
+
+    .page-hero-title span {
+        color: #2563eb;
+    }
+
+    .page-hero-sub {
+        font-size: 0.95rem;
+        color: #64748b;
+        font-weight: 500;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    /* ── TAKE NEW TEST BUTTON ─────────────────────────── */
+    .take-test-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        color: white;
+        text-decoration: none;
+        padding: 0.9rem 1.85rem;
+        border-radius: 14px;
+        font-family: var(--font-display);
+        font-size: 0.92rem;
+        font-weight: 800;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border: none;
+        box-shadow:
+            0 8px 24px rgba(15,23,42,0.22),
+            inset 0 1px 0 rgba(255,255,255,0.1);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .take-test-btn::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%; width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .take-test-btn:hover::before { left: 100%; }
+
+    .take-test-btn:hover {
+        transform: translateY(-2px);
+        box-shadow:
+            0 14px 36px rgba(15,23,42,0.3),
+            inset 0 1px 0 rgba(255,255,255,0.15);
+        background: linear-gradient(135deg, #1e293b 0%, #2563eb 100%);
+    }
+
+    .take-test-btn i { transition: transform 0.3s ease; }
+    .take-test-btn:hover i { transform: rotate(90deg); }
 
     @keyframes fadeInDown {
-        from { opacity: 0; transform: translateY(-20px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    .dashboard-header h1 {
-        font-family: var(--font-display);
-        font-size: 3.2rem;
-        font-weight: 800;
-        letter-spacing: -0.04em;
-        background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        from { opacity: 0; transform: translateY(-18px); }
+        to   { opacity: 1; transform: translateY(0); }
     }
 
     .analytics-grid {
@@ -59,49 +154,54 @@
 
     .stats-summary {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
         gap: 2rem;
         margin-bottom: 4rem;
         width: 100%;
     }
 
     .stat-card {
-        background: rgba(255, 255, 255, 0.4);
-        backdrop-filter: blur(20px);
+        background: white;
         padding: 2.5rem;
         border-radius: 32px;
-        border: 1px solid rgba(255, 255, 255, 0.8);
         display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+        align-items: center;
+        gap: 1.5rem;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         animation: fadeInUp 0.8s cubic-bezier(0.19, 1, 0.22, 1);
     }
 
     .stat-card:hover {
-        transform: translateY(-10px);
-        background: white;
-        box-shadow: 0 25px 50px -15px rgba(37, 99, 235, 0.15);
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.1);
+        border-color: rgba(37, 99, 235, 0.1);
+    }
+
+    .stat-info {
+        display: flex;
+        flex-direction: column;
     }
 
     .stat-icon {
-        width: 56px;
-        height: 56px;
-        background: var(--primary-glow);
-        border-radius: 16px;
+        width: 64px;
+        height: 64px;
+        background: #f0f7ff;
+        border-radius: 20px;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--primary);
-        margin-bottom: 0.5rem;
+        color: #2563eb;
         transition: all 0.3s ease;
+        flex-shrink: 0;
+        box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.05);
     }
 
     .stat-card:hover .stat-icon {
-        background: var(--primary);
+        background: #2563eb;
         color: white;
-        transform: rotate(-10deg) scale(1.1);
+        transform: rotate(-5deg) scale(1.1);
     }
 
     .stat-label {
@@ -122,52 +222,76 @@
     }
 
     .results-table-container {
-        background: rgba(255, 255, 255, 0.35);
+        background: rgba(255, 255, 255, 0.4);
         backdrop-filter: blur(40px);
+        -webkit-backdrop-filter: blur(40px);
         border-radius: 40px;
-        border: 1px solid rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.8);
         overflow: hidden;
         width: 100%;
         margin-top: 2rem;
-        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08);
+        box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
         animation: fadeInUp 1s cubic-bezier(0.19, 1, 0.22, 1);
+        padding: 1rem 0;
     }
 
     table {
         width: 100%;
-        border-collapse: collapse;
+        border-collapse: separate;
+        border-spacing: 0 0.5rem;
     }
 
     th {
         text-align: left;
-        padding: 2rem 2.5rem;
+        padding: 1.5rem 3rem;
         font-family: var(--font-display);
-        font-size: 0.8rem;
+        font-size: 0.75rem;
         font-weight: 800;
-        color: var(--text-muted);
+        color: #64748b;
         text-transform: uppercase;
         letter-spacing: 0.15em;
-        background: rgba(255, 255, 255, 0.4);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+        background: transparent;
+        border: none;
     }
 
     td {
-        padding: 2rem 2.5rem;
-        font-size: 1rem;
-        color: var(--text-main);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        padding: 1.5rem 3rem;
+        font-size: 1.05rem;
+        color: #0f172a;
+        background: transparent;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        border: none;
+    }
+
+    /* Wrap row content in a visually styled block since we use border-spacing */
+    tr {
+        position: relative;
         transition: all 0.3s ease;
     }
 
+    tr::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 1rem; right: 1rem; bottom: 0;
+        background: rgba(255, 255, 255, 0);
+        border-radius: 20px;
+        z-index: -1;
+        transition: all 0.3s ease;
+    }
+
+    tr:hover::after {
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+    }
+
     tr:hover td {
-        background: white;
-        transform: scale(1.002);
+        transform: scale(1.01);
     }
 
     .score-badge {
         font-family: var(--font-display);
         font-weight: 900;
-        padding: 0.65rem 1.25rem;
+        padding: 0.6rem 1.25rem;
         border-radius: 100px;
         font-size: 0.85rem;
         display: inline-flex;
@@ -175,26 +299,36 @@
         gap: 8px;
     }
 
-    .score-high { background: #d1fae5; color: #065f46; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15); }
-    .score-med { background: #fef3c7; color: #92400e; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15); }
-    .score-low { background: #fee2e2; color: #991b1b; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15); }
+    .score-high { 
+        background: rgba(16, 185, 129, 0.15); 
+        color: #059669; 
+    }
+    .score-med { 
+        background: rgba(245, 158, 11, 0.15); 
+        color: #d97706; 
+    }
+    .score-low { 
+        background: rgba(244, 63, 94, 0.15); 
+        color: #e11d48; 
+    }
 
     .view-btn {
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        color: var(--primary);
+        gap: 8px;
+        color: #2563eb;
         font-weight: 800;
         text-decoration: none;
         font-size: 0.95rem;
         transition: all 0.3s ease;
         padding: 0.5rem 1rem;
         border-radius: 12px;
+        background: transparent;
     }
 
     .view-btn:hover {
-        background: var(--primary-glow);
-        transform: translateX(8px);
+        background: rgba(37, 99, 235, 0.05);
+        transform: translateX(5px);
     }
 
     .no-data {
@@ -216,35 +350,62 @@
     @media (max-width: 1024px) {
         .analytics-grid { grid-template-columns: 1fr; }
         .stats-summary { grid-template-columns: 1fr; }
-        .dashboard-header { flex-direction: column; gap: 2rem; text-align: center; }
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+        .dashboard-header h1 { font-size: 2.5rem; }
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="dashboard-header">
-    <h1>Performance Analytics</h1>
-    <a href="{% url 'aptitude_test_selection' %}" class="btn btn-primary" style="padding: 0.8rem 2.2rem !important;">
-        Take New Test <i data-lucide="plus-circle" style="width:16px; height:16px; margin-left: 8px;"></i>
-    </a>
+<div class="page-hero" style="justify-content: flex-start;">
+    <div class="page-hero-left">
+        <span class="page-hero-label">
+            <i data-lucide="trending-up" style="width:12px;height:12px;"></i>
+            Performance Dashboard
+        </span>
+        <div style="display: flex; align-items: center; gap: 1.5rem;">
+            <h1 class="page-hero-title">Performance <span>Analytics</span></h1>
+            <a href="{% url 'aptitude_test_selection' %}" class="take-test-btn">
+                <i data-lucide="plus-circle" style="width: 17px; height: 17px;"></i>
+                Take New Test
+            </a>
+        </div>
+        <p class="page-hero-sub">Track your aptitude scores, trends, and growth over time.</p>
+    </div>
 </div>
 
 {% if tests %}
     <div class="stats-summary">
         <div class="stat-card" style="animation-delay: 0.1s;">
             <div class="stat-icon"><i data-lucide="layers"></i></div>
-            <div class="stat-label">Total Sessions</div>
-            <div class="stat-value">{{ tests|length }}</div>
+            <div class="stat-info">
+                <div class="stat-label">Total Sessions</div>
+                <div class="stat-value">{{ total_sessions }}</div>
+            </div>
+        </div>
+        <div class="stat-card" style="animation-delay: 0.15s;">
+            <div class="stat-icon" style="background:#f0fdf4;color:#10b981;"><i data-lucide="mic"></i></div>
+            <div class="stat-info">
+                <div class="stat-label">Interviews</div>
+                <div class="stat-value">{{ int_count }}</div>
+            </div>
         </div>
         <div class="stat-card" style="animation-delay: 0.2s;">
             <div class="stat-icon"><i data-lucide="zap"></i></div>
-            <div class="stat-label">Global Accuracy</div>
-            <div class="stat-value">{{ total_score }}%</div>
+            <div class="stat-info">
+                <div class="stat-label">Avg Accuracy</div>
+                <div class="stat-value">{{ total_score }}%</div>
+            </div>
         </div>
         <div class="stat-card" style="animation-delay: 0.3s;">
             <div class="stat-icon"><i data-lucide="award"></i></div>
-            <div class="stat-label">Peak Performance</div>
-            <div class="stat-value">{% with tests|first as latest %}{{ latest.score_percentage|floatformat:0 }}%{% endwith %}</div>
+            <div class="stat-info">
+                <div class="stat-label">Best Score</div>
+                <div class="stat-value">{{ best_score }}%</div>
+            </div>
         </div>
     </div>
 
@@ -286,26 +447,57 @@
         <table>
             <thead>
                 <tr>
-                    <th>Domain</th>
-                    <th>Assessment Date</th>
-                    <th>Accuracy</th>
-                    <th>Benchmarking</th>
-                    <th>Action</th>
+                    <th style="min-width:180px;">Domain</th>
+                    <th style="min-width:120px;">Type</th>
+                    <th style="min-width:130px;">Date</th>
+                    <th style="min-width:120px;">Accuracy</th>
+                    <th style="min-width:120px;">Score</th>
+                    <th style="min-width:140px;">Action</th>
                 </tr>
             </thead>
             <tbody>
-                {% for t in tests %}
+                {% for s in sessions %}
                 <tr>
-                    <td><strong style="font-family: var(--font-display); font-weight: 800; color: var(--text-main);">{{ t.test_type|upper }}</strong></td>
-                    <td style="color: var(--text-muted); font-weight: 600;">{{ t.end_time|date:"M d, Y" }}</td>
-                    <td>
-                        <span class="score-badge {% if t.score_percentage >= 70 %}score-high{% elif t.score_percentage >= 50 %}score-med{% else %}score-low{% endif %}">
-                            <i data-lucide="{% if t.score_percentage >= 70 %}trending-up{% else %}activity{% endif %}" style="width: 16px; height: 16px;"></i>
-                            {{ t.score_percentage|floatformat:1 }}%
+                    <!-- Domain / Name cell -->
+                    <td style="padding: 1.5rem 2rem;">
+                        {% if s.session_type == 'interview' %}
+                            <span style="font-family: var(--font-display); font-weight: 900; font-size: 1rem; color: #0f172a; letter-spacing: -0.01em;">{{ s.label }}</span>
+                        {% else %}
+                            <span style="display:inline-block; background: #0f172a; color: white; font-family: var(--font-display); font-weight: 900; font-size: 1rem; letter-spacing: 0.04em; padding: 0.4rem 1rem; border-radius: 10px;">{{ s.raw_type|upper }}</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Type badge -->
+                    <td style="padding: 1.5rem 2rem;">
+                        {% if s.session_type == 'interview' %}
+                            <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,0.1);color:#059669;border:1px solid rgba(16,185,129,0.25);padding:0.38rem 0.9rem;border-radius:100px;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;">
+                                <i data-lucide="mic" style="width:11px;height:11px;"></i> Interview
+                            </span>
+                        {% else %}
+                            <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(37,99,235,0.1);color:#2563eb;border:1px solid rgba(37,99,235,0.25);padding:0.38rem 0.9rem;border-radius:100px;font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;">
+                                <i data-lucide="file-text" style="width:11px;height:11px;"></i> Aptitude
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td style="color: #475569; font-weight: 600; font-size: 0.95rem; padding: 1.5rem 2rem;">{{ s.end_time|date:"M d, Y" }}</td>
+
+                    <td style="padding: 1.5rem 2rem;">
+                        <span class="score-badge {% if s.score_percentage >= 70 %}score-high{% elif s.score_percentage >= 50 %}score-med{% else %}score-low{% endif %}">
+                            <i data-lucide="activity" style="width: 14px; height: 14px;"></i>
+                            {{ s.score_percentage|floatformat:1 }}%
                         </span>
                     </td>
-                    <td style="color: var(--text-muted); font-weight: 700;">{{ t.correct_answers }} / {{ t.total_questions }} <span style="font-size: 0.8rem; font-weight: 500; opacity: 0.7;">PTS</span></td>
-                    <td><a href="{% url 'aptitude_result' t.id %}" class="view-btn">Detailed Analysis <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i></a></td>
+
+                    <td style="color: #475569; font-weight: 800; font-size: 1rem; padding: 1.5rem 2rem;">{{ s.correct_answers }}&nbsp;/&nbsp;{{ s.total_questions }} <span style="font-size: 0.7rem; font-weight: 700; opacity: 0.5;">PTS</span></td>
+
+                    <td style="padding: 1.5rem 2rem;">
+                        {% if s.session_type == 'interview' %}
+                            <a href="{% url 'interview_setup' %}" class="view-btn">Try Again <i data-lucide="refresh-cw" style="width:13px;height:13px;"></i></a>
+                        {% else %}
+                            <a href="{% url 'aptitude_result' s.id %}" class="view-btn">Full Report <i data-lucide="arrow-right" style="width:13px;height:13px;"></i></a>
+                        {% endif %}
+                    </td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -316,9 +508,12 @@
         <div style="width: 80px; height: 80px; background: var(--primary-glow); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: var(--primary); margin: 0 auto 2rem;">
             <i data-lucide="bar-chart-3" style="width: 40px; height: 40px;"></i>
         </div>
-        <h3 style="font-family: var(--font-display); font-size: 2rem; font-weight: 900; margin-bottom: 1rem;">No Analytics Found</h3>
-        <p style="color: var(--text-muted); font-size: 1.1rem; font-weight: 500; margin-bottom: 3rem; max-width: 400px; margin-left: auto; margin-right: auto;">Complete your first assessment to unlock detailed performance tracking and career trajectory insights.</p>
-        <a href="{% url 'aptitude_test_selection' %}" class="btn btn-primary" style="padding: 1.25rem 4rem !important;">Start First Test <i data-lucide="play" style="width:18px; height:18px; margin-left: 10px;"></i></a>
+        <h3 style="font-family: var(--font-display); font-size: 2rem; font-weight: 900; margin-bottom: 1rem;">No Sessions Found</h3>
+        <p style="color: var(--text-muted); font-size: 1.1rem; font-weight: 500; margin-bottom: 3rem; max-width: 460px; margin-left: auto; margin-right: auto;">Complete an aptitude test or a mock interview to unlock detailed performance tracking and career trajectory insights.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <a href="{% url 'aptitude_test_selection' %}" class="btn btn-primary" style="padding: 1.1rem 2.5rem !important;"><i data-lucide="file-text" style="width:18px;height:18px;margin-right:8px;"></i>Take Aptitude Test</a>
+            <a href="{% url 'interview_setup' %}" class="btn btn-outline" style="padding: 1.1rem 2.5rem !important;"><i data-lucide="mic" style="width:18px;height:18px;margin-right:8px;"></i>Start Mock Interview</a>
+        </div>
     </div>
 {% endif %}
 {% endblock %}

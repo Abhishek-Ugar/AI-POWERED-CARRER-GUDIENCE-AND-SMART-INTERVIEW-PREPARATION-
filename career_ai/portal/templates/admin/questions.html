@@ -23,114 +23,188 @@
     }
 
     .filter-link {
-        padding: 0.5rem 1.25rem;
+        padding: 0.6rem 1.5rem;
         border-radius: 100px;
-        font-size: 0.75rem;
-        font-weight: 700;
+        font-size: 0.8rem;
+        font-family: var(--font-display);
+        font-weight: 800;
         text-decoration: none;
-        background: white;
-        color: var(--text-muted);
-        border: 1px solid var(--border);
-        transition: all 0.2s;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(20px);
+        color: #64748b;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        transition: all 0.3s ease;
     }
 
     .filter-link:hover {
-        border-color: var(--primary);
-        color: var(--text-main);
+        background: white;
+        color: #0f172a;
+        border-color: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
     }
 
     .filter-link.active {
-        background: var(--text-main);
+        background: #0f172a;
         color: white;
-        border-color: var(--text-main);
+        border-color: #0f172a;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
     }
 
-    /* Table Card Styling - Matching Performance Section */
     .table-card {
-        background: white;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        padding: 2.5rem;
-        box-shadow: var(--shadow-sm);
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 32px;
+        padding: 1.5rem;
+        border: 1px solid rgba(255,255,255,0.7);
+        box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
     }
 
     table {
         width: 100%;
-        border-collapse: collapse;
+        border-collapse: separate;
+        border-spacing: 0 0.5rem;
     }
 
     th {
         text-align: left;
-        padding: 1rem;
+        padding: 1rem 1.5rem;
+        font-family: var(--font-display);
         font-size: 0.75rem;
+        font-weight: 800;
+        color: #64748b;
         text-transform: uppercase;
-        color: var(--text-muted);
-        border-bottom: 1px solid var(--border);
-        letter-spacing: 0.05em;
-        font-weight: 700;
+        letter-spacing: 0.15em;
+        background: transparent;
+        border: none;
     }
 
     td {
-        padding: 1.5rem 1rem;
-        font-size: 0.875rem;
-        border-bottom: 1px solid #f1f5f9;
-        vertical-align: top;
+        padding: 1.25rem 1.5rem;
+        font-size: 1.05rem;
+        color: #0f172a;
+        background: white;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        border-top: 1px solid rgba(0,0,0,0.02);
+        border-bottom: 1px solid rgba(0,0,0,0.02);
+        vertical-align: middle;
     }
 
-    tr:last-child td {
-        border-bottom: none;
+    td:first-child {
+        border-left: 1px solid rgba(0,0,0,0.02);
+        border-top-left-radius: 16px;
+        border-bottom-left-radius: 16px;
+    }
+
+    td:last-child {
+        border-right: 1px solid rgba(0,0,0,0.02);
+        border-top-right-radius: 16px;
+        border-bottom-right-radius: 16px;
+    }
+
+    tbody tr {
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    tbody tr:hover {
+        transform: translateY(-2px);
+    }
+
+    tbody tr:hover td {
+        box-shadow: 0 10px 20px -10px rgba(124,58,237,0.15);
+        border-color: rgba(124,58,237,0.1);
+        z-index: 10;
+        position: relative;
     }
 
     .question-info h4 {
-        font-weight: 800;
-        margin-bottom: 0.25rem;
-        color: var(--text-main);
-        line-height: 1.4;
+        font-family: var(--font-display);
+        font-weight: 900;
+        color: #0f172a;
+        font-size: 1.1rem;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.4rem;
     }
 
     .question-info p {
-        font-size: 0.75rem;
-        color: var(--text-muted);
-        line-height: 1.5;
+        font-size: 0.9rem;
+        color: #64748b;
+        line-height: 1.6;
     }
+
+    .status-badge {
+        font-family: var(--font-display);
+        font-weight: 900;
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.8rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .score-high { background: rgba(16, 185, 129, 0.15); color: #059669; }
+    .score-med { background: rgba(245, 158, 11, 0.15); color: #d97706; }
+    .score-low { background: rgba(244, 63, 94, 0.15); color: #e11d48; }
 
     .action-icons {
         display: flex;
-        gap: 1rem;
+        gap: 0.5rem;
         justify-content: flex-end;
     }
 
     .icon-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         text-decoration: none;
-        font-size: 1.125rem;
-        transition: transform 0.2s;
-        display: inline-block;
+        color: #64748b;
+        background: white;
+        border: 1px solid rgba(0,0,0,0.05);
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
     }
 
     .icon-btn:hover {
-        transform: scale(1.2);
+        background: #0f172a;
+        color: white;
+        border-color: #0f172a;
+        transform: translateY(-2px);
     }
 
-    .delete-btn {
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 0;
+    .delete-btn:hover {
+        background: #dc2626;
+        color: white;
+        border-color: #dc2626;
     }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="admin-container">
-    <div class="page-header">
+    <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; margin-bottom: 2rem;">
+        <div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #6d28d9, #8b5cf6); border-radius: 16px; display: flex; justify-content: center; align-items: center; box-shadow: 0 8px 16px rgba(124,58,237,0.25);">
+                    <i data-lucide="file-text" style="color: white; width: 28px; height: 28px;"></i>
+                </div>
+                <h2 style="margin: 0; font-size: 2.25rem; font-weight: 900; letter-spacing: -0.04em;">Question Bank</h2>
+            </div>
+            <p style="color: var(--text-muted); font-size: 1.05rem; font-weight: 500; margin: 0;">Full control over assessment challenges.</p>
+        </div>
+    </div>
+
+    <div class="page-header" style="margin-bottom: 1.5rem;">
         <div class="filter-group">
             <a href="{% url 'admin_questions' %}" class="filter-link {% if not selected_type %}active{% endif %}">All</a>
             <a href="{% url 'admin_questions' %}?type=logical" class="filter-link {% if selected_type == 'logical' %}active{% endif %}">Logical</a>
             <a href="{% url 'admin_questions' %}?type=quantitative" class="filter-link {% if selected_type == 'quantitative' %}active{% endif %}">Quantitative</a>
             <a href="{% url 'admin_questions' %}?type=verbal" class="filter-link {% if selected_type == 'verbal' %}active{% endif %}">Verbal</a>
         </div>
-        <a href="{% url 'admin_question_add' %}" class="btn btn-primary" style="padding: 0.75rem 2rem !important; border-radius: 100px !important;">
-            + Add New Question
+        <a href="{% url 'admin_question_add' %}" class="btn add-question-btn" style="background: linear-gradient(135deg, #7c3aed, #6d28d9); color: white; border-radius: 100px; padding: 0.85rem 2.25rem; font-weight: 900; letter-spacing: 0.02em; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px -10px rgba(124, 58, 237, 0.6); transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1); border: 1px solid rgba(255,255,255,0.2); position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 20px 40px -15px rgba(124, 58, 237, 0.8)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px -10px rgba(124, 58, 237, 0.6)';">
+            <i data-lucide="plus-circle" style="width: 20px; height: 20px;"></i> Add New Question
         </a>
     </div>
 
@@ -156,29 +230,33 @@
                             </div>
                         </td>
                         <td>
-                            <span style="font-weight: 700; color: var(--secondary); font-size: 0.75rem; text-transform: uppercase;">
+                            <span style="font-weight: 800; color: #64748b; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">
                                 {{ q.question_type }}
                             </span>
                         </td>
                         <td>
-                            <span class="badge {% if q.difficulty == 'easy' %}badge-success{% elif q.difficulty == 'medium' %}badge-warning{% else %}badge-danger{% endif %}">
+                            <span class="status-badge {% if q.difficulty == 'easy' %}score-high{% elif q.difficulty == 'medium' %}score-med{% else %}score-low{% endif %}">
                                 {{ q.difficulty|title }}
                             </span>
                         </td>
-                        <td><strong style="color: var(--primary); font-size: 1rem;">{{ q.correct_answer }}</strong></td>
+                        <td><strong style="color: var(--primary); font-size: 1.1rem; font-family: var(--font-display); font-weight: 900;">{{ q.correct_answer }}</strong></td>
                         <td>
                             <div class="action-icons">
-                                <a href="{% url 'admin_question_edit' q.id %}" class="icon-btn" title="Edit">✏️</a>
+                                <a href="{% url 'admin_question_edit' q.id %}" class="icon-btn" title="Edit">
+                                    <i data-lucide="pen-line" style="width: 16px; height: 16px;"></i>
+                                </a>
                                 <form action="{% url 'admin_question_delete' q.id %}" method="post" onsubmit="return confirm('Delete this question permanently?')">
                                     {% csrf_token %}
-                                    <button type="submit" class="icon-btn delete-btn" title="Delete">🗑️</button>
+                                    <button type="submit" class="icon-btn delete-btn" title="Delete">
+                                        <i data-lucide="trash-2" style="width: 16px; height: 16px;"></i>
+                                    </button>
                                 </form>
                             </div>
                         </td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 5rem;">
+                        <td colspan="5" style="text-align: center; color: #64748b; padding: 5rem; font-weight: 600;">
                             No questions found. Click the button above to add one.
                         </td>
                     </tr>

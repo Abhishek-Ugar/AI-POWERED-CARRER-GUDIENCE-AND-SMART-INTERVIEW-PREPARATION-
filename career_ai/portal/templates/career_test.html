@@ -201,6 +201,73 @@
         font-size: 0.95rem;
     }
 
+    /* Premium Action Buttons */
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: white;
+        color: #0f172a;
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        font-weight: 700;
+        padding: 0.85rem 1.75rem;
+        border-radius: 100px;
+        border: 1px solid rgba(0,0,0,0.06);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        text-decoration: none;
+        min-width: 150px;
+    }
+
+    .btn-back:hover {
+        background: #f8fafc;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        border-color: rgba(0,0,0,0.1);
+    }
+
+    .btn-generate {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        color: white;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        padding: 1rem 3rem;
+        border-radius: 100px;
+        border: none;
+        box-shadow: 0 10px 24px rgba(15,23,42,0.25), inset 0 1px 0 rgba(255,255,255,0.1);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        cursor: pointer;
+        min-width: 240px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-generate::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%; width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .btn-generate:hover::before { left: 100%; }
+
+    .btn-generate:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 36px rgba(15,23,42,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+        background: linear-gradient(135deg, #1e293b 0%, #2563eb 100%);
+    }
+
+    .btn-generate i { transition: transform 0.3s ease; }
+    .btn-generate:hover i { transform: scale(1.1) rotate(10deg); }
+
     @media (max-width: 768px) {
         .submit-bar {
             flex-direction: column;
@@ -312,11 +379,11 @@
         <div class="submit-bar">
             <p>Ready to discover your professional destiny?</p>
             <div style="display: flex; gap: 1.5rem; align-items: center;">
-                <a href="{% url 'home' %}" class="btn btn-outline" style="min-width: 140px; border: 1px solid rgba(0,0,0,0.1) !important; background: rgba(255,255,255,0.2) !important;">
-                    <i data-lucide="chevron-left" style="width:16px; height:16px; margin-right: 8px;"></i> Back to Home
+                <a href="{% url 'home' %}" class="btn-back">
+                    <i data-lucide="chevron-left" style="width:16px; height:16px;"></i> Back to Home
                 </a>
-                <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem !important; min-width: 250px;">
-                    Generate Report <i data-lucide="sparkles" style="width:18px; height:18px; margin-left: 10px;"></i>
+                <button type="submit" class="btn-generate">
+                    Generate Report <i data-lucide="sparkles" style="width:18px; height:18px;"></i>
                 </button>
             </div>
         </div>

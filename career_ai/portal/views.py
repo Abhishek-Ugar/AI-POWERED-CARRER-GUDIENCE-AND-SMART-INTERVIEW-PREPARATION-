@@ -519,12 +519,42 @@ def interview(request):
         minutes = time_taken // 60
         seconds = time_taken % 60
 
+        score_pct = round((correct_count / len(questions) * 100), 1) if questions else 0.0
+
+        # Determine performance tier
+        if score_pct >= 80:
+            performance_label = 'Excellent'
+            performance_color = '#10b981'
+            performance_bg = 'rgba(16,185,129,0.12)'
+            performance_icon = 'star'
+        elif score_pct >= 60:
+            performance_label = 'Good'
+            performance_color = '#f59e0b'
+            performance_bg = 'rgba(245,158,11,0.12)'
+            performance_icon = 'thumbs-up'
+        elif score_pct >= 40:
+            performance_label = 'Average'
+            performance_color = '#6366f1'
+            performance_bg = 'rgba(99,102,241,0.12)'
+            performance_icon = 'minus-circle'
+        else:
+            performance_label = 'Needs Improvement'
+            performance_color = '#ef4444'
+            performance_bg = 'rgba(239,68,68,0.12)'
+            performance_icon = 'trending-up'
+
         return render(request, 'interview_result.html', {
             'results': results,
             'correct_count': correct_count,
             'total_questions': len(questions),
+            'wrong_count': len(questions) - correct_count,
+            'score_percentage': score_pct,
             'time_minutes': minutes,
             'time_seconds': seconds,
+            'performance_label': performance_label,
+            'performance_color': performance_color,
+            'performance_bg': performance_bg,
+            'performance_icon': performance_icon,
         })
 
 
@@ -864,39 +894,78 @@ def submit_feedback(request):
 
 @login_required(login_url='login')
 def aptitude_dashboard(request):
-    """Display saved test history for current user"""
-    tests_qs = AptitudeTest.objects.filter(user=request.user, is_completed=True).order_by('-end_time')
+    """Display saved test history for current user — includes both aptitude tests and mock interviews."""
 
-    tests = []
-    total_score = 0
-    for t in tests_qs:
+    # ── Aptitude Tests ────────────────────────────────────────────────────────
+    aptitude_qs = AptitudeTest.objects.filter(
+        user=request.user, is_completed=True
+    ).order_by('-end_time')
+
+    sessions = []
+    for t in aptitude_qs:
         minutes = t.time_taken // 60
         seconds = t.time_taken % 60
-        tests.append({
+        sessions.append({
+            'session_type': 'aptitude',
             'id': t.id,
-            'test_type': t.test_type,
+            'label': t.test_type.replace('_', ' ').title(),
+            'raw_type': t.test_type,
             'end_time': t.end_time,
-            'score_percentage': t.score_percentage,
+            'score_percentage': round(t.score_percentage, 1),
             'correct_answers': t.correct_answers,
             'total_questions': t.total_questions,
-            'time_taken': t.time_taken,
             'time_minutes': minutes,
             'time_seconds': seconds,
         })
-        total_score += t.score_percentage
 
-    # Calculate average score
-    avg_score = round(total_score / len(tests)) if tests else 0
+    # ── Mock Interviews ───────────────────────────────────────────────────────
+    interview_qs = MockInterview.objects.filter(
+        user=request.user
+    ).order_by('-start_time')
 
-    # build data for chart in dashboard
-    labels = [t['end_time'].strftime('%d %b %Y') for t in tests]
-    scores = [t['score_percentage'] for t in tests]
+    for mi in interview_qs:
+        minutes = mi.time_taken // 60
+        seconds = mi.time_taken % 60
+        sessions.append({
+            'session_type': 'interview',
+            'id': mi.id,
+            'label': mi.get_interview_type_display(),   # e.g. "HR & Behavioral" or "Technical"
+            'raw_type': f"interview_{mi.interview_type}",
+            'end_time': mi.start_time,
+            'score_percentage': round(mi.score_percentage, 1),
+            'correct_answers': mi.correct_answers,
+            'total_questions': mi.total_questions,
+            'time_minutes': minutes,
+            'time_seconds': seconds,
+        })
+
+    # ── Merge & sort newest first ─────────────────────────────────────────────
+    sessions.sort(key=lambda s: s['end_time'], reverse=True)
+
+    # ── Aggregate stats ───────────────────────────────────────────────────────
+    apt_count  = len(aptitude_qs)
+    int_count  = interview_qs.count()
+
+    all_scores = [s['score_percentage'] for s in sessions]
+    avg_score  = round(sum(all_scores) / len(all_scores)) if all_scores else 0
+    best_score = round(max(all_scores)) if all_scores else 0
+
+    # Chart data (chronological order for line chart)
+    chart_sessions = sorted(sessions, key=lambda s: s['end_time'])
+    labels = [s['end_time'].strftime('%d %b') for s in chart_sessions]
+    scores = [s['score_percentage'] for s in chart_sessions]
 
     return render(request, 'aptitude_dashboard.html', {
-        'tests': tests,
+        'sessions': sessions,
+        # keep legacy 'tests' alias so existing template refs still work
+        'tests': sessions,
         'labels_json': json.dumps(labels),
         'scores_json': json.dumps(scores),
         'total_score': avg_score,
+        'best_score': best_score,
+        'apt_count': apt_count,
+        'int_count': int_count,
+        'total_sessions': len(sessions),
     })
 
 def get_time_limit(test_type):

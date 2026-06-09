@@ -27,30 +27,48 @@
         margin-bottom: 1.5rem;
     }
 
-    .track-pills {
-        display: flex;
-        gap: 1rem;
-        justify-content: center;
-        margin-top: 1.5rem;
-    }
-
-    .pill {
-        background: rgba(255, 255, 255, 0.4);
-        backdrop-filter: blur(10px);
-        color: var(--text-main);
-        padding: 0.75rem 1.75rem;
+    .timer-pill {
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(12px);
+        color: #fff;
+        padding: 0.75rem 2rem;
         border-radius: 100px;
-        font-size: 0.9rem;
-        font-weight: 800;
+        font-weight: 700;
+        font-family: var(--font-ui);
+        font-size: 1.1rem;
+        letter-spacing: 0.05em;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.4);
         display: flex;
         align-items: center;
-        gap: 0.75rem;
-        border: 1px solid rgba(255, 255, 255, 0.8);
-        box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        gap: 12px;
+        transition: all 0.3s ease;
     }
 
-    .pill i {
+    .timer-pill i {
+        color: #3b82f6;
+        animation: rotate-clock 4s infinite linear;
+    }
+
+    @keyframes rotate-clock {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .status-badge {
+        background: var(--primary-glow);
         color: var(--primary);
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(37, 99, 235, 0.1);
+        margin-top: 1rem;
     }
 
     .test-session {
@@ -153,15 +171,16 @@
 
     .nav-toolbar {
         display: flex;
-        justify-content: center;
-        gap: 3rem;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
         margin-top: 6rem;
-        padding: 3rem;
+        padding: 2.25rem 4rem;
         background: rgba(255, 255, 255, 0.3);
         backdrop-filter: blur(20px);
         border-radius: 100px;
         border: 1px solid rgba(255, 255, 255, 0.6);
-        max-width: 700px;
+        max-width: 850px;
         margin-left: auto;
         margin-right: auto;
     }
@@ -200,9 +219,20 @@
 {% block content %}
 <div class="page-header">
     <h2>{% if interview_type == 'technical' %}Technical{% else %}HR & Behavioral{% endif %} Interview</h2>
-    <div class="track-pills">
-        <div class="pill"><i data-lucide="timer" style="width:18px; height:18px;"></i> <span id="countdown">Loading...</span></div>
-        <div class="pill"><i data-lucide="clipboard-list" style="width:18px; height:18px;"></i> <span id="question-counter">Question 1 of 20</span></div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin-top: 2rem;">
+        <div style="display: flex; gap: 1rem;">
+            <div class="timer-pill">
+                <i data-lucide="timer" style="width:18px; height:18px;"></i> 
+                <span id="countdown">Loading...</span>
+            </div>
+            <div class="timer-pill" style="background: rgba(255,255,255,0.8); color: #0f172a; border-color: rgba(0,0,0,0.05); box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+                <i data-lucide="clipboard-list" style="width:18px; height:18px; color: var(--primary);"></i> 
+                <span id="question-counter">Question 1 of 20</span>
+            </div>
+        </div>
+        <div class="status-badge">
+            <i data-lucide="shield-check" style="width:14px; height:14px;"></i> SECURE ENVIRONMENT
+        </div>
     </div>
 </div>
 

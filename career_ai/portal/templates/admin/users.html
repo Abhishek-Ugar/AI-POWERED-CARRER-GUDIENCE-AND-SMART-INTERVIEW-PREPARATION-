@@ -21,71 +21,154 @@
     }
 
     .table-card {
-        background: white;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        padding: 2.5rem;
-        box-shadow: var(--shadow-sm);
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 32px;
+        padding: 1.5rem;
+        border: 1px solid rgba(255,255,255,0.7);
+        box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
     }
 
     table {
         width: 100%;
-        border-collapse: collapse;
+        border-collapse: separate;
+        border-spacing: 0 0.5rem;
     }
 
     th {
         text-align: left;
-        padding: 1rem;
+        padding: 1rem 1.5rem;
+        font-family: var(--font-display);
         font-size: 0.75rem;
+        font-weight: 800;
+        color: #64748b;
         text-transform: uppercase;
-        color: var(--text-muted);
-        border-bottom: 1px solid var(--border);
-        letter-spacing: 0.05em;
-        font-weight: 700;
+        letter-spacing: 0.15em;
+        background: transparent;
+        border: none;
     }
 
     td {
-        padding: 1.5rem 1rem;
-        font-size: 0.875rem;
-        border-bottom: 1px solid #f1f5f9;
+        padding: 1.25rem 1.5rem;
+        font-size: 1.05rem;
+        color: #0f172a;
+        background: white;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        border-top: 1px solid rgba(0,0,0,0.02);
+        border-bottom: 1px solid rgba(0,0,0,0.02);
     }
 
-    tr:last-child td {
-        border-bottom: none;
+    td:first-child {
+        border-left: 1px solid rgba(0,0,0,0.02);
+        border-top-left-radius: 16px;
+        border-bottom-left-radius: 16px;
+    }
+
+    td:last-child {
+        border-right: 1px solid rgba(0,0,0,0.02);
+        border-top-right-radius: 16px;
+        border-bottom-right-radius: 16px;
+    }
+
+    tbody tr {
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    tbody tr:hover {
+        transform: translateY(-2px);
+    }
+
+    tbody tr:hover td {
+        box-shadow: 0 10px 20px -10px rgba(37,99,235,0.15);
+        border-color: rgba(37,99,235,0.1);
+        z-index: 10;
+        position: relative;
     }
 
     .user-profile {
         display: flex;
         align-items: center;
-        gap: 1rem;
+        gap: 1.25rem;
     }
 
     .user-avatar {
-        width: 40px;
-        height: 40px;
-        background: #eff6ff;
+        width: 44px;
+        height: 44px;
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
         color: var(--primary);
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-weight: 800;
-        font-size: 0.875rem;
+        font-family: var(--font-display);
+        font-weight: 900;
+        font-size: 1rem;
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1);
+    }
+
+    .status-badge {
+        font-family: var(--font-display);
+        font-weight: 900;
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.8rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
     }
 
     .action-group {
         display: flex;
         gap: 0.75rem;
-        justify-content: flex-end;
+        justify-content: center;
+    }
+
+    .btn-action {
+        padding: 0.5rem 1.25rem !important;
+        font-size: 0.75rem !important;
+        font-weight: 800 !important;
+        border-radius: 100px !important;
+        border: 1px solid rgba(0,0,0,0.1) !important;
+        background: white !important;
+        color: #0f172a !important;
+        transition: all 0.2s ease !important;
+    }
+
+    .btn-action:hover {
+        background: #0f172a !important;
+        color: white !important;
+        border-color: #0f172a !important;
+    }
+
+    .btn-action-danger {
+        color: #dc2626 !important;
+        border-color: rgba(220, 38, 38, 0.2) !important;
+    }
+
+    .btn-action-danger:hover {
+        background: #dc2626 !important;
+        color: white !important;
+        border-color: #dc2626 !important;
     }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="admin-container">
-    <div class="page-header">
-        <h2>Member Directory</h2>
-        <p style="color: var(--text-muted); margin-top: 0.5rem;">Managing {{ admin_users|length }} total accounts</p>
+    <div class="page-header" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; margin-bottom: 3.5rem;">
+        <div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #1e40af, #3b82f6); border-radius: 16px; display: flex; justify-content: center; align-items: center; box-shadow: 0 8px 16px rgba(37,99,235,0.25);">
+                    <i data-lucide="users" style="color: white; width: 28px; height: 28px;"></i>
+                </div>
+                <h2 style="margin: 0; font-size: 2.25rem;">Member Directory</h2>
+            </div>
+            <p style="color: var(--text-muted); font-size: 1.05rem; font-weight: 500; margin: 0;">Manage platform members and their access levels.</p>
+        </div>
+        <div style="background: white; border: 1px solid rgba(0,0,0,0.05); padding: 0.6rem 1.5rem; border-radius: 100px; display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.9rem; box-shadow: 0 4px 10px rgba(0,0,0,0.02); color: #0f172a;">
+            <span style="width: 8px; height: 8px; background: #3b82f6; border-radius: 50%;"></span> {{ admin_users|length }} Total Accounts
+        </div>
     </div>
 
     <div class="table-card">
@@ -97,7 +180,7 @@
                         <th>Email Address</th>
                         <th>Joined</th>
                         <th>Status</th>
-                        <th style="text-align: right;">Actions</th>
+                        <th style="text-align: center;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -106,29 +189,33 @@
                         <td>
                             <div class="user-profile">
                                 <div class="user-avatar">{{ u.username|first|upper }}</div>
-                                <span style="font-weight: 700;">{{ u.username }}</span>
+                                <span style="font-family: var(--font-display); font-weight: 900; color: #0f172a; font-size: 1.1rem; letter-spacing: -0.02em;">{{ u.username|upper }}</span>
                             </div>
                         </td>
-                        <td style="color: var(--secondary);">{{ u.email }}</td>
-                        <td style="color: var(--text-muted);">{{ u.date_joined|date:"M d, Y" }}</td>
+                        <td style="color: #475569; font-weight: 600;">{{ u.email }}</td>
+                        <td style="color: #64748b; font-weight: 600;">{{ u.date_joined|date:"M d, Y" }}</td>
                         <td>
                             {% if u.is_staff %}
-                            <span class="badge" style="background: #dcfce7; color: #166534; font-weight: 800;">Staff Admin</span>
+                            <span class="status-badge" style="background: rgba(16, 185, 129, 0.15); color: #059669;">
+                                <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i> Staff Admin
+                            </span>
                             {% else %}
-                            <span class="badge" style="background: #f1f5f9; color: #64748b;">Member</span>
+                            <span class="status-badge" style="background: rgba(100, 116, 139, 0.1); color: #475569;">
+                                <i data-lucide="user" style="width: 14px; height: 14px;"></i> Member
+                            </span>
                             {% endif %}
                         </td>
                         <td>
                             <div class="action-group">
                                 <form action="{% url 'admin_user_toggle_staff' u.id %}" method="post">
                                     {% csrf_token %}
-                                    <button type="submit" class="btn btn-outline" style="padding: 0.4rem 1rem !important; font-size: 0.7rem !important; font-weight: 800 !important;">
+                                    <button type="submit" class="btn-action">
                                         {% if u.is_staff %}Demote{% else %}Make Staff{% endif %}
                                     </button>
                                 </form>
                                 <form action="{% url 'admin_user_delete' u.id %}" method="post" onsubmit="return confirm('Permanently delete this user?')">
                                     {% csrf_token %}
-                                    <button type="submit" class="btn btn-outline" style="padding: 0.4rem 1rem !important; font-size: 0.7rem !important; font-weight: 800 !important; color: #dc2626; border-color: #fee2e2;">
+                                    <button type="submit" class="btn-action btn-action-danger">
                                         Delete
                                     </button>
                                 </form>

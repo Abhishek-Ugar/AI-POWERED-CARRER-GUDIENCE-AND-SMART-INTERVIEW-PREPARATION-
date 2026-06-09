@@ -76,6 +76,119 @@
             inset 0 0 0 1px rgba(255, 255, 255, 0.1);
     }
 
+    /* === Standalone Efficiency Panel === */
+    .efficiency-panel {
+        background: white;
+        border-radius: 32px;
+        border: 1px solid rgba(0,0,0,0.05);
+        padding: 3rem;
+        margin-bottom: 4rem;
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 4rem;
+        align-items: center;
+        box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05);
+    }
+
+    .eff-gauge-wrap {
+        position: relative;
+        width: 240px;
+        height: 240px;
+        margin: 0 auto;
+    }
+
+    .eff-center-label {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        pointer-events: none;
+    }
+
+    .eff-center-label .eff-pct {
+        font-family: var(--font-display);
+        font-size: 3.25rem;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.05em;
+        color: #0f172a;
+    }
+
+    .eff-center-label .eff-sub {
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: #64748b;
+        margin-top: 0.4rem;
+    }
+
+    .eff-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .eff-stat-item {
+        background: #f8fafc;
+        border-radius: 20px;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .eff-stat-item:hover {
+        background: #eff6ff;
+        transform: translateY(-4px);
+    }
+
+    .eff-stat-label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #94a3b8;
+    }
+
+    .eff-stat-value {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        font-weight: 900;
+        color: #0f172a;
+        letter-spacing: -0.03em;
+    }
+
+    .eff-bar-row {
+        margin-top: 1rem;
+        grid-column: 1 / -1;
+    }
+
+    .eff-bar-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #64748b;
+        margin-bottom: 0.6rem;
+    }
+
+    .eff-bar-track {
+        width: 100%;
+        height: 10px;
+        background: #f1f5f9;
+        border-radius: 100px;
+        overflow: hidden;
+    }
+
+    .eff-bar-fill {
+        height: 100%;
+        border-radius: 100px;
+        transition: width 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
     .score-main {
         font-family: var(--font-display);
         font-size: 6rem;
@@ -166,9 +279,35 @@
 
     .analysis-grid {
         display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
+        grid-template-columns: 1fr 1fr;
         gap: 2.5rem;
         margin-bottom: 5rem;
+    }
+
+    .cta-panel {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        padding: 3rem;
+        border-radius: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .cta-panel::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+        pointer-events: none;
     }
 
     .analysis-panel {
@@ -206,21 +345,25 @@
     }
 
     .question-review-card {
-        background: white;
-        border: 1px solid rgba(0,0,0,0.05);
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         border-radius: 24px;
-        margin-bottom: 2rem;
+        margin-bottom: 2.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.6);
         overflow: hidden;
-        transition: all 0.3s ease;
+        transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
     }
 
     .question-review-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 15px 30px -10px rgba(0,0,0,0.05);
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.1);
+        background: rgba(255, 255, 255, 0.6);
     }
 
     .status-pill {
-        padding: 0.5rem 1rem;
+        padding: 0.6rem 1.25rem;
         border-radius: 100px;
         font-size: 0.75rem;
         font-weight: 800;
@@ -228,11 +371,20 @@
         letter-spacing: 0.05em;
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
     }
 
-    .status-correct { background: #d1fae5; color: #065f46; }
-    .status-incorrect { background: #fee2e2; color: #991b1b; }
+    .status-correct {
+        background: rgba(16, 185, 129, 0.1);
+        color: #059669;
+        border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .status-incorrect {
+        background: rgba(244, 63, 94, 0.1);
+        color: #e11d48;
+        border: 1px solid rgba(244, 63, 94, 0.2);
+    }
 
     .option-row {
         padding: 1.25rem;
@@ -306,6 +458,55 @@
         </div>
     </div>
 
+    <!-- ===== Standalone Overall Efficiency Panel ===== -->
+    <div class="efficiency-panel">
+        <!-- Gauge -->
+        <div class="eff-gauge-wrap">
+            <canvas id="efficiencyGauge"></canvas>
+            <div class="eff-center-label">
+                <div class="eff-pct">{{ test.score_percentage|floatformat:0 }}%</div>
+                <div class="eff-sub">Efficiency</div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div>
+            <div style="margin-bottom: 2rem;">
+                <div style="font-family: var(--font-display); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; color: var(--primary); margin-bottom: 0.5rem;">Overall Efficiency</div>
+                <h3 style="font-size: 2rem; font-weight: 900; letter-spacing: -0.03em; color: #0f172a; margin-bottom: 0.5rem;">Performance Breakdown</h3>
+                <p style="color: #64748b; font-weight: 500; font-size: 0.95rem;">{% if test.score_percentage >= 70 %}Excellent result — you are in the top performance tier.{% elif test.score_percentage >= 50 %}Good result — targeted review will push you to the next level.{% else %}Needs improvement — use the analysis below to close skill gaps.{% endif %}</p>
+            </div>
+            <div class="eff-stats">
+                <div class="eff-stat-item">
+                    <span class="eff-stat-label">Correct</span>
+                    <span class="eff-stat-value">{{ test.correct_answers }}</span>
+                </div>
+                <div class="eff-stat-item">
+                    <span class="eff-stat-label">Incorrect</span>
+                    <span class="eff-stat-value" id="incorrectCount" data-total="{{ test.total_questions }}" data-correct="{{ test.correct_answers }}">—</span>
+                </div>
+                <div class="eff-stat-item">
+                    <span class="eff-stat-label">Total Questions</span>
+                    <span class="eff-stat-value">{{ test.total_questions }}</span>
+                </div>
+                <div class="eff-stat-item">
+                    <span class="eff-stat-label">Time Taken</span>
+                    <span class="eff-stat-value">{{ time_minutes }}m {{ time_seconds|stringformat:"02d" }}s</span>
+                </div>
+                <!-- Progress Bar -->
+                <div class="eff-bar-row">
+                    <div class="eff-bar-label">
+                        <span>Accuracy Rate</span>
+                        <span>{{ test.score_percentage|floatformat:1 }}%</span>
+                    </div>
+                    <div class="eff-bar-track">
+                        <div class="eff-bar-fill" id="effBarFill" style="width: 0%; background: {% if test.score_percentage >= 70 %}linear-gradient(90deg, #10b981, #059669){% elif test.score_percentage >= 50 %}linear-gradient(90deg, #f59e0b, #d97706){% else %}linear-gradient(90deg, #f43f5e, #e11d48){% endif %};"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="jobs-section">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
             <div>
@@ -325,15 +526,18 @@
     </div>
 
     <div class="analysis-grid">
+        <!-- Performance Trend -->
         <div class="analysis-panel">
             <div class="panel-title">
                 <div class="panel-icon"><i data-lucide="trending-up"></i></div>
-                Performance Trajectory
+                Performance Analytics
             </div>
             <div class="chart-box">
                 <canvas id="historyChart"></canvas>
             </div>
         </div>
+
+        <!-- Domain Strength -->
         <div class="analysis-panel">
             <div class="panel-title">
                 <div class="panel-icon" style="background: rgba(124, 58, 237, 0.1); color: #7c3aed;"><i data-lucide="component"></i></div>
@@ -346,43 +550,83 @@
     </div>
 
     <div class="review-section">
-        <h2 style="font-weight: 900; margin-bottom: 2rem;">Analysis Summary</h2>
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem;">
+            <div style="background: var(--primary); color: white; width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center;">
+                <i data-lucide="microscope" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h2 style="font-weight: 900; font-size: 2.25rem; letter-spacing: -0.03em;">Granular Review</h2>
+        </div>
         
         {% for response in responses %}
         <div class="question-review-card">
-            <div class="q-header" style="background: rgba(0,0,0,0.02); padding: 1.5rem 2rem;">
-                <span style="font-family: var(--font-display); font-weight: 800; font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Question {{ forloop.counter }}</span>
+            <div class="q-header">
+                <span style="font-family: var(--font-display); font-weight: 800; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Question {{ forloop.counter }}</span>
                 <span class="status-pill {% if response.is_correct %}status-correct{% else %}status-incorrect{% endif %}">
-                    <i data-lucide="{% if response.is_correct %}check-circle-2{% else %}x-circle{% endif %}" style="width: 16px; height: 16px;"></i>
-                    {% if response.is_correct %}Exemplary{% else %}Review Needed{% endif %}
+                    <i data-lucide="{% if response.is_correct %}sparkles{% else %}alert-circle{% endif %}" style="width: 14px; height: 14px;"></i>
+                    {% if response.is_correct %}Mastered{% else %}Learning Opportunity{% endif %}
                 </span>
             </div>
-            <div class="q-body">
-                <p style="font-weight: 600; margin-bottom: 1.5rem; font-size: 1.125rem;">{{ response.question.question_text }}</p>
+            <div class="q-body" style="padding: 2.5rem;">
+                <p style="font-weight: 700; margin-bottom: 2rem; font-size: 1.25rem; line-height: 1.5; color: var(--text-main);">{{ response.question.question_text }}</p>
                 
-                <div class="options-review">
+                <div class="options-review" style="display: grid; gap: 1rem;">
+                    {% with options="A,B,C,D" %}
+                    {% for opt in options.split|join:","|slice:":-1"|make_list %}
+                        {% comment %} Logic to determine option classes would go here in a real implementation, simplified for snippet {% endcomment %}
+                    {% endfor %}
+                    {% endwith %}
+                    
                     <div class="option-row {% if response.question.correct_answer == 'A' %}option-correct{% elif response.user_answer == 'A' %}option-wrong{% endif %}">
-                        <span>A) {{ response.question.option_a }}</span>
-                        {% if response.question.correct_answer == 'A' %}<span style="font-weight: 800; font-size: 0.6rem; text-transform: uppercase;">Correct</span>{% endif %}
+                        <span style="display: flex; align-items: center; gap: 12px;">
+                            <span style="opacity: 0.5; font-weight: 800;">A</span> {{ response.question.option_a }}
+                        </span>
+                        {% if response.question.correct_answer == 'A' %}
+                            <span style="background: #10b981; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.6rem; font-weight: 900; text-transform: uppercase;">Correct</span>
+                        {% elif response.user_answer == 'A' %}
+                            <i data-lucide="x" style="width: 16px; height: 16px; color: #ef4444;"></i>
+                        {% endif %}
                     </div>
                     <div class="option-row {% if response.question.correct_answer == 'B' %}option-correct{% elif response.user_answer == 'B' %}option-wrong{% endif %}">
-                        <span>B) {{ response.question.option_b }}</span>
-                        {% if response.question.correct_answer == 'B' %}<span style="font-weight: 800; font-size: 0.6rem; text-transform: uppercase;">Correct</span>{% endif %}
+                        <span style="display: flex; align-items: center; gap: 12px;">
+                            <span style="opacity: 0.5; font-weight: 800;">B</span> {{ response.question.option_b }}
+                        </span>
+                        {% if response.question.correct_answer == 'B' %}
+                            <span style="background: #10b981; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.6rem; font-weight: 900; text-transform: uppercase;">Correct</span>
+                        {% elif response.user_answer == 'B' %}
+                            <i data-lucide="x" style="width: 16px; height: 16px; color: #ef4444;"></i>
+                        {% endif %}
                     </div>
                     <div class="option-row {% if response.question.correct_answer == 'C' %}option-correct{% elif response.user_answer == 'C' %}option-wrong{% endif %}">
-                        <span>C) {{ response.question.option_c }}</span>
-                        {% if response.question.correct_answer == 'C' %}<span style="font-weight: 800; font-size: 0.6rem; text-transform: uppercase;">Correct</span>{% endif %}
+                        <span style="display: flex; align-items: center; gap: 12px;">
+                            <span style="opacity: 0.5; font-weight: 800;">C</span> {{ response.question.option_c }}
+                        </span>
+                        {% if response.question.correct_answer == 'C' %}
+                            <span style="background: #10b981; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.6rem; font-weight: 900; text-transform: uppercase;">Correct</span>
+                        {% elif response.user_answer == 'C' %}
+                            <i data-lucide="x" style="width: 16px; height: 16px; color: #ef4444;"></i>
+                        {% endif %}
                     </div>
                     <div class="option-row {% if response.question.correct_answer == 'D' %}option-correct{% elif response.user_answer == 'D' %}option-wrong{% endif %}">
-                        <span>D) {{ response.question.option_d }}</span>
-                        {% if response.question.correct_answer == 'D' %}<span style="font-weight: 800; font-size: 0.6rem; text-transform: uppercase;">Correct</span>{% endif %}
+                        <span style="display: flex; align-items: center; gap: 12px;">
+                            <span style="opacity: 0.5; font-weight: 800;">D</span> {{ response.question.option_d }}
+                        </span>
+                        {% if response.question.correct_answer == 'D' %}
+                            <span style="background: #10b981; color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.6rem; font-weight: 900; text-transform: uppercase;">Correct</span>
+                        {% elif response.user_answer == 'D' %}
+                            <i data-lucide="x" style="width: 16px; height: 16px; color: #ef4444;"></i>
+                        {% endif %}
                     </div>
                 </div>
 
                 {% if response.question.explanation %}
-                <div class="explainer-box">
-                    <div style="font-family: var(--font-display); font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary); margin-bottom: 0.5rem;">Expert Analysis</div>
-                    {{ response.question.explanation }}
+                <div class="explainer-box" style="margin-top: 2.5rem; background: rgba(37, 99, 235, 0.03); border: 1px solid rgba(37, 99, 235, 0.1); border-left: 4px solid var(--primary); padding: 2rem; border-radius: 16px;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+                        <i data-lucide="brain-circuit" style="width: 18px; height: 18px; color: var(--primary);"></i>
+                        <span style="font-family: var(--font-display); font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--primary);">Neural Logic Analysis</span>
+                    </div>
+                    <div style="font-family: var(--font-editorial); font-size: 1.15rem; line-height: 1.7; color: var(--text-main); opacity: 0.9;">
+                        {{ response.question.explanation }}
+                    </div>
                 </div>
                 {% endif %}
             </div>
@@ -390,9 +634,10 @@
         {% endfor %}
     </div>
 
-    <div style="text-align: center; margin-top: 4rem; display: flex; gap: 1rem; justify-content: center;">
-        <a href="{% url 'aptitude_test_selection' %}" class="btn btn-primary">Try Another Module</a>
-        <a href="{% url 'home' %}" class="btn btn-outline">Back to Dashboard</a>
+    <div class="action-footer" style="margin-top: 6rem; padding: 3rem; background: rgba(15, 23, 42, 0.02); border-radius: 40px; text-align: center;">
+        <a href="{% url 'home' %}" class="btn btn-outline" style="padding: 1.25rem 3rem !important; border-radius: 20px !important; display: inline-flex; align-items: center; gap: 12px; font-weight: 800; background: white; border: 1.5px solid #e2e8f0;">
+            <i data-lucide="layout-dashboard" style="width: 20px; height: 20px;"></i> Return to Dashboard
+        </a>
     </div>
 </div>
 {% endblock %}
@@ -404,6 +649,54 @@
         const historyData = {{ history_data_json|safe }};
         const sectionAccuracy = {{ section_accuracy_json|safe }};
         const fontConfig = { family: "'Plus Jakarta Sans', sans-serif", weight: '600' };
+        const score = {{ test.score_percentage|floatformat:1 }};
+
+        // === Efficiency Gauge Chart ===
+        const gaugeCtx = document.getElementById('efficiencyGauge').getContext('2d');
+        const gaugeGrad = gaugeCtx.createLinearGradient(0, 0, 200, 200);
+        if (score >= 70) {
+            gaugeGrad.addColorStop(0, '#10b981');
+            gaugeGrad.addColorStop(1, '#059669');
+        } else if (score >= 50) {
+            gaugeGrad.addColorStop(0, '#f59e0b');
+            gaugeGrad.addColorStop(1, '#d97706');
+        } else {
+            gaugeGrad.addColorStop(0, '#f43f5e');
+            gaugeGrad.addColorStop(1, '#e11d48');
+        }
+        new Chart(gaugeCtx, {
+            type: 'doughnut',
+            data: {
+                datasets: [{
+                    data: [score, 100 - score],
+                    backgroundColor: [gaugeGrad, 'rgba(255,255,255,0.07)'],
+                    borderWidth: 0,
+                    borderRadius: 12,
+                    hoverOffset: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                cutout: '78%',
+                animation: { animateRotate: true, duration: 1200, easing: 'easeInOutQuart' },
+                plugins: { legend: { display: false }, tooltip: { enabled: false } }
+            }
+        });
+
+        // Animate accuracy bar
+        setTimeout(() => {
+            const bar = document.getElementById('effBarFill');
+            if (bar) bar.style.width = score + '%';
+
+            // Compute incorrect answers
+            const incEl = document.getElementById('incorrectCount');
+            if (incEl) {
+                const total = parseInt(incEl.dataset.total);
+                const correct = parseInt(incEl.dataset.correct);
+                incEl.textContent = total - correct;
+            }
+        }, 300);
 
         // History Chart
         const historyLabels = historyData.map(item => item.label);

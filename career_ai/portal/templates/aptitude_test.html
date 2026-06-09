@@ -6,24 +6,25 @@
 {% block extra_css %}
 <style>
     .test-header-bar {
-        background: rgba(255, 255, 255, 0.4);
-        backdrop-filter: blur(40px) saturate(200%);
-        -webkit-backdrop-filter: blur(40px) saturate(200%);
-        padding: 1.5rem 2.5rem;
-        border-radius: 32px;
-        border: 1px solid rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        padding: 1.25rem 2rem;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 2.5rem;
-        box-shadow: 0 20px 40px -15px rgba(0,0,0,0.05), inset 0 0 0 1px rgba(255,255,255,0.5);
+        margin-bottom: 3rem;
+        box-shadow: 
+            0 20px 40px -10px rgba(0,0,0,0.05),
+            0 1px 3px rgba(0,0,0,0.02);
         width: 100%;
-        max-width: 900px;
-        animation: fadeInDown 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        max-width: 1000px;
+        animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes fadeInDown {
-        from { opacity: 0; transform: translateY(-20px); }
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
         to { opacity: 1; transform: translateY(0); }
     }
 
@@ -43,24 +44,42 @@
         color: var(--primary);
     }
 
+    .timer-group {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: #f1f5f9;
+        padding: 0.4rem;
+        border-radius: 100px;
+        border: 1px solid #e2e8f0;
+    }
+
     .timer-wrap {
-        background: rgba(15, 23, 42, 0.9);
-        backdrop-filter: blur(12px);
+        background: #0f172a;
         color: #fff;
-        padding: 0.75rem 2rem;
+        padding: 0.6rem 1.5rem;
         border-radius: 100px;
         font-weight: 700;
         font-family: var(--font-ui);
-        font-size: 1.25rem;
-        letter-spacing: 0.1em;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        box-shadow: 
-            0 10px 25px -5px rgba(15, 23, 42, 0.4),
-            0 0 15px rgba(37, 99, 235, 0.2);
+        font-size: 1.1rem;
         display: flex;
         align-items: center;
-        gap: 15px;
-        transition: all 0.3s ease;
+        gap: 10px;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+    
+    .counter-wrap {
+        background: white;
+        color: #0f172a;
+        padding: 0.6rem 1.5rem;
+        border-radius: 100px;
+        font-weight: 700;
+        font-family: var(--font-ui);
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid #e2e8f0;
     }
 
     .timer-wrap i {
@@ -241,13 +260,16 @@
     }
 
     .action-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         background: rgba(255, 255, 255, 0.4);
         backdrop-filter: blur(40px);
-        padding: 1.5rem 1.5rem 1.5rem 2.5rem;
+        padding: 1.75rem 4rem;
         border-radius: 100px;
         border: 1px solid rgba(255, 255, 255, 0.8);
         box-shadow: 0 20px 40px -15px rgba(0,0,0,0.05);
-        gap: 1.5rem;
+        gap: 2rem;
         width: 100%;
         max-width: 900px;
         margin-bottom: 6rem;
@@ -276,13 +298,26 @@
 
 {% block content %}
 <div class="test-header-bar">
-    <div class="test-type-label"><i data-lucide="award"></i> {{ test_type }} Assessment</div>
-    <div id="timer" class="timer-wrap">
-        <i data-lucide="timer"></i>
-        <span id="timer-text">00:00</span>
+    <div class="test-type-label">
+        <div style="background: var(--primary); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 16px rgba(37, 99, 235, 0.2);">
+            <i data-lucide="award" style="width: 20px; height: 20px;"></i>
+        </div>
+        <span>{{ test_type }} Assessment</span>
     </div>
-    <div class="footer-badge" style="background: var(--primary-glow); border-color: var(--primary); color: var(--primary);">
-        <i data-lucide="shield-check" style="width:14px; height:14px; margin-right: 6px;"></i> SECURE ENVIRONMENT
+
+    <div class="timer-group">
+        <div id="timer" class="timer-wrap">
+            <i data-lucide="timer" style="width: 18px; height: 18px; color: #3b82f6;"></i>
+            <span id="timer-text">00:00</span>
+        </div>
+        <div class="counter-wrap">
+            <i data-lucide="clipboard-list" style="width: 18px; height: 18px; color: var(--primary);"></i> 
+            <span id="header-question-counter">Q 1 / {{ total_questions }}</span>
+        </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; background: #ecfdf5; color: #059669; padding: 0.5rem 1.25rem; border-radius: 100px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.05em; border: 1px solid #d1fae5;">
+        <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i> SECURE
     </div>
 </div>
 
@@ -335,7 +370,7 @@
         <button type="button" id="prev-btn" class="btn btn-outline" style="min-width: 120px;" disabled>
             <i data-lucide="chevron-left" style="width:14px; height:14px; margin-right: 6px;"></i> Previous
         </button>
-        <span id="question-counter">Question 1 of {{ total_questions }}</span>
+        <!-- Counter moved to header for better visibility -->
         <button type="button" id="next-btn" class="btn btn-primary" style="min-width: 120px;">
             Next <i data-lucide="chevron-right" style="width:14px; height:14px; margin-left: 6px;"></i>
         </button>
@@ -430,7 +465,7 @@
                 submitBtn.classList.add('hidden');
             }
 
-            document.getElementById('question-counter').textContent = `Question ${currentQuestion} of ${TOTAL_QUESTIONS}`;
+            document.getElementById('header-question-counter').textContent = `Q ${currentQuestion} / ${TOTAL_QUESTIONS}`;
         }
 
         function updateProgress() {

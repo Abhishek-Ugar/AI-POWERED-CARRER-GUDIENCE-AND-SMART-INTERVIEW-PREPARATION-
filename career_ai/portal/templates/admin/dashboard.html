@@ -18,37 +18,57 @@
     }
 
     .stat-card {
-        background: #ffffff;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
         padding: 1.5rem 1.75rem;
-        border-radius: 16px;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,255,1);
         display: flex;
         align-items: center;
         gap: 1.25rem;
-        transition: all 0.2s ease;
+        transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 5px;
+        background: var(--card-gradient, linear-gradient(90deg, #cbd5e1, #94a3b8));
+        opacity: 0.8;
+        transition: opacity 0.3s ease;
     }
 
     .stat-card:hover {
-        transform: translateY(-2px);
-        border-color: #cbd5e1;
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px -15px var(--shadow-color, rgba(37,99,235,0.15)), inset 0 1px 0 rgba(255,255,255,1);
+        border-color: rgba(255,255,255,1);
+        background: rgba(255, 255, 255, 0.95);
+    }
+
+    .stat-card:hover::before {
+        opacity: 1;
     }
 
     .stat-card-icon {
-        width: 44px;
-        height: 44px;
-        background: #f1f5f9;
-        color: var(--primary);
-        border-radius: 12px;
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.2s ease;
+        transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        background: var(--icon-bg, #f1f5f9);
+        color: var(--icon-color, #2563eb);
+        box-shadow: 0 8px 16px -4px var(--shadow-color, rgba(0,0,0,0.1));
     }
 
     .stat-card:hover .stat-card-icon {
-        background: var(--primary-glow);
+        transform: scale(1.1) rotate(-8deg);
+        box-shadow: 0 12px 20px -4px var(--shadow-color, rgba(0,0,0,0.15));
     }
 
     .stat-label {
@@ -86,6 +106,8 @@
         color: var(--text-main);
         display: flex;
         flex-direction: column;
+        align-items: center;
+        text-align: center;
         gap: 1rem;
         transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
         position: relative;
@@ -118,44 +140,140 @@
     }
 
     .section-card {
-        background: var(--surface);
-        backdrop-filter: blur(20px);
-        border: 1px solid var(--border-glass);
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(40px);
+        -webkit-backdrop-filter: blur(40px);
         border-radius: 40px;
-        padding: 3.5rem;
-        box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        padding: 3rem;
+        box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
         margin-bottom: 4rem;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2.5rem;
     }
 
     .section-header h3 {
         font-family: var(--font-display);
-        font-weight: 800;
-        font-size: 1.75rem;
-        letter-spacing: -0.02em;
+        font-weight: 900;
+        font-size: 2rem;
+        letter-spacing: -0.04em;
+        color: #0f172a;
+    }
+
+    .activity-table-wrapper {
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 24px;
+        padding: 1rem;
+        border: 1px solid rgba(255,255,255,0.7);
     }
 
     table {
         width: 100%;
-        border-collapse: collapse;
+        border-collapse: separate;
+        border-spacing: 0 0.5rem;
     }
 
     th {
         text-align: left;
-        padding: 1.5rem;
+        padding: 1rem 1.5rem;
+        font-family: var(--font-display);
         font-size: 0.75rem;
-        color: var(--text-muted);
-        border-bottom: 1px solid var(--border-glass);
-        text-transform: uppercase;
         font-weight: 800;
-        letter-spacing: 0.1em;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        background: transparent;
+        border: none;
     }
 
     td {
-        padding: 1.5rem;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.03);
-        font-size: 0.9rem;
-        font-weight: 500;
+        padding: 1.25rem 1.5rem;
+        font-size: 1.05rem;
+        color: #0f172a;
+        background: white;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        border-top: 1px solid rgba(0,0,0,0.02);
+        border-bottom: 1px solid rgba(0,0,0,0.02);
     }
+
+    td:first-child {
+        border-left: 1px solid rgba(0,0,0,0.02);
+        border-top-left-radius: 16px;
+        border-bottom-left-radius: 16px;
+    }
+
+    td:last-child {
+        border-right: 1px solid rgba(0,0,0,0.02);
+        border-top-right-radius: 16px;
+        border-bottom-right-radius: 16px;
+    }
+
+    tbody tr {
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    tbody tr:hover {
+        transform: translateY(-2px);
+    }
+
+    tbody tr:hover td {
+        box-shadow: 0 10px 20px -10px rgba(37,99,235,0.15);
+        border-color: rgba(37,99,235,0.1);
+        z-index: 10;
+        position: relative;
+    }
+
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+        border: 2px solid white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-weight: 900;
+        color: #475569;
+        font-size: 1.1rem;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    }
+
+    .module-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #f1f5f9;
+        color: #475569;
+        padding: 0.4rem 0.85rem;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        border: 1px solid #e2e8f0;
+    }
+
+    .score-badge {
+        font-family: var(--font-display);
+        font-weight: 900;
+        padding: 0.6rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .score-high { background: rgba(16, 185, 129, 0.15); color: #059669; }
+    .score-med { background: rgba(245, 158, 11, 0.15); color: #d97706; }
+    .score-low { background: rgba(244, 63, 94, 0.15); color: #e11d48; }
 
     @media (max-width: 1024px) {
         .stats-row { grid-template-columns: repeat(2, 1fr); }
@@ -172,29 +290,29 @@
 <div class="admin-dashboard">
     <!-- Top Horizontal Stats Row -->
     <div class="stats-row">
-        <div class="stat-card">
+        <div class="stat-card" style="--card-gradient: linear-gradient(90deg, #3b82f6, #8b5cf6); --icon-bg: linear-gradient(135deg, #eff6ff, #dbeafe); --icon-color: #2563eb; --shadow-color: rgba(37,99,235,0.2);">
             <div class="stat-card-icon"><i data-lucide="user"></i></div>
             <div>
                 <div class="stat-label">WELCOME!</div>
-                <div class="stat-value" style="font-size: 1.25rem; opacity: 0.8;">{{ user.username }}</div>
+                <div class="stat-value" style="font-size: 1.35rem; letter-spacing: -0.02em;">{{ user.username }}</div>
             </div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card" style="--card-gradient: linear-gradient(90deg, #10b981, #059669); --icon-bg: linear-gradient(135deg, #ecfdf5, #d1fae5); --icon-color: #059669; --shadow-color: rgba(16,185,129,0.2);">
             <div class="stat-card-icon"><i data-lucide="users"></i></div>
             <div>
                 <div class="stat-label">Total Users</div>
                 <div class="stat-value">{{ total_users }}</div>
             </div>
         </div>
-        <div class="stat-card">
+        <div class="stat-card" style="--card-gradient: linear-gradient(90deg, #f59e0b, #d97706); --icon-bg: linear-gradient(135deg, #fffbeb, #fef3c7); --icon-color: #d97706; --shadow-color: rgba(245,158,11,0.2);">
             <div class="stat-card-icon"><i data-lucide="award"></i></div>
             <div>
                 <div class="stat-label">Assessments</div>
                 <div class="stat-value">{{ total_tests }}</div>
             </div>
         </div>
-        <div class="stat-card">
-            <div class="stat-card-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;"><i data-lucide="message-circle"></i></div>
+        <div class="stat-card" style="--card-gradient: linear-gradient(90deg, #ef4444, #dc2626); --icon-bg: linear-gradient(135deg, #fef2f2, #fee2e2); --icon-color: #dc2626; --shadow-color: rgba(239,68,68,0.2);">
+            <div class="stat-card-icon"><i data-lucide="message-circle"></i></div>
             <div>
                 <div class="stat-label">Feedback</div>
                 <div class="stat-value" style="color: #ef4444;">{{ pending_feedback }}</div>
@@ -204,15 +322,15 @@
 
     <!-- Main Horizontal Action Row -->
     <div class="action-row">
-        <a href="{% url 'admin_users' %}" class="admin-action-card" style="--accent: #2563eb; --accent-light: #eff6ff;">
-            <div class="action-icon"><i data-lucide="users"></i></div>
-            <h4 style="font-family: var(--font-display); font-weight: 800; font-size: 1.25rem;">User Directory</h4>
-            <p style="color: var(--text-muted); font-size: 0.9rem; font-weight: 500;">Manage platform members and permissions.</p>
-        </a>
         <a href="{% url 'admin_questions' %}" class="admin-action-card" style="--accent: #7c3aed; --accent-light: #f5f3ff;">
             <div class="action-icon"><i data-lucide="file-text"></i></div>
             <h4 style="font-family: var(--font-display); font-weight: 800; font-size: 1.25rem;">Question Bank</h4>
             <p style="color: var(--text-muted); font-size: 0.9rem; font-weight: 500;">Full control over assessment challenges.</p>
+        </a>
+        <a href="{% url 'admin_users' %}" class="admin-action-card" style="--accent: #2563eb; --accent-light: #eff6ff;">
+            <div class="action-icon"><i data-lucide="users"></i></div>
+            <h4 style="font-family: var(--font-display); font-weight: 800; font-size: 1.25rem;">User Directory</h4>
+            <p style="color: var(--text-muted); font-size: 0.9rem; font-weight: 500;">Manage platform members and permissions.</p>
         </a>
         <a href="{% url 'admin_feedback' %}" class="admin-action-card" style="--accent: #ea580c; --accent-light: #fff7ed;">
             <div class="action-icon"><i data-lucide="message-square"></i></div>
@@ -224,38 +342,78 @@
     <!-- Activity Section -->
     <div class="section-card">
         <div class="section-header">
-            <h3 style="font-weight: 800; margin: 0;">Recent Platform Activity</h3>
-            <span class="badge badge-success">Live Tracking</span>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #1e40af, #3b82f6); border-radius: 14px; display: flex; justify-content: center; align-items: center; box-shadow: 0 8px 16px rgba(37,99,235,0.25);">
+                    <i data-lucide="activity" style="color: white;"></i>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 0.2rem;">Recent Platform Activity</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; font-weight: 500; margin: 0;">Live tracking of user assessments and interactions.</p>
+                </div>
+            </div>
+            <span style="background: rgba(16, 185, 129, 0.1); color: #059669; padding: 0.5rem 1.25rem; border-radius: 100px; font-weight: 800; font-size: 0.8rem; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(16,185,129,0.2);">
+                <span style="width: 8px; height: 8px; background: #10b981; border-radius: 50%; box-shadow: 0 0 8px #10b981;"></span> Live
+            </span>
         </div>
-        <div style="overflow-x: auto;">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Member</th>
-                        <th>Module</th>
-                        <th>Performance</th>
-                        <th>Timestamp</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for test in recent_tests %}
-                    <tr>
-                        <td style="font-weight: 700;">{{ test.user.username }}</td>
-                        <td style="text-transform: uppercase; font-size: 0.75rem;">{{ test.test_type }}</td>
-                        <td>
-                            <span class="badge {% if test.score_percentage >= 70 %}badge-success{% elif test.score_percentage >= 40 %}badge-warning{% else %}badge-danger{% endif %}">
-                                {{ test.score_percentage|floatformat:1 }}%
-                            </span>
-                        </td>
-                        <td style="color: var(--text-muted);">{{ test.end_time|date:"M d, H:i" }}</td>
-                    </tr>
-                    {% empty %}
-                    <tr>
-                        <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 3rem;">No recent activity.</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+        
+        <div class="activity-table-wrapper">
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Module</th>
+                            <th>Performance</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for test in recent_tests %}
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <div class="user-avatar">
+                                        {{ test.user.username|make_list|first|upper }}
+                                    </div>
+                                    <strong style="font-family: var(--font-display); font-weight: 900; color: #0f172a; font-size: 1.1rem; letter-spacing: -0.02em;">
+                                        {{ test.user.username }}
+                                    </strong>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="module-badge">
+                                    <i data-lucide="layers" style="width: 12px; height: 12px;"></i>
+                                    {{ test.test_type|upper }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="score-badge {% if test.score_percentage >= 70 %}score-high{% elif test.score_percentage >= 40 %}score-med{% else %}score-low{% endif %}">
+                                    <i data-lucide="{% if test.score_percentage >= 70 %}trending-up{% elif test.score_percentage >= 40 %}activity{% else %}trending-down{% endif %}" style="width: 16px; height: 16px;"></i>
+                                    {{ test.score_percentage|floatformat:1 }}%
+                                </span>
+                            </td>
+                            <td style="color: #64748b; font-weight: 600; font-size: 0.95rem;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <i data-lucide="clock" style="width: 14px; height: 14px;"></i>
+                                    {{ test.end_time|date:"M d, H:i" }}
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 4rem 2rem; font-weight: 600;">
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+                                    <div style="width: 64px; height: 64px; background: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                        <i data-lucide="inbox" style="color: #94a3b8; width: 28px; height: 28px;"></i>
+                                    </div>
+                                    No recent activity found on the platform.
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </div>

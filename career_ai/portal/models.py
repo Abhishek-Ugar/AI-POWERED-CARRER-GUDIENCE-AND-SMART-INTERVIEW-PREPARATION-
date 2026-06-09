@@ -56,8 +56,12 @@ class Feedback(models.Model):
 
 class AptitudeQuestion(models.Model):
     QUESTION_TYPES = [
-        ('aptitude', 'Aptitude'),
+        ('logical', 'Logical'),
         ('quantitative', 'Quantitative'),
+        ('verbal', 'Verbal'),
+        ('hr', 'HR & Behavioral'),
+        ('technical', 'Technical'),
+        ('aptitude', 'Aptitude'),
         ('reasoning', 'Reasoning'),
     ]
 

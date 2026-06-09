@@ -85,87 +85,137 @@
     }
 
     .assessment-card {
-        background: rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.45);
         backdrop-filter: blur(40px) saturate(200%);
         -webkit-backdrop-filter: blur(40px) saturate(200%);
-        padding: 2.5rem;
-        border-radius: 24px;
-        border: 1px solid rgba(255, 255, 255, 0.6);
-        transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        padding: 2.75rem 2.25rem;
+        border-radius: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
+        align-items: center;
+        text-align: center;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
-    }
-
-    .assessment-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 5px;
-        background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(255,255,255,0.2));
-        transition: all 0.4s ease;
+        box-shadow: 0 15px 40px -15px rgba(0, 0, 0, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
     }
 
     .assessment-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
-        background: rgba(255, 255, 255, 0.6);
+        transform: translateY(-12px) scale(1.02);
+        background: white;
+        border-color: var(--primary);
+        box-shadow: 0 30px 60px -20px rgba(37, 99, 235, 0.2);
     }
 
-    .assessment-card:hover::before {
+    .icon-container {
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+        background: var(--primary-glow);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 2rem;
+        transition: all 0.5s ease;
+        position: relative;
+    }
+
+    .icon-container::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 24px;
+        border: 2px solid var(--primary-glow);
+        opacity: 0;
+        transition: all 0.5s ease;
+    }
+
+    .assessment-card:hover .icon-container {
+        transform: rotate(-8deg) scale(1.1);
         background: var(--primary);
+        color: white;
+        box-shadow: 0 15px 30px -10px rgba(37, 99, 235, 0.4);
+    }
+
+    .assessment-card:hover .icon-container::after {
+        opacity: 1;
+        transform: rotate(8deg);
     }
 
     .assessment-card h3 {
         font-family: var(--font-display);
-        font-size: 1.35rem;
-        font-weight: 800;
-        letter-spacing: -0.01em;
+        font-size: 1.5rem;
+        font-weight: 900;
+        letter-spacing: -0.03em;
         margin-bottom: 1.5rem;
         color: var(--text-main);
     }
 
     .card-meta {
         display: flex;
+        justify-content: center;
         gap: 1.5rem;
-        margin-bottom: 2rem;
+        margin-bottom: 2.5rem;
+        width: 100%;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(0,0,0,0.04);
     }
 
     .meta-item {
-        font-size: 0.7rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .meta-label {
+        font-size: 0.65rem;
         font-weight: 800;
-        color: var(--secondary);
+        color: var(--text-muted);
         text-transform: uppercase;
         letter-spacing: 0.1em;
     }
 
-    .meta-item span {
-        display: block;
-        font-size: 1.2rem;
-        font-weight: 700;
+    .meta-value {
+        font-size: 1.15rem;
+        font-weight: 800;
         color: var(--text-main);
-        margin-top: 0.3rem;
-        text-transform: none;
-        letter-spacing: normal;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .meta-value i {
+        color: var(--primary);
+        opacity: 0.6;
     }
 
     .btn-full-width {
         width: 100%;
-        padding: 0.85rem !important;
+        padding: 1.15rem !important;
+        font-weight: 800 !important;
+        border-radius: 16px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
     }
 
     .highlight-card {
-        background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(37, 99, 235, 0.1) 100%);
-        border: 1px solid rgba(37, 99, 235, 0.3);
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        border: none;
     }
 
-    .highlight-card::before {
-        background: var(--primary);
+    .highlight-card h3, .highlight-card .meta-value { color: white; }
+    .highlight-card .meta-label { color: rgba(255,255,255,0.5); }
+    .highlight-card .card-meta { border-top-color: rgba(255,255,255,0.1); }
+    .highlight-card .icon-container { background: rgba(255,255,255,0.1); color: white; }
+
+    .highlight-card:hover {
+        background: #0f172a;
+        box-shadow: 0 30px 70px -15px rgba(0,0,0,0.4);
     }
 </style>
 {% endblock %}
@@ -186,100 +236,162 @@
 </div>
 
 <div class="assessment-grid">
+    <!-- General Aptitude -->
     <div class="assessment-card">
-        <div>
-            <h3>General Aptitude</h3>
-            <div class="card-meta">
-                <div class="meta-item">Questions <span>10 Q</span></div>
-                <div class="meta-item">Duration <span>15 Min</span></div>
+        <div class="icon-container"><i data-lucide="brain" style="width: 32px; height: 32px;"></i></div>
+        <h3>General Aptitude</h3>
+        <div class="card-meta">
+            <div class="meta-item">
+                <span class="meta-label">Questions</span>
+                <span class="meta-value"><i data-lucide="list-checks" style="width:16px; height:16px;"></i> 10 Q</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Duration</span>
+                <span class="meta-value"><i data-lucide="timer" style="width:16px; height:16px;"></i> 15 Min</span>
             </div>
         </div>
-        <a href="{% url 'start_aptitude_test' 'aptitude' %}" class="btn btn-primary btn-full-width">Start Assessment</a>
+        <a href="{% url 'start_aptitude_test' 'aptitude' %}" class="btn btn-primary btn-full-width">
+            Start Assessment <i data-lucide="play-circle" style="width: 18px; height: 18px;"></i>
+        </a>
     </div>
 
+    <!-- Quantitative -->
     <div class="assessment-card">
-        <div>
-            <h3>Quantitative Logic</h3>
-            <div class="card-meta">
-                <div class="meta-item">Questions <span>10 Q</span></div>
-                <div class="meta-item">Duration <span>20 Min</span></div>
+        <div class="icon-container"><i data-lucide="calculator" style="width: 32px; height: 32px;"></i></div>
+        <h3>Quantitative Logic</h3>
+        <div class="card-meta">
+            <div class="meta-item">
+                <span class="meta-label">Questions</span>
+                <span class="meta-value"><i data-lucide="list-checks" style="width:16px; height:16px;"></i> 10 Q</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Duration</span>
+                <span class="meta-value"><i data-lucide="timer" style="width:16px; height:16px;"></i> 20 Min</span>
             </div>
         </div>
-        <a href="{% url 'start_aptitude_test' 'quantitative' %}" class="btn btn-primary btn-full-width">Start Assessment</a>
+        <a href="{% url 'start_aptitude_test' 'quantitative' %}" class="btn btn-primary btn-full-width">
+            Start Assessment <i data-lucide="play-circle" style="width: 18px; height: 18px;"></i>
+        </a>
     </div>
 
+    <!-- Reasoning -->
     <div class="assessment-card">
-        <div>
-            <h3>Abstract Reasoning</h3>
-            <div class="card-meta">
-                <div class="meta-item">Questions <span>10 Q</span></div>
-                <div class="meta-item">Duration <span>20 Min</span></div>
+        <div class="icon-container"><i data-lucide="puzzle" style="width: 32px; height: 32px;"></i></div>
+        <h3>Abstract Reasoning</h3>
+        <div class="card-meta">
+            <div class="meta-item">
+                <span class="meta-label">Questions</span>
+                <span class="meta-value"><i data-lucide="list-checks" style="width:16px; height:16px;"></i> 10 Q</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Duration</span>
+                <span class="meta-value"><i data-lucide="timer" style="width:16px; height:16px;"></i> 20 Min</span>
             </div>
         </div>
-        <a href="{% url 'start_aptitude_test' 'reasoning' %}" class="btn btn-primary btn-full-width">Start Assessment</a>
+        <a href="{% url 'start_aptitude_test' 'reasoning' %}" class="btn btn-primary btn-full-width">
+            Start Assessment <i data-lucide="play-circle" style="width: 18px; height: 18px;"></i>
+        </a>
     </div>
 
+    <!-- Verbal -->
     <div class="assessment-card">
-        <div>
-            <h3>Verbal Proficiency</h3>
-            <div class="card-meta">
-                <div class="meta-item">Questions <span>15 Q</span></div>
-                <div class="meta-item">Duration <span>15 Min</span></div>
+        <div class="icon-container"><i data-lucide="languages" style="width: 32px; height: 32px;"></i></div>
+        <h3>Verbal Proficiency</h3>
+        <div class="card-meta">
+            <div class="meta-item">
+                <span class="meta-label">Questions</span>
+                <span class="meta-value">15 Q</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Duration</span>
+                <span class="meta-value">15 Min</span>
             </div>
         </div>
         <a href="#" class="btn btn-outline btn-full-width">Coming Soon</a>
     </div>
 
+    <!-- Master Test -->
     <div class="assessment-card highlight-card">
-        <div>
-            <h3>Professional Master</h3>
-            <div class="card-meta">
-                <div class="meta-item">Questions <span>30 Q</span></div>
-                <div class="meta-item">Duration <span>45 Min</span></div>
+        <div class="icon-container"><i data-lucide="trophy" style="width: 32px; height: 32px;"></i></div>
+        <h3>Professional Master</h3>
+        <div class="card-meta">
+            <div class="meta-item">
+                <span class="meta-label">Questions</span>
+                <span class="meta-value">30 Q</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Duration</span>
+                <span class="meta-value">45 Min</span>
             </div>
         </div>
-        <a href="{% url 'start_aptitude_test' 'full' %}" class="btn btn-primary btn-full-width" style="background: var(--primary) !important;">Launch Master Test</a>
+        <a href="{% url 'start_aptitude_test' 'full' %}" class="btn btn-primary btn-full-width" style="background: var(--primary) !important;">
+            Launch Master Test <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
+        </a>
     </div>
 
+    <!-- Logical -->
     <div class="assessment-card">
-        <div>
-            <h3>Logical Analysis</h3>
-            <div class="card-meta">
-                <div class="meta-item">Questions <span>12 Q</span></div>
-                <div class="meta-item">Duration <span>15 Min</span></div>
+        <div class="icon-container"><i data-lucide="git-branch" style="width: 32px; height: 32px;"></i></div>
+        <h3>Logical Analysis</h3>
+        <div class="card-meta">
+            <div class="meta-item">
+                <span class="meta-label">Questions</span>
+                <span class="meta-value">12 Q</span>
             </div>
-        </div>
-        <a href="#" class="btn btn-outline btn-full-width">Coming Soon</a>
-    </div>
-
-    <div class="assessment-card">
-        <div>
-            <h3>Data Interpretation</h3>
-            <div class="card-meta">
-                <div class="meta-item">Questions <span>20 Q</span></div>
-                <div class="meta-item">Duration <span>25 Min</span></div>
-            </div>
-        </div>
-        <a href="#" class="btn btn-outline btn-full-width">Coming Soon</a>
-    </div>
-
-    <div class="assessment-card">
-        <div>
-            <h3>Technical Funda</h3>
-            <div class="card-meta">
-                <div class="meta-item">Questions <span>15 Q</span></div>
-                <div class="meta-item">Duration <span>20 Min</span></div>
+            <div class="meta-item">
+                <span class="meta-label">Duration</span>
+                <span class="meta-value">15 Min</span>
             </div>
         </div>
         <a href="#" class="btn btn-outline btn-full-width">Coming Soon</a>
     </div>
 
+    <!-- Data -->
     <div class="assessment-card">
-        <div>
-            <h3>Situational Judgement</h3>
-            <div class="card-meta">
-                <div class="meta-item">Questions <span>10 Q</span></div>
-                <div class="meta-item">Duration <span>15 Min</span></div>
+        <div class="icon-container"><i data-lucide="bar-chart-3" style="width: 32px; height: 32px;"></i></div>
+        <h3>Data Interpretation</h3>
+        <div class="card-meta">
+            <div class="meta-item">
+                <span class="meta-label">Questions</span>
+                <span class="meta-value">20 Q</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Duration</span>
+                <span class="meta-value">25 Min</span>
+            </div>
+        </div>
+        <a href="#" class="btn btn-outline btn-full-width">Coming Soon</a>
+    </div>
+
+    <!-- Technical -->
+    <div class="assessment-card">
+        <div class="icon-container"><i data-lucide="binary" style="width: 32px; height: 32px;"></i></div>
+        <h3>Technical Funda</h3>
+        <div class="card-meta">
+            <div class="meta-item">
+                <span class="meta-label">Questions</span>
+                <span class="meta-value">15 Q</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Duration</span>
+                <span class="meta-value">20 Min</span>
+            </div>
+        </div>
+        <a href="#" class="btn btn-outline btn-full-width">Coming Soon</a>
+    </div>
+
+    <!-- Situational -->
+    <div class="assessment-card">
+        <div class="icon-container"><i data-lucide="users-2" style="width: 32px; height: 32px;"></i></div>
+        <h3>Situational Judgement</h3>
+        <div class="card-meta">
+            <div class="meta-item">
+                <span class="meta-label">Questions</span>
+                <span class="meta-value">10 Q</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Duration</span>
+                <span class="meta-value">15 Min</span>
             </div>
         </div>
         <a href="#" class="btn btn-outline btn-full-width">Coming Soon</a>

@@ -113,19 +113,56 @@
         align-items: start;
     }
 
+    .description-block {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .role-section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-display);
+        font-size: 0.68rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: #2563eb;
+        background: rgba(37,99,235,0.07);
+        border: 1px solid rgba(37,99,235,0.14);
+        padding: 0.28rem 0.8rem;
+        border-radius: 100px;
+        width: fit-content;
+        margin-bottom: 0.85rem;
+    }
+
     .description-block h3 {
         font-family: var(--font-display);
-        font-size: 1.5rem;
-        font-weight: 800;
-        margin-bottom: 1.5rem;
-        color: var(--text-main);
+        font-size: 1.7rem;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        color: #0f172a;
+        margin: 0 0 0.4rem 0;
+        padding-left: 1rem;
+        border-left: 3px solid #2563eb;
+    }
+
+    .role-divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(37,99,235,0.15), transparent);
+        margin: 1.2rem 0 1.5rem;
     }
 
     .description-block p {
-        color: var(--text-muted);
-        line-height: 1.8;
-        font-size: 1.15rem;
+        color: #475569;
+        line-height: 1.85;
+        font-size: 1.05rem;
         font-family: var(--font-ui);
+        font-weight: 450;
+        max-width: 560px;
     }
 
     .skills-pillar {
@@ -182,73 +219,335 @@
         font-size: 0.8rem;
     }
 
+    /* ── ACTION BUTTONS ────────────────────────────── */
+    .action-btns {
+        display: flex;
+        gap: 1rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+    }
+
+    .action-card-btn {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        text-decoration: none;
+        padding: 1.1rem 1.5rem;
+        border-radius: 18px;
+        border: 1px solid transparent;
+        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        flex: 1;
+        min-width: 200px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .action-card-btn::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        border-radius: inherit;
+    }
+
+    /* Primary — Interview */
+    .action-card-btn.primary {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        box-shadow: 0 10px 30px rgba(15,23,42,0.25), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .action-card-btn.primary::before {
+        background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    }
+
+    .action-card-btn.primary:hover::before { opacity: 1; }
+
+    .action-card-btn.primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 50px rgba(15,23,42,0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+
+    .action-card-btn.primary .btn-icon {
+        background: rgba(255,255,255,0.12);
+        color: white;
+        border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .action-card-btn.primary .btn-title { color: #fff; }
+    .action-card-btn.primary .btn-sub   { color: rgba(255,255,255,0.55); }
+    .action-card-btn.primary .btn-arrow { color: rgba(255,255,255,0.5); }
+    .action-card-btn.primary:hover .btn-arrow { color: #fff; }
+
+    /* Secondary — Refine */
+    .action-card-btn.secondary {
+        background: rgba(255,255,255,0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(37,99,235,0.15);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+
+    .action-card-btn.secondary:hover {
+        background: white;
+        border-color: rgba(37,99,235,0.35);
+        transform: translateY(-3px);
+        box-shadow: 0 16px 40px rgba(37,99,235,0.12);
+    }
+
+    .action-card-btn.secondary .btn-icon {
+        background: rgba(37,99,235,0.08);
+        color: #2563eb;
+        border: 1px solid rgba(37,99,235,0.15);
+    }
+
+    .action-card-btn.secondary .btn-title { color: #0f172a; }
+    .action-card-btn.secondary .btn-sub   { color: #64748b; }
+    .action-card-btn.secondary .btn-arrow { color: #cbd5e1; }
+    .action-card-btn.secondary:hover .btn-arrow { color: #2563eb; }
+
+    /* Shared inner elements */
+    .btn-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+        position: relative;
+        z-index: 1;
+    }
+
+    .action-card-btn:hover .btn-icon { transform: scale(1.08) rotate(-4deg); }
+
+    .btn-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        flex: 1;
+        position: relative;
+        z-index: 1;
+    }
+
+    .btn-title {
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        line-height: 1.2;
+    }
+
+    .btn-sub {
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.3;
+    }
+
+    .btn-arrow {
+        flex-shrink: 0;
+        transition: transform 0.3s ease, color 0.3s ease;
+        position: relative;
+        z-index: 1;
+    }
+
+    .action-card-btn:hover .btn-arrow { transform: translateX(4px); }
+
+    /* ── ALTERNATIVE TRAJECTORIES ───────────────────── */
     .alt-paths {
-        margin-top: 6rem;
+        margin-top: 5rem;
         width: 100%;
         max-width: 1000px;
         margin-left: auto;
         margin-right: auto;
+        animation: fadeInUp 1s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    .alt-paths-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+
+    .alt-paths-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-display);
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #7c3aed;
+        background: rgba(124,58,237,0.08);
+        border: 1px solid rgba(124,58,237,0.18);
+        padding: 0.35rem 1rem;
+        border-radius: 100px;
+        width: fit-content;
     }
 
     .alt-paths h3 {
-        text-align: center;
-        margin-bottom: 3rem;
         font-family: var(--font-display);
         font-weight: 900;
-        font-size: 2.25rem;
-        letter-spacing: -0.03em;
-        color: var(--text-main);
+        font-size: 2.2rem;
+        letter-spacing: -0.04em;
+        color: #0f172a;
+        margin: 0;
+    }
+
+    .alt-paths-sub {
+        font-size: 0.95rem;
+        color: #64748b;
+        font-weight: 500;
+        margin: 0;
     }
 
     .paths-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 2rem;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 1.5rem;
     }
 
     .path-card {
-        background: rgba(255, 255, 255, 0.4);
-        backdrop-filter: blur(30px);
-        padding: 2.5rem;
-        border-radius: 28px;
-        border: 1px solid rgba(255, 255, 255, 0.8);
+        background: rgba(255,255,255,0.55);
+        backdrop-filter: blur(30px) saturate(180%);
+        -webkit-backdrop-filter: blur(30px) saturate(180%);
+        border-radius: 24px;
+        border: 1px solid rgba(255,255,255,0.85);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.9);
+        overflow: hidden;
         transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-        box-shadow: 0 15px 35px -10px rgba(0,0,0,0.05);
+        position: relative;
     }
 
     .path-card:hover {
         transform: translateY(-8px);
-        background: white;
-        border-color: var(--primary);
-        box-shadow: 0 25px 50px -15px rgba(37, 99, 235, 0.15);
+        box-shadow: 0 24px 56px -12px rgba(37,99,235,0.18), inset 0 1px 0 rgba(255,255,255,0.9);
+        border-color: rgba(37,99,235,0.25);
+    }
+
+    .path-card-accent {
+        height: 5px;
+        width: 100%;
+    }
+
+    .path-card-body {
+        padding: 1.75rem 2rem 2rem;
+    }
+
+    .path-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+        gap: 1rem;
+    }
+
+    .path-rank-badge {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 0.8rem;
+        font-weight: 900;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .path-score-ring {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        flex-shrink: 0;
+    }
+
+    .path-score-value {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+        line-height: 1;
+    }
+
+    .path-score-label {
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #94a3b8;
     }
 
     .path-card h4 {
         font-family: var(--font-display);
-        font-size: 1.35rem;
+        font-size: 1.15rem;
         font-weight: 800;
-        margin-bottom: 1.5rem;
-        color: var(--text-main);
+        color: #0f172a;
+        margin: 0;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
+        flex: 1;
     }
 
-    .progress-bar-wrap {
-        height: 8px;
+    .path-bar-wrap {
+        height: 7px;
         background: rgba(0,0,0,0.05);
         border-radius: 100px;
         overflow: hidden;
-        margin-bottom: 1rem;
-        border: 1px solid rgba(0,0,0,0.02);
+        margin-top: 1.25rem;
     }
 
-    .progress-bar-fill {
+    .path-bar-fill {
         height: 100%;
-        background: linear-gradient(90deg, #2563eb, #7c3aed);
         border-radius: 100px;
-        transition: width 1s ease-out;
+        transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .path-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 0.85rem;
+    }
+
+    .path-compat-label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+    }
+
+    .path-explore-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: #2563eb;
+        text-decoration: none;
+        opacity: 0.7;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .path-card:hover .path-explore-link {
+        opacity: 1;
+        transform: translateX(3px);
     }
 
     @keyframes cardEntrance {
         from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
         to { opacity: 1; transform: translateY(0); }
     }
 
@@ -280,15 +579,38 @@
     <div class="card-body">
         <div class="details-grid">
             <div class="description-block">
+                <span class="role-section-label">
+                    <i data-lucide="briefcase" style="width:10px;height:10px;"></i>
+                    Career Overview
+                </span>
                 <h3>Role Definition</h3>
+                <div class="role-divider"></div>
                 <p>{{ career_details.description }}</p>
                 
-                <div style="margin-top: 3.5rem; display: flex; gap: 1.5rem;">
-                    <a href="{% url 'interview' %}" class="btn btn-primary" style="padding: 1.25rem 2.5rem !important;">
-                        Practice Interview <i data-lucide="mic" style="width:18px; height:18px; margin-left: 10px;"></i>
+                <div class="action-btns">
+                    <a href="{% url 'interview' %}" class="action-card-btn primary">
+                        <div class="btn-icon">
+                            <i data-lucide="mic" style="width:20px;height:20px;"></i>
+                        </div>
+                        <div class="btn-text">
+                            <span class="btn-title">Practice Interview</span>
+                            <span class="btn-sub">AI-powered mock sessions</span>
+                        </div>
+                        <div class="btn-arrow">
+                            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                        </div>
                     </a>
-                    <a href="{% url 'career_test' %}" class="btn btn-outline" style="padding: 1.25rem 2.5rem !important;">
-                        Refine Profile <i data-lucide="settings-2" style="width:18px; height:18px; margin-left: 10px;"></i>
+                    <a href="{% url 'career_test' %}" class="action-card-btn secondary">
+                        <div class="btn-icon">
+                            <i data-lucide="settings-2" style="width:20px;height:20px;"></i>
+                        </div>
+                        <div class="btn-text">
+                            <span class="btn-title">Refine Profile</span>
+                            <span class="btn-sub">Retake career assessment</span>
+                        </div>
+                        <div class="btn-arrow">
+                            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+                        </div>
                     </a>
                 </div>
             </div>
@@ -310,24 +632,72 @@
 </div>
 
 <div class="alt-paths">
-    <h3>Alternative Trajectories</h3>
+    <div class="alt-paths-header">
+        <span class="alt-paths-label">
+            <i data-lucide="git-branch" style="width:11px;height:11px;"></i>
+            Explore Other Paths
+        </span>
+        <h3>Alternative Trajectories</h3>
+        <p class="alt-paths-sub">Other careers that align well with your skills and interests.</p>
+    </div>
+
     <div class="paths-grid">
         {% for career, score in matching_careers %}
             {% if career != primary_career %}
-            <div class="path-card">
-                <h4>{{ career }}</h4>
-                <div class="progress-bar-wrap">
-                    <div class="progress-bar-fill" style="width: {{ score }}%"></div>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <div style="font-size: 0.75rem; font-weight: 800; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.1em;">
-                        Compatibility
+            {% with forloop.counter as rank %}
+            <div class="path-card" style="animation: fadeInUp 0.6s cubic-bezier(0.19,1,0.22,1) {{ rank|add:"1" }}00ms both;">
+                <!-- Top accent bar with gradient per rank -->
+                <div class="path-card-accent" style="
+                    {% if rank == 1 %}background: linear-gradient(90deg, #2563eb, #7c3aed);
+                    {% elif rank == 2 %}background: linear-gradient(90deg, #0891b2, #2563eb);
+                    {% elif rank == 3 %}background: linear-gradient(90deg, #7c3aed, #ec4899);
+                    {% else %}background: linear-gradient(90deg, #10b981, #2563eb);{% endif %}
+                "></div>
+
+                <div class="path-card-body">
+                    <div class="path-card-top">
+                        <!-- Rank badge -->
+                        <div class="path-rank-badge" style="
+                            {% if rank == 1 %}background:rgba(37,99,235,0.1);color:#2563eb;
+                            {% elif rank == 2 %}background:rgba(8,145,178,0.1);color:#0891b2;
+                            {% elif rank == 3 %}background:rgba(124,58,237,0.1);color:#7c3aed;
+                            {% else %}background:rgba(16,185,129,0.1);color:#10b981;{% endif %}
+                        ">#{{ rank }}</div>
+
+                        <!-- Career name -->
+                        <h4>{{ career }}</h4>
+
+                        <!-- Score display -->
+                        <div class="path-score-ring">
+                            <span class="path-score-value" style="
+                                {% if rank == 1 %}color:#2563eb;
+                                {% elif rank == 2 %}color:#0891b2;
+                                {% elif rank == 3 %}color:#7c3aed;
+                                {% else %}color:#10b981;{% endif %}
+                            ">{{ score|floatformat:0 }}%</span>
+                            <span class="path-score-label">match</span>
+                        </div>
                     </div>
-                    <div style="font-size: 0.9rem; font-weight: 800; color: var(--primary);">
-                        {{ score|floatformat:1 }}%
+
+                    <!-- Progress bar -->
+                    <div class="path-bar-wrap">
+                        <div class="path-bar-fill" style="width: {{ score }}%; 
+                            {% if rank == 1 %}background: linear-gradient(90deg, #2563eb, #7c3aed);
+                            {% elif rank == 2 %}background: linear-gradient(90deg, #0891b2, #2563eb);
+                            {% elif rank == 3 %}background: linear-gradient(90deg, #7c3aed, #ec4899);
+                            {% else %}background: linear-gradient(90deg, #10b981, #2563eb);{% endif %}
+                        "></div>
+                    </div>
+
+                    <div class="path-card-footer">
+                        <span class="path-compat-label">Compatibility Score</span>
+                        <span class="path-explore-link">
+                            Explore <i data-lucide="arrow-right" style="width:12px;height:12px;"></i>
+                        </span>
                     </div>
                 </div>
             </div>
+            {% endwith %}
             {% endif %}
         {% endfor %}
     </div>
