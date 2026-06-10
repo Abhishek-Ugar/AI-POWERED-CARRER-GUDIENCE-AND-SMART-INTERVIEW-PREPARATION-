@@ -473,7 +473,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const score = parseFloat("{{ score_percentage|floatformat:1 }}");
+    const score = parseFloat("{{ score_percentage }}");
 
     // ── Gauge chart ──────────────────────────────────────
     const gaugeCtx = document.getElementById('scoreGauge').getContext('2d');

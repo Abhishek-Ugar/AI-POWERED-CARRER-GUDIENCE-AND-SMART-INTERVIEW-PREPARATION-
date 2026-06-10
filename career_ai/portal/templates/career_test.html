@@ -306,7 +306,7 @@
             </h3>
             <div class="skills-grid">
                 {% for skill_id, skill_name in skills.items %}
-                    {% if skill_id in 'python,java,javascript' %}
+                    {% if skill_id == 'python' or skill_id == 'java' or skill_id == 'javascript' %}
                     <div class="skill-card">
                         <div class="skill-label-group">
                             <div class="skill-icon-box">
@@ -332,7 +332,7 @@
             </h3>
             <div class="skills-grid">
                 {% for skill_id, skill_name in skills.items %}
-                    {% if skill_id in 'sql_database,math,statistics,machine_learning,analytical' %}
+                    {% if skill_id == 'sql_database' or skill_id == 'math' or skill_id == 'statistics' or skill_id == 'machine_learning' or skill_id == 'analytical' %}
                     <div class="skill-card">
                         <div class="skill-label-group">
                             <div class="skill-icon-box">
@@ -358,7 +358,7 @@
             </h3>
             <div class="skills-grid">
                 {% for skill_id, skill_name in skills.items %}
-                    {% if skill_id in 'web_design,problem_solving,communication,leadership' %}
+                    {% if skill_id == 'web_design' or skill_id == 'problem_solving' or skill_id == 'communication' or skill_id == 'leadership' %}
                     <div class="skill-card">
                         <div class="skill-label-group">
                             <div class="skill-icon-box">
