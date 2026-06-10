@@ -104,12 +104,12 @@ def predict_career(skill_dict):
     Returns:
         Tuple of (primary_career, confidence, matching_careers)
     """
-    # Prepare input array in correct feature order
-    input_array = []
+    # Prepare input dataframe in correct feature order
+    input_dict = {}
     for feature in features:
-        input_array.append(skill_dict.get(feature, 0))
+        input_dict[feature] = [skill_dict.get(feature, 0)]
     
-    input_array = np.array([input_array])
+    input_array = pd.DataFrame(input_dict)
     
     # Get prediction and probabilities
     career_pred = model.predict(input_array)[0]

@@ -649,7 +649,7 @@
         const historyData = {{ history_data_json|safe }};
         const sectionAccuracy = {{ section_accuracy_json|safe }};
         const fontConfig = { family: "'Plus Jakarta Sans', sans-serif", weight: '600' };
-        const score = {{ test.score_percentage|floatformat:1 }};
+        const score = parseFloat("{{ test.score_percentage }}");
 
         // === Efficiency Gauge Chart ===
         const gaugeCtx = document.getElementById('efficiencyGauge').getContext('2d');
